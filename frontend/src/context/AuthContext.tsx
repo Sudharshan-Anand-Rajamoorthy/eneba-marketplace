@@ -1,0 +1,13 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { accountApi, ApiError, type User } from '../api/account'
+const KEY = 'gamespace-token'
+type AuthState = { token:string|null; user:User|null; loading:boolean; error:string; login:(mode:'login'|'register', email:string, password:string)=>Promise<void>; logout:()=>void }
+const Context = createContext<AuthState|null>(null)
+export function AuthProvider({children}:{children:ReactNode}) {
+ const [token,setToken]=useState<string|null>(() => { try { return localStorage.getItem(KEY) } catch { return null } }); const [user,setUser]=useState<User|null>(null); const [loading,setLoading]=useState(!!token); const [error,setError]=useState('')
+ useEffect(() => { if (!token) { setUser(null); setLoading(false); return }; const controller=new AbortController(); setLoading(true); setError(''); accountApi.me(token,controller.signal).then(result=>setUser(result.user)).catch(e=>{ if (!controller.signal.aborted) { if (e instanceof ApiError && e.status===401) { try { localStorage.removeItem(KEY) } catch {} setToken(null) } else setError('Could not restore your session. Refresh to try again.') } }).finally(()=>{if(!controller.signal.aborted)setLoading(false)}); return ()=>controller.abort() },[token])
+ async function login(mode:'login'|'register',email:string,password:string) { const result=await accountApi.auth(mode,email,password); localStorage.setItem(KEY,result.token); setUser(result.user); setToken(result.token); setError('') }
+ function logout() { try { localStorage.removeItem(KEY) } catch {} setToken(null); setUser(null) }
+ return <Context.Provider value={{token,user,loading,error,login,logout}}>{children}</Context.Provider>
+}
+export function useAuth(){ const value=useContext(Context); if(!value)throw new Error('AuthProvider missing'); return value }

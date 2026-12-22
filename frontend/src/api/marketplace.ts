@@ -1,0 +1,29 @@
+export interface Product {
+  id: number
+  name: string
+  slug: string
+  description: string
+  image_url: string
+  platform: string
+  region: string
+  price_cents: number | null
+}
+export interface Offer { id: number; seller_id: number; seller_name: string; price_cents: number; stock: number }
+export interface ProductDetails { product: Product; offers: Offer[] }
+export interface HomeBlock { id: number; type: string; title: string; position: number; image_url: string | null; link_url: string | null; products: Product[] }
+export interface ProductList { items: Product[]; total: number; page: number; page_size: number }
+
+async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(`/api${path}`, { signal })
+  if (!response.ok) {
+    const body = await response.json().catch(() => null) as { error?: string } | null
+    throw new Error(body?.error || `Request failed (${response.status})`)
+  }
+  return response.json() as Promise<T>
+}
+export const api = {
+  home: (signal?: AbortSignal) => get<{items: HomeBlock[]}>('/home', signal),
+  products: (params: URLSearchParams, signal?: AbortSignal) => get<ProductList>(`/products?${params}`, signal),
+  product: (id: number, signal?: AbortSignal) => get<ProductDetails>(`/products/${id}`, signal),
+}
+export const money = (cents: number) => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(cents / 100)
