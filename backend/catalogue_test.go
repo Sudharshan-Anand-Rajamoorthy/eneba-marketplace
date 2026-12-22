@@ -15,7 +15,7 @@ func TestCatalogueEndpoints(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer database.Close()
-	app := router(database, []byte("test-secret-at-least-32-characters"))
+	app := router(database, []byte("test-secret-at-least-32-characters"), "")
 	get := func(path string, status int) map[string]json.RawMessage {
 		t.Helper()
 		response := httptest.NewRecorder()

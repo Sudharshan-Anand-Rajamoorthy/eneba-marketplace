@@ -5,3 +5,9 @@ dist/
 *.db-wal
 .env
 *.tsbuildinfo
+
+.env.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

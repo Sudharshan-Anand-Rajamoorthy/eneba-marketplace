@@ -18,7 +18,7 @@ func TestPurchaseJourney(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer database.Close()
-	app := router(database, []byte("test-secret-at-least-32-characters"))
+	app := router(database, []byte("test-secret-at-least-32-characters"), "")
 	request := func(method, path, token, key, body string, want int) map[string]json.RawMessage {
 		t.Helper()
 		req := httptest.NewRequest(method, path, bytes.NewBufferString(body))
@@ -132,13 +132,13 @@ func TestOldTokenRejectedAfterDatabaseReset(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer first.Close()
-	oldToken := register(router(first, secret), "first@example.com")
+	oldToken := register(router(first, secret, ""), "first@example.com")
 	second, err := db.Open(filepath.Join(t.TempDir(), "second.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer second.Close()
-	app := router(second, secret)
+	app := router(second, secret, "")
 	register(app, "second@example.com")
 	req := httptest.NewRequest("GET", "/api/auth/me", nil)
 	req.Header.Set("Authorization", "Bearer "+oldToken)

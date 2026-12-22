@@ -10,8 +10,9 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func router(database *sql.DB, secret []byte) *gin.Engine {
+func router(database *sql.DB, secret []byte, allowedOrigin string) *gin.Engine {
 	r := gin.Default()
+	r.Use(cors(allowedOrigin))
 	r.Use(func(c *gin.Context) { c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 64<<10); c.Next() })
 	r.GET("/api/health", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"status": "ok"}) })
 	r.GET("/api/products", listProducts(database))
@@ -47,7 +48,11 @@ func main() {
 	if len(secret) < 32 {
 		log.Fatal("JWT_SECRET must be at least 32 bytes")
 	}
-	if err := router(database, []byte(secret)).Run(":" + port); err != nil {
+	allowedOrigin := os.Getenv("CORS_ALLOWED_ORIGIN")
+	if err := validateAllowedOrigin(allowedOrigin); err != nil {
+		log.Fatal(err)
+	}
+	if err := router(database, []byte(secret), allowedOrigin).Run("0.0.0.0:" + port); err != nil {
 		log.Fatal(err)
 	}
 }

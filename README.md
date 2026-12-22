@@ -150,29 +150,20 @@ Do not commit the SQLite database or secrets. The server refuses to start withou
 
 ## Deployment: Render backend and Vercel frontend
 
-These are instructions, not a completed or verified deployment. Push the project to a GitHub repository first; this workspace currently has no Git repository. The frontend and backend are deployed separately, but the Vercel rewrite forwards `/api` requests to Render so the browser uses one origin and no CORS configuration is needed.
+The repository is configured for a separate Render backend and Vercel frontend. The Render service is `eneba-marketplace-api` at https://eneba-marketplace-api-vd7m.onrender.com; deployment and live health must be verified before treating it as available. A production frontend URL has not yet been verified. The frontend rewrite sends `/api` requests to Render under the same prefix.
 
 ### 1. Render backend
 
 1. In Render, create a **Web Service**, connect the GitHub repository, choose Go and set the root directory to `backend`.
-2. Use build command `go build -o app .` and start command `./app`. Render supplies `PORT`; the server listens on that port. Select a free instance if available.
-3. Set `JWT_SECRET` to a unique, randomly generated secret of at least 32 bytes in Render's environment settings. Do not put it in Git, Vercel variables or frontend code. Set `GIN_MODE=release`. Optionally set `DATABASE_PATH` to an absolute writable path such as `/tmp/marketplace.db`; otherwise the server uses `marketplace.db` in its working directory.
-4. Deploy and check `https://YOUR-RENDER-SERVICE.onrender.com/api/health`. Keep the actual Render URL for the next step. Existing tokens issued before the account-binding security fix must be replaced by logging in again.
+2. Use build command `go build -o app .` and start command `./app`. Set the health check path to `/api/health`. Render's native Go runtime follows the latest stable Go 1.x version; this project declares Go 1.23 in `go.mod`. Render supplies `PORT`; the server listens on `0.0.0.0` at that port. If no `PORT` is set locally, it defaults to `8080`. Select a free instance if available.
+3. Set `JWT_SECRET` to a unique, randomly generated secret of at least 32 bytes in Render's environment settings. Do not put it in Git, Vercel variables or frontend code. Set `GIN_MODE=release`. Optionally set `CORS_ALLOWED_ORIGIN` to the exact frontend origin, such as `https://your-project.vercel.app`, with no path or trailing slash. Leave it unset when all browser requests use the same-origin Vercel proxy. Optionally set `DATABASE_PATH` to an absolute writable path such as `/tmp/marketplace.db`; otherwise the server uses `marketplace.db` in its working directory.
+4. Deploy and check `https://eneba-marketplace-api-vd7m.onrender.com/api/health`. Existing tokens issued before the account-binding security fix must be replaced by logging in again.
 
 ### 2. Vercel frontend
 
-1. After obtaining the Render URL, create `frontend/vercel.json` using the example below, replacing the host with your actual Render hostname. The `/api` prefix must be preserved. Commit and push this file; it contains a public URL, never the JWT secret.
+1. `frontend/vercel.json` forwards `/api/:path*` to `https://eneba-marketplace-api-vd7m.onrender.com/api/:path*` and falls back to `index.html` for client-side routes. If the Render service hostname changes, update the rewrite before redeploying.
 
-```json
-{
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "https://YOUR-RENDER-SERVICE.onrender.com/api/:path*" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
-```
-
-2. Import the repository into Vercel with root directory `frontend`, select the Vite preset, build command `npm run build`, and output directory `dist`. Deploy the project. The API rewrite must appear before the SPA rewrite; otherwise frontend routes or API calls can fail. The local Vite proxy is for development only.
+2. Import the repository into Vercel with root directory `frontend`, select the Vite preset, build command `npm run build`, and output directory `dist`. Deploy the project. The API rewrite must appear before the SPA rewrite; otherwise frontend routes or API calls can fail. The frontend currently makes relative `/api` requests, so setting backend CORS alone does not connect it to Render. The local Vite proxy is for development only. If the frontend is later configured to call Render directly, set `CORS_ALLOWED_ORIGIN` to its exact HTTPS origin; CORS does not replace authentication. No wildcard origins or cross-origin cookies are enabled.
 3. On the Vercel URL, test the homepage, search, product, account creation, cart, simulated payment and order history. Refresh a deep link such as `/store` and verify `/api/health` through the Vercel URL. Confirm protected API requests reach Render without caching private responses. Only describe deployment as successful after these checks pass.
 
 ### 3. SQLite demonstration storage
@@ -187,7 +178,7 @@ Backend tests and the frontend production build passed. A local browser test cov
 
 The account-binding fix invalidates earlier JWTs: sign in again after updating. A token is tied to both the account ID and its salted password hash, so an old token cannot become valid for another account when an ephemeral database reuses an ID. The local code review found no production secret embedded in the frontend or source; test credentials are test-only. This is not a comprehensive security audit.
 
-Remaining limitations: no public deployment or GitHub link has been verified; the complete chat export or share link must be provided for submission; free Render storage is ephemeral; product image URLs are empty so cards use fallback art and the appearance is less faithful to Eneba; filter controls and search are basic; large catalogues are loaded into memory; logout removes the local token without revoking an already issued JWT; and mobile/desktop testing is not exhaustive. Fake keys cannot redeem real games and no real payment is made.
+Remaining limitations: the Render and Vercel deployments have not yet been verified; the complete chat export or share link must be provided for submission; free Render storage is ephemeral; product image URLs are empty so cards use fallback art and the appearance is less faithful to Eneba; filter controls and search are basic; large catalogues are loaded into memory; logout removes the local token without revoking an already issued JWT; and mobile/desktop testing is not exhaustive. Fake keys cannot redeem real games and no real payment is made.
 
 ## Seven-day plan
 
