@@ -1326,3 +1326,23 @@ Upgrade the store sidebar filters (Platform, Category, and Region) from free-tex
 - Added `api.filters()` and facet types in `frontend/src/api/marketplace.ts`.
 - Updated `frontend/src/pages/Store.tsx` with collapsible **Platform**, **Category**, and **Region** checkbox dropdown sections, active count badges, instant filtering, removable active filter chips, and `page_size=10` for two balanced 5-card rows on desktop.
 - Verified `go test ./...`, `npm run build`, and live `/api/filters` and multi-select `/api/products` responses.
+
+## User
+
+Commit, push, and deploy the multi-select catalogue filter implementation and the updated AI conversation log to GitHub, Render, and Vercel.
+
+## Assistant
+
+Committed and pushed the 6 modified files to `origin/main` as commit `19f494c`. Confirmed Render auto-deploy `dep-dclgdo0ae00c73a2tmsg` started building and Vercel production deployment `https://eneba-marketplace-qdi4wjpex.vercel.app` began building from `main`.
+
+## User
+
+Plan and implement a redesigned Eneba-inspired product detail page using existing real backend data alongside clearly labelled deterministic mock/local data (wishlist toggle, seller rating badges, simulated cashback, payment badges, related products, local reviews, tabbed description/activation guide, and metadata summary) without altering checkout, order creation, or the backend database.
+
+## Assistant
+
+- Added optional `genres?: string` to the `Product` interface in `frontend/src/api/marketplace.ts`.
+- Created `frontend/src/data/productMock.ts` with deterministic mock helpers (seller ratings, illustrative cashback percentages, platform-specific activation guides, payment method badges, `localStorage` wishlist state, and local demo reviews).
+- Rebuilt `frontend/src/pages/ProductPage.tsx` with breadcrumbs, a 3-column hero layout (cover art, 2×2 key attributes, yellow Important Notice box, and sticky `#42139A` purchase panel), **Recommended offer** and **Other offers** comparison cards, a **Gamers also viewed** related products grid backed by `/api/products`, a local reviews summary with form, **Description** / **Activation guide** tabs, and an **Other details** summary.
+- Kept all seller offers, stock checks, cart additions, server-side checkout repricing, and digital key delivery unchanged.
+- Verified with `npm run build` (`tsc -b && vite build`).
