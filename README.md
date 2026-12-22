@@ -150,7 +150,7 @@ Do not commit the SQLite database or secrets. The server refuses to start withou
 
 ## Deployment: Render backend and Vercel frontend
 
-The repository is configured for a separate Render backend and Vercel frontend. The Render service is `eneba-marketplace-api` at https://eneba-marketplace-api-vd7m.onrender.com; deployment and live health must be verified before treating it as available. A production frontend URL has not yet been verified. The frontend rewrite sends `/api` requests to Render under the same prefix.
+The production frontend is https://eneba-marketplace-three-sepia.vercel.app and the Render backend is https://eneba-marketplace-api-vd7m.onrender.com. Vercel forwards `/api` requests to Render with the same prefix; the browser therefore uses one origin. Both services and the simulated purchase flow were verified on 2026-12-22. Availability and free-tier filesystem persistence remain subject to the hosting services.
 
 ### 1. Render backend
 
@@ -178,7 +178,7 @@ Backend tests and the frontend production build passed. A local browser test cov
 
 The account-binding fix invalidates earlier JWTs: sign in again after updating. A token is tied to both the account ID and its salted password hash, so an old token cannot become valid for another account when an ephemeral database reuses an ID. The local code review found no production secret embedded in the frontend or source; test credentials are test-only. This is not a comprehensive security audit.
 
-Remaining limitations: the Render and Vercel deployments have not yet been verified; the complete chat export or share link must be provided for submission; free Render storage is ephemeral; product image URLs are empty so cards use fallback art and the appearance is less faithful to Eneba; filter controls and search are basic; large catalogues are loaded into memory; logout removes the local token without revoking an already issued JWT; and mobile/desktop testing is not exhaustive. Fake keys cannot redeem real games and no real payment is made.
+Remaining limitations: the Render and Vercel deployments were verified on 2026-12-22 but may require rechecking after redeployment; the complete chat export or share link must be provided for submission; free Render storage is ephemeral; product image URLs are empty so cards use fallback art and the appearance is less faithful to Eneba; filter controls and search are basic; large catalogues are loaded into memory; logout removes the local token without revoking an already issued JWT; and mobile/desktop testing is not exhaustive. Fake keys cannot redeem real games and no real payment is made.
 
 ## Seven-day plan
 

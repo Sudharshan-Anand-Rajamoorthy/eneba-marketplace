@@ -1,6 +1,6 @@
 # Project status
 
-Marketplace, accounts, simulated checkout and private order history are implemented. Backend tests, frontend build and a local browser purchase journey pass. Deployment and further responsive verification remain incomplete.
+Marketplace, accounts, simulated checkout and private order history are implemented. Backend tests, frontend build and a production browser purchase journey passed on 2026-12-22. Further responsive verification remains incomplete.
 
 ## Stage 0 - Requirements and approval
 
@@ -49,7 +49,7 @@ Marketplace, accounts, simulated checkout and private order history are implemen
 
 - [x] Run backend tests and frontend production build; verify key API paths and a complete browser purchase.
 - [ ] Complete wider desktop/mobile and control-by-control verification.
-- [ ] Deploy to a free-tier public URL and verify end to end; document SQLite persistence limitations.
+- [x] Deploy to free-tier public URLs and verify a simulated purchase end to end; document SQLite persistence limitations.
 - [ ] Provide GitHub link, public deployment URL and full AI conversation Markdown or chat link in the reply to the registration email.
 - [x] Document local audit results and proposed Render/Vercel deployment steps; record remaining issues here.
 
@@ -61,21 +61,23 @@ Marketplace, accounts, simulated checkout and private order history are implemen
 - Fixed a token identity issue that could let old tokens identify a different user after database reset and ID reuse; existing tokens require signing in again.
 - Search and filtering currently scan the small catalogue in memory; this is not designed for a large production dataset.
 - Only the store and order detail have been visually checked at a 390-pixel viewport; the entire UI has not been exhaustively audited.
-- Render free-tier SQLite storage is ephemeral; actual Render deployment and Linux runtime startup remain unverified.
+- Render free-tier SQLite storage is ephemeral; deployments, restarts or spin-down can erase accounts, orders and keys.
 - The full conversation export or durable share-link method needs confirmation.
 
 ## Next task
 
-Prepare the GitHub repository and full chat record, deploy to Render/Vercel using README instructions, and verify the live app and remaining responsive layouts.
+Complete the assignment submission, provide the full chat record, and verify remaining responsive layouts.
 
 ## Render backend preparation
 
 - Backend accepts `PORT`, `DATABASE_PATH`, `JWT_SECRET` and optional exact `CORS_ALLOWED_ORIGIN`; Render and Vercel settings are documented in README.
 - Backend tests and frontend build passed; Linux/amd64 cross-compilation succeeded. A local Windows process check verified the configured listener, custom SQLite path, seed/restart behavior, and CORS preflight. Linux runtime startup and a live deployment have not been tested. The frontend still uses relative `/api` URLs and requires the documented Vercel rewrite.
 
-## Deployment in progress
+## Deployment status (2026-12-22)
 
 - GitHub repository: https://github.com/Sudharshan-Anand-Rajamoorthy/eneba-marketplace
-- Existing Render service: `eneba-marketplace-api` (`https://eneba-marketplace-api-vd7m.onrender.com`), free tier; a deployment was started after configuring `JWT_SECRET` and `GIN_MODE`. Live status and endpoint health are not yet verified.
-- The Vercel API rewrite is configured for the Render hostname; no frontend deployment or production URL has yet been verified.
-- Free-tier SQLite is ephemeral: accounts, orders and keys can be lost when the service restarts, redeploys or spins down.
+- Render service `eneba-marketplace-api`: https://eneba-marketplace-api-vd7m.onrender.com. The service runs on the free tier; `/api/health` returned OK after deployment.
+- Vercel project `eneba-marketplace`: https://eneba-marketplace-three-sepia.vercel.app. The frontend is deployed and the `/api` rewrite reaches Render.
+- Render environment variable names configured: `JWT_SECRET`, `GIN_MODE`, `CORS_ALLOWED_ORIGIN`; `PORT` is supplied by Render. No `DATABASE_PATH` override was set.
+- Production checks passed for homepage, typo search, platform filter, price sorting, product details and seller offers, registration, login, protected checkout, simulated payment, fake key delivery, order history and cross-user order denial. CORS preflight allow/reject and unauthenticated API rejection were verified over HTTP.
+- Free-tier SQLite is ephemeral: accounts, orders and keys can be lost when the service restarts, redeploys or spins down. Test buyer accounts and an order may exist until the next reset.
