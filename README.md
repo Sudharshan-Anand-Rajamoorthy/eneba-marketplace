@@ -194,3 +194,13 @@ Remaining limitations: the Render and Vercel deployments were verified on 2026-1
 
 Time is limited: protect time on days 6-7 for integration and deployment, and simplify visual polish or sample data rather than omit the purchase journey.
 
+
+## IGDB catalogue
+
+The Go backend reads `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET`, exchanges them for a Twitch app token, and keeps the token server-side. The existing Render variables can be reused; no frontend credentials are needed. Do not commit credentials. For local development, copy `backend/.env.example` to `backend/.env` and add your values privately. Start the backend from the `backend` directory: it reads those two settings from `.env` at startup. Existing environment variables take precedence, including on Render. The private `.env` file is ignored by Git; restart the backend after changing it.
+
+`GET /api/games` supports `q`, `page`, `section` (`popular`, `upcoming`, `recent`) and `genre`; `GET /api/games/:id` returns game details and `GET /api/game-genres` returns categories. The backend caches valid provider responses in SQLite for six hours and can serve stale cache when IGDB fails; uncached failures return 503. Requests are serialized with a minimum 300 ms interval per backend process. Search and discovery use IGDB data and are credited in the UI. IGDB supplies images but does not grant third-party rights to all artwork; review rights before public use.
+
+The local marketplace and its seller offers remain separate and available if IGDB fails. IGDB entries are catalogue-only and cannot be purchased; there is no automatic name-based matching to local products. Render's existing IGDB variables need no changes. Its free filesystem is ephemeral, so the cache can reset on restart or redeployment. The implementation uses the non-commercial API; commercial use may require a separate IGDB partnership.
+
+Verification: local credentials successfully authenticated with Twitch and returned real IGDB search, detail, genre and discovery results. Local browser verification covered catalogue covers and a simulated purchase through order history. Automated tests also exercise mocked provider failures and caching. These changes have not been deployed or verified with Render's credentials.

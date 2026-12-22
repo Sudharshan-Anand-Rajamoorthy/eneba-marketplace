@@ -81,3 +81,9 @@ Complete the assignment submission, provide the full chat record, and verify rem
 - Render environment variable names configured: `JWT_SECRET`, `GIN_MODE`, `CORS_ALLOWED_ORIGIN`; `PORT` is supplied by Render. No `DATABASE_PATH` override was set.
 - Production checks passed for homepage, typo search, platform filter, price sorting, product details and seller offers, registration, login, protected checkout, simulated payment, fake key delivery, order history and cross-user order denial. CORS preflight allow/reject and unauthenticated API rejection were verified over HTTP.
 - Free-tier SQLite is ephemeral: accounts, orders and keys can be lost when the service restarts, redeploys or spins down. Test buyer accounts and an order may exist until the next reset.
+
+## IGDB integration (local changes)
+
+- Backend reads IGDB credentials and provides cached search, detail, genre and discovery endpoints; frontend displays separate catalogue-only games with attribution and local product fallback.
+- OAuth and catalogue handlers have mock-server tests. Real local Twitch authentication, search, pagination, metadata, discovery and the browser purchase journey were verified using an isolated local database. Render credentials and production deployment of these changes remain unverified. No checkout or seller-offer code was changed.
+- Local database cache is ephemeral on free Render; it is not a permanent source of game data. No automatic mapping connects IGDB games to local offers.

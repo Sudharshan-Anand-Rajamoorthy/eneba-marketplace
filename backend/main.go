@@ -18,6 +18,12 @@ func router(database *sql.DB, secret []byte, allowedOrigin string) *gin.Engine {
 	r.GET("/api/products", listProducts(database))
 	r.GET("/api/products/:id", productDetails(database))
 	r.GET("/api/home", homepage(database))
+	if database != nil {
+		igdb := newIGDB(database)
+		r.GET("/api/games", igdb.games)
+		r.GET("/api/game-genres", igdb.genres)
+		r.GET("/api/games/:id", igdb.details)
+	}
 	r.POST("/api/auth/register", authenticate(database, secret, true))
 	r.POST("/api/auth/login", authenticate(database, secret, false))
 	r.POST("/api/cart/quote", quoteCart(database))
@@ -31,6 +37,9 @@ func router(database *sql.DB, secret []byte, allowedOrigin string) *gin.Engine {
 }
 
 func main() {
+	if err := loadIGDBEnv(".env"); err != nil {
+		log.Fatal(err)
+	}
 	path := os.Getenv("DATABASE_PATH")
 	if path == "" {
 		path = "marketplace.db"
