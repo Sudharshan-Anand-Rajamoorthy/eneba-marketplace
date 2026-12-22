@@ -13,14 +13,15 @@ import (
 )
 
 type product struct {
-	ID          int64  `json:"id"`
-	Name        string `json:"name"`
-	Slug        string `json:"slug"`
-	Description string `json:"description"`
-	ImageURL    string `json:"image_url"`
-	Platform    string `json:"platform"`
-	Region      string `json:"region"`
-	PriceCents  *int64 `json:"price_cents"`
+	ID                 int64  `json:"id"`
+	Name               string `json:"name"`
+	Slug               string `json:"slug"`
+	Description        string `json:"description"`
+	ImageURL           string `json:"image_url"`
+	Platform           string `json:"platform"`
+	Region             string `json:"region"`
+	PriceCents         *int64 `json:"price_cents"`
+	OriginalPriceCents *int64 `json:"original_price_cents"`
 }
 type offer struct {
 	ID         int64  `json:"id"`
@@ -39,7 +40,7 @@ type homeBlock struct {
 	Products []product `json:"products"`
 }
 
-const productQuery = `SELECT p.id,p.name,p.slug,p.description,p.image_url,p.platform,p.region,
+const productQuery = `SELECT p.id,p.name,p.slug,p.description,p.image_url,p.platform,p.region,p.original_price_cents,
  (SELECT MIN(o.price_cents) FROM offers o WHERE o.product_id=p.id AND o.active=1 AND o.stock>0)
  FROM products p`
 
@@ -47,8 +48,11 @@ type scanner interface{ Scan(...any) error }
 
 func scanProduct(row scanner) (product, error) {
 	var p product
-	var price sql.NullInt64
-	err := row.Scan(&p.ID, &p.Name, &p.Slug, &p.Description, &p.ImageURL, &p.Platform, &p.Region, &price)
+	var price, original sql.NullInt64
+	err := row.Scan(&p.ID, &p.Name, &p.Slug, &p.Description, &p.ImageURL, &p.Platform, &p.Region, &original, &price)
+	if original.Valid {
+		p.OriginalPriceCents = &original.Int64
+	}
 	if price.Valid {
 		p.PriceCents = &price.Int64
 	}

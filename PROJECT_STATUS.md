@@ -87,3 +87,9 @@ Complete the assignment submission, provide the full chat record, and verify rem
 - Backend reads IGDB credentials and provides cached search, detail, genre and discovery endpoints; frontend displays separate catalogue-only games with attribution and local product fallback.
 - OAuth and catalogue handlers have mock-server tests. Real local Twitch authentication, search, pagination, metadata, discovery and the browser purchase journey were verified using an isolated local database. Render credentials and production deployment of these changes remain unverified. No checkout or seller-offer code was changed.
 - Local database cache is ephemeral on free Render; it is not a permanent source of game data. No automatic mapping connects IGDB games to local offers.
+
+## Marketplace presentation changes (local)
+
+- Homepage displays database-backed marketplace products rather than IGDB-only discovery listings. Product cards and details optionally use exact-title IGDB artwork and descriptions, with local fallbacks.
+- Sample reference prices enable illustrative discounts; seller prices and checkout calculations remain unchanged. The login and registration pages use a standalone Eneba-inspired layout and preserve password authentication.
+- The marketplace still has six seeded products and two homepage product blocks. IGDB artwork depends on configured credentials, an exact title match and provider availability; not every product is guaranteed a cover. Sample reference prices are illustrative. Changes require deployment and live verification.

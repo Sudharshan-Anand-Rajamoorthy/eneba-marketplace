@@ -6,6 +6,7 @@ export interface Product {
   image_url: string
   platform: string
   region: string
+  original_price_cents: number | null
   price_cents: number | null
 }
 export interface Offer { id: number; seller_id: number; seller_name: string; price_cents: number; stock: number }
