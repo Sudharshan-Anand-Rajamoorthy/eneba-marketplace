@@ -146,7 +146,7 @@ functionality is broken.
 
 ## 6. Documentation
 
-Maintain only:
+Maintain these project documents:
 
 README.md
 - Project overview
@@ -162,6 +162,12 @@ PROJECT_STATUS.md
 - Incomplete features
 - Known issues
 - Next development task
+
+AI_CHAT_HISTORY.md
+- Preserve user prompts and assistant responses in chronological order for the assignment submission.
+- After each task, append the new conversation messages, including the final response where accessible. If a response cannot be recorded until the turn ends, append it at the start of the next task.
+- Redact credentials, tokens and other secrets. Never copy private environment files into the log.
+- If the complete history is unavailable, state the gap rather than inventing missing messages; use an export or a share link to complete the record.
 
 ## 7. Definition of Done
 
