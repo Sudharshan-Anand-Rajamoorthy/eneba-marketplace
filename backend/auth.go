@@ -2,12 +2,16 @@ package main
 
 import (
 	"crypto/hmac"
+	"crypto/rand"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/mail"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -142,4 +146,104 @@ func identityBinding(secret []byte, passwordHash string) string {
 	mac.Write([]byte("account-identity:"))
 	mac.Write([]byte(passwordHash))
 	return base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
+}
+
+type googleCredentialRequest struct {
+	Credential string `json:"credential"`
+}
+
+type googleTokenInfo struct {
+	Aud           string `json:"aud"`
+	Iss           string `json:"iss"`
+	Email         string `json:"email"`
+	EmailVerified string `json:"email_verified"`
+	Exp           string `json:"exp"`
+}
+
+func googleAuth(database *sql.DB, secret []byte, clientID string) gin.HandlerFunc {
+	httpClient := &http.Client{Timeout: 10 * time.Second}
+	return func(c *gin.Context) {
+		if strings.TrimSpace(clientID) == "" {
+			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Google sign-in is not configured"})
+			return
+		}
+		var input googleCredentialRequest
+		if c.ShouldBindJSON(&input) != nil || strings.TrimSpace(input.Credential) == "" {
+			badRequest(c, "missing Google credential")
+			return
+		}
+		resp, err := httpClient.Get("https://oauth2.googleapis.com/tokeninfo?id_token=" + url.QueryEscape(input.Credential))
+		if err != nil {
+			c.JSON(http.StatusBadGateway, gin.H{"error": "could not verify Google token"})
+			return
+		}
+		defer resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid Google token"})
+			return
+		}
+		var info googleTokenInfo
+		if err := json.NewDecoder(resp.Body).Decode(&info); err != nil {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid Google token"})
+			return
+		}
+		if info.Aud != clientID || info.EmailVerified != "true" || (info.Iss != "accounts.google.com" && info.Iss != "https://accounts.google.com") {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid Google token"})
+			return
+		}
+		if info.Exp != "" {
+			if expSec, err := strconv.ParseInt(info.Exp, 10, 64); err != nil || time.Now().Unix() >= expSec {
+				c.JSON(http.StatusUnauthorized, gin.H{"error": "expired Google token"})
+				return
+			}
+		}
+		email := strings.ToLower(strings.TrimSpace(info.Email))
+		address, err := mail.ParseAddress(email)
+		if err != nil || address.Address != email || len(email) > 254 {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid Google account email"})
+			return
+		}
+		var u user
+		var hash string
+		err = database.QueryRow(`SELECT id,email,password_hash FROM users WHERE email=?`, email).Scan(&u.ID, &u.Email, &hash)
+		if errors.Is(err, sql.ErrNoRows) {
+			var randomBytes [32]byte
+			if _, err = rand.Read(randomBytes[:]); err != nil {
+				serverError(c)
+				return
+			}
+			hashed, err := bcrypt.GenerateFromPassword([]byte(hex.EncodeToString(randomBytes[:])), bcrypt.DefaultCost)
+			if err != nil {
+				serverError(c)
+				return
+			}
+			hash = string(hashed)
+			res, err := database.Exec(`INSERT INTO users (email,password_hash) VALUES (?,?)`, email, hash)
+			if err != nil {
+				serverError(c)
+				return
+			}
+			u.ID, err = res.LastInsertId()
+			if err != nil {
+				serverError(c)
+				return
+			}
+			u.Email = email
+		} else if err != nil {
+			serverError(c)
+			return
+		}
+		token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
+			Subject:   strconv.FormatInt(u.ID, 10),
+			ID:        identityBinding(secret, hash),
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(24 * time.Hour)),
+		})
+		signed, err := token.SignedString(secret)
+		if err != nil {
+			serverError(c)
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"user": u, "token": signed})
+	}
 }

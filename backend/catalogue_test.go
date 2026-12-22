@@ -15,6 +15,11 @@ func TestCatalogueEndpoints(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer database.Close()
+	// This suite checks the original six-product fixture. Imported products are
+	// exercised separately; remove them only from this temporary test database.
+	if _, err := database.Exec(`DELETE FROM offers WHERE product_id IN (SELECT id FROM products WHERE slug LIKE 'igdb-%'); DELETE FROM catalogue_metadata; DELETE FROM products WHERE slug LIKE 'igdb-%'`); err != nil {
+		t.Fatal(err)
+	}
 	app := router(database, []byte("test-secret-at-least-32-characters"), "")
 	get := func(path string, status int) map[string]json.RawMessage {
 		t.Helper()

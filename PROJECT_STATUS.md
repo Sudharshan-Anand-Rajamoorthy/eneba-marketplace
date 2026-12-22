@@ -1,5 +1,14 @@
 # Project status
 
+## Catalogue snapshot status
+
+- The embedded deployment snapshot (`backend/db/catalogue_seed.json`) now contains **36 verified IGDB records** (22 PC, 6 PlayStation 4, 4 Nintendo Switch, 4 Xbox One) with preserved illustrative prices and two simulated demo offers each.
+- The original 104 candidates are fully accounted for: **36 Verified** (active seed), **67 Needs review** (archived in `backend/catalogue-candidates-103.json`), and **1 Excluded** (`Minecraft: Java Edition`, IGDB ID `121`, archived in `backend/catalogue-excluded-121.json`).
+- A fresh database initializes with **42 products** (6 original + 36 verified IGDB) and **84 offers** (12 original + 72 simulated). Repeat startup and additive import preserve existing rows, prices, stock, users, orders and digital keys.
+- All 36 entries matched live IGDB v4 API metadata (`id`, `name`, `cover.image_id`, `platform`, `first_release_date`) and returned HTTP `200 OK` `image/jpeg` cover URLs.
+- Backend tests (`go test -v ./...`), frontend build (`npm run build`), isolated DB restart check, and full HTTP API purchase journey passed. Live browser verification could not be executed in this environment because Chrome remote debugging (`DevToolsActivePort`) was not enabled; manual browser check is recommended before deployment.
+- Homepage discovery upgraded: `/api/home` now fills **Popular games** (10), **Great deals** (10, ordered by actual calculated discount descending), and **Featured games** (10) with **30 distinct in-stock products** (zero duplicates across sections), plus an **Explore by platform** navigation row for PC, PlayStation 4, Xbox One and Nintendo Switch.
+
 Marketplace, accounts, simulated checkout and private order history are implemented. Backend tests, frontend build and a production browser purchase journey passed on 2026-12-22. Further responsive verification remains incomplete.
 
 ## Stage 0 - Requirements and approval
@@ -93,3 +102,5 @@ Complete the assignment submission, provide the full chat record, and verify rem
 - Homepage displays database-backed marketplace products rather than IGDB-only discovery listings. Product cards and details optionally use exact-title IGDB artwork and descriptions, with local fallbacks.
 - Sample reference prices enable illustrative discounts; seller prices and checkout calculations remain unchanged. The login and registration pages use a standalone Eneba-inspired layout and preserve password authentication.
 - The marketplace still has six seeded products and two homepage product blocks. IGDB artwork depends on configured credentials, an exact title match and provider availability; not every product is guaranteed a cover. Sample reference prices are illustrative. Changes require deployment and live verification.
+
+Catalogue data review: **36 verified** (active deployment seed `backend/db/catalogue_seed.json`), **67 need review** (archived in `backend/catalogue-candidates-103.json`), **1 excluded** from future seeding due to overlap (`backend/catalogue-excluded-121.json`). Existing imported rows in older databases are preserved. See `CATALOGUE_QA_REPORT.md`.

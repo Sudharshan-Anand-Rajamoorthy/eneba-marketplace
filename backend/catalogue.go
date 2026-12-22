@@ -22,6 +22,8 @@ type product struct {
 	Region             string `json:"region"`
 	PriceCents         *int64 `json:"price_cents"`
 	OriginalPriceCents *int64 `json:"original_price_cents"`
+	Genres             string `json:"genres"`
+	DiscountPercent    int64  `json:"discount_percent"`
 }
 type offer struct {
 	ID         int64  `json:"id"`
@@ -41,7 +43,8 @@ type homeBlock struct {
 }
 
 const productQuery = `SELECT p.id,p.name,p.slug,p.description,p.image_url,p.platform,p.region,p.original_price_cents,
- (SELECT MIN(o.price_cents) FROM offers o WHERE o.product_id=p.id AND o.active=1 AND o.stock>0)
+ (SELECT MIN(o.price_cents) FROM offers o WHERE o.product_id=p.id AND o.active=1 AND o.stock>0),
+ COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id),'[]')
  FROM products p`
 
 type scanner interface{ Scan(...any) error }
@@ -49,12 +52,15 @@ type scanner interface{ Scan(...any) error }
 func scanProduct(row scanner) (product, error) {
 	var p product
 	var price, original sql.NullInt64
-	err := row.Scan(&p.ID, &p.Name, &p.Slug, &p.Description, &p.ImageURL, &p.Platform, &p.Region, &original, &price)
+	err := row.Scan(&p.ID, &p.Name, &p.Slug, &p.Description, &p.ImageURL, &p.Platform, &p.Region, &original, &price, &p.Genres)
 	if original.Valid {
 		p.OriginalPriceCents = &original.Int64
 	}
 	if price.Valid {
 		p.PriceCents = &price.Int64
+	}
+	if original.Valid && price.Valid && original.Int64 > 0 && price.Int64 < original.Int64 {
+		p.DiscountPercent = ((original.Int64-price.Int64)*100 + original.Int64/2) / original.Int64
 	}
 	return p, err
 }
@@ -111,7 +117,8 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 		query := strings.ToLower(strings.TrimSpace(c.Query("q")))
 		platform := strings.TrimSpace(c.Query("platform"))
 		region := strings.TrimSpace(c.Query("region"))
-		if !utf8.ValidString(query) || utf8.RuneCountInString(query) > 64 || len(platform) > 100 || len(region) > 100 {
+		category := strings.ToLower(strings.TrimSpace(c.Query("category")))
+		if !utf8.ValidString(query) || utf8.RuneCountInString(query) > 64 || len(platform) > 100 || len(region) > 100 || len(category) > 100 {
 			badRequest(c, "search or filter is too long")
 			return
 		}
@@ -131,6 +138,9 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 			if platform != "" && !strings.EqualFold(platform, p.Platform) || region != "" && !strings.EqualFold(region, p.Region) {
 				continue
 			}
+			if category != "" && !strings.Contains(strings.ToLower(p.Genres), category) {
+				continue
+			}
 			priceRequired := c.Query("min_price") != "" || c.Query("max_price") != "" || order != "name_asc"
 			if priceRequired && (p.PriceCents == nil || *p.PriceCents < int64(min) || *p.PriceCents > int64(max)) {
 				continue
@@ -142,16 +152,23 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 			return
 		}
 		matches := make([]product, 0)
+		scores := make(map[int64]int)
 		for _, p := range products {
-			if query == "" || strings.Contains(strings.ToLower(p.Name), query) {
+			if query == "" {
 				matches = append(matches, p)
+				continue
+			}
+			if s := searchScore(query, p); s > 0 {
+				matches = append(matches, p)
+				scores[p.ID] = s
 			}
 		}
-		// Only use approximate matching when no literal matches remain after filters.
+		// Only use approximate matching when no literal, alias or token matches remain after filters.
 		if query != "" && len(matches) == 0 {
 			for _, p := range products {
 				if typoMatch(query, p.Name) {
 					matches = append(matches, p)
+					scores[p.ID] = 40
 				}
 			}
 		}
@@ -162,6 +179,9 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 					return *a.PriceCents > *b.PriceCents
 				}
 				return *a.PriceCents < *b.PriceCents
+			}
+			if query != "" && order == "name_asc" && scores[a.ID] != scores[b.ID] {
+				return scores[a.ID] > scores[b.ID]
 			}
 			if strings.ToLower(a.Name) != strings.ToLower(b.Name) {
 				return strings.ToLower(a.Name) < strings.ToLower(b.Name)
@@ -179,6 +199,119 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 		}
 		c.JSON(http.StatusOK, gin.H{"items": matches[start:end], "total": total, "page": page, "page_size": size})
 	}
+}
+
+func normalizeSearch(s string) string {
+	var b strings.Builder
+	lastSpace := true
+	for _, r := range strings.ToLower(s) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			b.WriteRune(r)
+			lastSpace = false
+		} else if !lastSpace {
+			b.WriteByte(' ')
+			lastSpace = true
+		}
+	}
+	return strings.TrimSpace(b.String())
+}
+
+func expandAliases(norm string) string {
+	replacements := [][2]string{
+		{"gta", "grand theft auto"},
+		{"rdr", "red dead redemption"},
+		{"tlou", "the last of us"},
+		{"botw", "breath of the wild"},
+	}
+	words := strings.Fields(norm)
+	out := make([]string, 0, len(words))
+	for _, w := range words {
+		replaced := w
+		for _, pair := range replacements {
+			if w == pair[0] {
+				replaced = pair[1]
+				break
+			}
+		}
+		out = append(out, replaced)
+	}
+	return strings.Join(out, " ")
+}
+
+func normalizeNumeral(token string) string {
+	switch token {
+	case "2":
+		return "ii"
+	case "3":
+		return "iii"
+	case "4":
+		return "iv"
+	case "5":
+		return "v"
+	case "6":
+		return "vi"
+	default:
+		return token
+	}
+}
+
+func searchScore(rawQuery string, p product) int {
+	qNorm := normalizeSearch(rawQuery)
+	nameNorm := normalizeSearch(p.Name)
+	if qNorm == "" || nameNorm == "" {
+		return 0
+	}
+	nameNoThe := strings.TrimPrefix(nameNorm, "the ")
+	qNoThe := strings.TrimPrefix(qNorm, "the ")
+	qExpanded := expandAliases(qNorm)
+	qExpandedNoThe := strings.TrimPrefix(qExpanded, "the ")
+
+	// 1. Exact match (including after stripping leading "the" or expanding alias)
+	if nameNorm == qNorm || nameNoThe == qNoThe || nameNorm == qExpanded || nameNoThe == qExpandedNoThe {
+		return 100
+	}
+	// 2. Strong prefix match
+	if strings.HasPrefix(nameNorm, qNorm) || strings.HasPrefix(nameNoThe, qNoThe) || strings.HasPrefix(nameNorm, qExpanded) || strings.HasPrefix(nameNoThe, qExpandedNoThe) {
+		return 90
+	}
+	// 3. Literal substring match in product name
+	if strings.Contains(nameNorm, qNorm) || strings.Contains(nameNorm, qExpanded) {
+		return 80
+	}
+	// 4. Token match with Roman/Arabic numeral equivalence and optional platform token
+	qTokens := strings.Fields(qExpanded)
+	nameTokens := strings.Fields(nameNorm)
+	platTokens := strings.Fields(normalizeSearch(p.Platform))
+	nameSet := make(map[string]bool, len(nameTokens))
+	platSet := make(map[string]bool, len(platTokens))
+	for _, t := range nameTokens {
+		nameSet[normalizeNumeral(t)] = true
+	}
+	for _, t := range platTokens {
+		platSet[normalizeNumeral(t)] = true
+	}
+	allInName := true
+	allInNameOrPlat := true
+	matchedPlat := false
+	for _, qt := range qTokens {
+		nq := normalizeNumeral(qt)
+		if nameSet[nq] {
+			continue
+		}
+		allInName = false
+		if platSet[nq] || (qt == "ps4" && platSet["playstation"] && platSet["4"]) || (qt == "switch" && platSet["nintendo"] && platSet["switch"]) {
+			matchedPlat = true
+			continue
+		}
+		allInNameOrPlat = false
+	}
+	if allInName && len(qTokens) > 0 {
+		return 75
+	}
+	if allInNameOrPlat && matchedPlat && len(qTokens) > 0 {
+		return 70
+	}
+	return 0
 }
 
 // A small bounded edit-distance fallback for a full name or one word.
@@ -316,6 +449,108 @@ func homepage(database *sql.DB) gin.HandlerFunc {
 			if err != nil {
 				serverError(c)
 				return
+			}
+		}
+		// When the catalogue has been expanded beyond the original 6-product fixture,
+		// enrich the database-driven homepage blocks with up to 10 distinct in-stock
+		// products per section without inventing sales figures or duplicating items.
+		var allRows *sql.Rows
+		allRows, err = database.Query(productQuery)
+		if err != nil {
+			serverError(c)
+			return
+		}
+		allProducts := make([]product, 0)
+		for allRows.Next() {
+			p, err := scanProduct(allRows)
+			if err != nil {
+				allRows.Close()
+				serverError(c)
+				return
+			}
+			if p.PriceCents != nil {
+				allProducts = append(allProducts, p)
+			}
+		}
+		err = allRows.Err()
+		allRows.Close()
+		if err != nil {
+			serverError(c)
+			return
+		}
+		if len(allProducts) >= 20 {
+			const targetPerSection = 10
+			used := make(map[int64]bool)
+
+			// Block 2 (Popular games): keep DB-pinned products first, then fill up to 10.
+			for i := range blocks {
+				if blocks[i].ID == 2 && blocks[i].Type == "products" {
+					for _, p := range blocks[i].Products {
+						used[p.ID] = true
+					}
+					for _, p := range allProducts {
+						if len(blocks[i].Products) >= targetPerSection {
+							break
+						}
+						if !used[p.ID] {
+							blocks[i].Products = append(blocks[i].Products, p)
+							used[p.ID] = true
+						}
+					}
+				}
+			}
+
+			// Block 3 (Great deals): order up to 10 distinct products by actual calculated discount DESC.
+			byDiscount := append([]product(nil), allProducts...)
+			sort.Slice(byDiscount, func(i, j int) bool {
+				a, b := byDiscount[i], byDiscount[j]
+				if a.DiscountPercent != b.DiscountPercent {
+					return a.DiscountPercent > b.DiscountPercent
+				}
+				if *a.PriceCents != *b.PriceCents {
+					return *a.PriceCents < *b.PriceCents
+				}
+				return strings.ToLower(a.Name) < strings.ToLower(b.Name)
+			})
+			dealsLink := "/store?sort=price_asc"
+			for i := range blocks {
+				if blocks[i].ID == 3 && blocks[i].Type == "products" {
+					deals := make([]product, 0, targetPerSection)
+					for _, p := range byDiscount {
+						if len(deals) >= targetPerSection {
+							break
+						}
+						if !used[p.ID] {
+							deals = append(deals, p)
+							used[p.ID] = true
+						}
+					}
+					blocks[i].Products = deals
+					blocks[i].LinkURL = &dealsLink
+				}
+			}
+
+			// Add a Featured games section with up to 10 distinct remaining products.
+			featured := make([]product, 0, targetPerSection)
+			for _, p := range allProducts {
+				if len(featured) >= targetPerSection {
+					break
+				}
+				if !used[p.ID] {
+					featured = append(featured, p)
+					used[p.ID] = true
+				}
+			}
+			if len(featured) > 0 {
+				storeLink := "/store"
+				blocks = append(blocks, homeBlock{
+					ID:       4,
+					Type:     "products",
+					Title:    "Featured games",
+					Position: 4,
+					LinkURL:  &storeLink,
+					Products: featured,
+				})
 			}
 		}
 		c.JSON(http.StatusOK, gin.H{"items": blocks})

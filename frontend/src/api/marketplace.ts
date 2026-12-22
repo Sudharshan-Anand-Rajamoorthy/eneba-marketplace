@@ -8,6 +8,7 @@ export interface Product {
   region: string
   original_price_cents: number | null
   price_cents: number | null
+  discount_percent: number
 }
 export interface Offer { id: number; seller_id: number; seller_name: string; price_cents: number; stock: number }
 export interface ProductDetails { product: Product; offers: Offer[] }

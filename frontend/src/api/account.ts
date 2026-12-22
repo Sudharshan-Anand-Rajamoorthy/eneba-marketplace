@@ -18,6 +18,7 @@ async function request<T>(path: string, options: { token?: string; body?: unknow
 }
 export const accountApi = {
  auth: (mode: 'login'|'register', email: string, password: string) => request<AuthResult>(`/auth/${mode}`, {body:{email,password}}),
+ google: (credential: string) => request<AuthResult>('/auth/google', {body:{credential}}),
  me: (token: string, signal?: AbortSignal) => request<{user:User}>('/auth/me', {token, signal}),
  quote: (items: {offer_id:number;quantity:number}[], signal?: AbortSignal) => request<Quote>('/cart/quote', {body:{items}, signal}),
  checkout: (token:string, key:string, items:CheckoutItem[]) => request<Order>('/checkout', {token,key,body:{items}}),

@@ -78,5 +78,8 @@ func initialize(db *sql.DB) error {
  WHERE original_price_cents IS NULL AND slug IN ('hades-ii','stardew-valley','hollow-knight','minecraft-java-bedrock','elden-ring','forza-horizon-5')`); err != nil {
 		return err
 	}
+	if err = importCatalogue(tx, catalogueSnapshot); err != nil {
+		return fmt.Errorf("import catalogue: %w", err)
+	}
 	return tx.Commit()
 }

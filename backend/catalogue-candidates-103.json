@@ -1,0 +1,3340 @@
+[
+  {
+    "igdb_id": 1942,
+    "name": "The Witcher 3: Wild Hunt",
+    "platform": "Xbox One",
+    "summary": "The Witcher 3: Wild Hunt is an open-world action role-playing game developed by CD Projekt Red.\n\nSet in a dark fantasy world, the game follows Geralt of Rivia, a monster hunter searching for his adopted daughter, Ciri, while navigating political conflicts and supernatural threats. Gameplay features exploration, combat, character progression, and branching narratives shaped by player choices. Widely acclaimed for its writing, world-building, and depth, it is considered one of the most influential RPGs of its generation.",
+    "cover_id": "coaarl",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "Nintendo Switch 2",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1431993600,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 974,
+        "stock": 10
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1139,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 25076,
+    "name": "Red Dead Redemption 2",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Red Dead Redemption 2 is the epic tale of outlaw Arthur Morgan and the infamous Van der Linde gang, on the run across America at the dawn of the modern age.",
+    "cover_id": "co1q1f",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox One"
+    ],
+    "release_date": 1540512000,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1319,
+        "stock": 11
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1539,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 1877,
+    "name": "Cyberpunk 2077",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Cyberpunk 2077 is an open-world action-adventure game set in Night City, a sprawling metropolis driven by power, glamour, and body modification. Players assume the role of V, a mercenary outlaw in pursuit of a unique implant that holds the key to immortality. The game allows extensive customization of cyberware, skills, and playstyle. Choices made throughout the journey influence both the narrative and the world.",
+    "cover_id": "coaih8",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "Nintendo Switch 2",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Mac",
+      "Xbox One"
+    ],
+    "release_date": 1607558400,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2009,
+        "stock": 12
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2339,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 72,
+    "name": "Portal 2",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Sequel to the acclaimed Portal (2007), Portal 2 pits the protagonist of the original game, Chell, and her new robot friend, Wheatley, against more puzzles conceived by GLaDOS, an A.I. with the sole purpose of testing the Portal Gun's mechanics and taking revenge on Chell for the events of Portal. As a result of several interactions and revelations, Chell once again pushes to escape Aperture Science Labs.",
+    "cover_id": "co1rs4",
+    "genres": [
+      "Platform",
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360",
+      "Nintendo Switch"
+    ],
+    "release_date": 1303084800,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2719,
+        "stock": 13
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3159,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 233,
+    "name": "Half-Life 2",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "1998. HALF-LIFE sends a shock through the game industry with its combination of pounding action and continuous, immersive storytelling.\n\nNOW. By taking the suspense, challenge and visceral charge of the original, and adding startling new realism and responsiveness, Half-Life 2 opens the door to a world where the player's presence affects everything around them, from the physical environment to the behaviors even the emotions of both friends and enemies.",
+    "cover_id": "co1nmw",
+    "genres": [
+      "Shooter"
+    ],
+    "platforms": [
+      "Xbox",
+      "PlayStation 3",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1100563200,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3449,
+        "stock": 14
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3999,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 7331,
+    "name": "Uncharted 4: A Thief's End",
+    "platform": "PlayStation 4",
+    "summary": "Several years after his last adventure, retired fortune hunter, Nathan Drake, is forced back into the world of thieves. With the stakes much more personal, Drake embarks on a globe-trotting journey in pursuit of a historical conspiracy behind a fabled pirate treasure. His greatest adventure will test his physical limits, his resolve, and ultimately what he's willing to sacrifice to save the ones he loves.",
+    "cover_id": "co1r7h",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "release_date": 1462838400,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1064,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1229,
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "igdb_id": 7334,
+    "name": "Bloodborne",
+    "platform": "PlayStation 4",
+    "summary": "An action RPG in which the player embodies a Hunter who, after being transfused with the mysterious blood local to the city of Yharnam, sets off into a \"night of the Hunt\", an extended night in which Hunters may phase in and out of dream and reality in order to thin the outbreak of abominable beasts that plague the land and, for the more resilient and insightful Hunters, uncover the answers to the Hunt's many mysteries.",
+    "cover_id": "cob99l",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "release_date": 1427155200,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1439,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1659,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 11156,
+    "name": "Horizon Zero Dawn",
+    "platform": "PlayStation 4",
+    "summary": "Welcome to a vibrant world rich with the beauty of nature – but inhabited by awe-inspiring, highly advanced machines. As a young machine hunter named Aloy, you must unravel the mysteries of this world and find your own destiny.",
+    "cover_id": "co2una",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5"
+    ],
+    "release_date": 1488240000,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2189,
+        "stock": 18
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2519,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 75235,
+    "name": "Ghost of Tsushima",
+    "platform": "PlayStation 4",
+    "summary": "Uncover the hidden wonders of Tsushima in this open-world action adventure. Forge a new path and wage an unconventional war for the freedom of Tsushima. Challenge opponents with your katana, master the bow to eliminate distant threats, develop stealth tactics to ambush enemies in order to win over the mongols.",
+    "cover_id": "co2crj",
+    "genres": [
+      "Role-playing (RPG)",
+      "Hack and slash/Beat 'em up",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PlayStation 5"
+    ],
+    "release_date": 1594944000,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2959,
+        "stock": 19
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3399,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 19565,
+    "name": "Marvel's Spider-Man",
+    "platform": "PlayStation 4",
+    "summary": "Starring the world’s most iconic Super Hero, Spider-Man features the acrobatic abilities, improvisation and web-slinging that the wall-crawler is famous for, while also introducing elements never-before-seen in a Spider-Man game. From traversing with parkour and utilizing the environment, to new combat and blockbuster set pieces, it’s Spider-Man unlike any you’ve played before.",
+    "cover_id": "co1r77",
+    "genres": [
+      "Hack and slash/Beat 'em up",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "release_date": 1536278400,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3749,
+        "stock": 20
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4299,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 76882,
+    "name": "Sekiro: Shadows Die Twice",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Sekiro: Shadows Die Twice is an action-adventure game set in a reimagined late 1500s Sengoku-era Japan.\n\nPlayers control Wolf, a shinobi on a mission to rescue his kidnapped lord and seek revenge on his enemies. The game emphasizes precise sword combat, stealth, and mobility, replacing traditional RPG elements with a posture-based dueling system.",
+    "cover_id": "co2a23",
+    "genres": [
+      "Adventure"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox One"
+    ],
+    "release_date": 1553212800,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4559,
+        "stock": 21
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 5219,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 2155,
+    "name": "Dark Souls",
+    "platform": "Xbox One",
+    "summary": "Dark Souls is an action role-playing game developed by FromSoftware and published by Bandai Namco Entertainment. Released in September 2011 as a spiritual sequel to Demon's Souls, it is set in a dark, medieval fantasy world. It is renowned for its challenging gameplay, intricate level design, and deep lore. Players control a customizable character known as the Chosen Undead, embarking on a perilous journey to uncover the secrets of the cursed land of Lordran.\n\nDark Souls is known for its punishing difficulty, requiring players to carefully manage combat, stamina, and resources while navigating hostile environments filled with dangerous enemies and formidable bosses. The game features a unique multiplayer component, allowing players to leave messages for others, summon allies for cooperative play, or invade other players' worlds for PvP combat.\n\nThe original release of Dark Souls received critical acclaim for its atmospheric world, innovative mechanics, and rewarding gameplay, solidifying its place as a seminal title in the action RPG genre.",
+    "cover_id": "co1x78",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox 360",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1316649600,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1154,
+        "stock": 22
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1319,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 11133,
+    "name": "Dark Souls III",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Dark Souls III is an action role-playing game developed by FromSoftware and published by Bandai Namco Entertainment. Released in March 2016, it is the fourth entry in the Souls series and the final instalment in the Dark Souls trilogy. Set in the decaying kingdom of Lothric, players take on the role of the \"Ashen One,\" an undead warrior tasked with rekindling the First Flame to prevent the world from falling into darkness.\n\nThe game features challenging combat, intricate level design, and a deep, lore-rich narrative.",
+    "cover_id": "cob9ed",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox One"
+    ],
+    "release_date": 1458777600,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1559,
+        "stock": 23
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1779,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 11800,
+    "name": "Divinity: Original Sin II",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Divinity: Original Sin II is a single- and multiplayer top-down, party-based role-playing game with pen & paper RPG-like levels of freedom. It features turn-based combat, a strong focus on systematic gameplay and a well-grounded narrative.",
+    "cover_id": "co1y5v",
+    "genres": [
+      "Role-playing (RPG)",
+      "Strategy",
+      "Adventure"
+    ],
+    "platforms": [
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac"
+    ],
+    "release_date": 1505347200,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2369,
+        "stock": 24
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2279,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 538,
+    "name": "BioShock Infinite",
+    "platform": "Xbox One",
+    "summary": "BioShock Infinite is the third game in the BioShock series. It is not a direct sequel/prequel to any of the previous BioShock games but takes place in an entirely different setting, although it shares similar features, gameplay and concepts with the previous games. BioShock Infinite features a range of environments that force the player to adapt, with different weapons and strategies for each situation. Interior spaces feature close combat with enemies, but unlike previous games set in Rapture, the setting of Infinite contains open spaces with emphasis on sniping and ranged combat against as many as fifteen enemies at once.",
+    "cover_id": "co2n12",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Mac",
+      "Xbox 360",
+      "Xbox One"
+    ],
+    "release_date": 1364169600,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 3199,
+        "stock": 10
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3079,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 16,
+    "name": "Fallout: New Vegas",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "In this first-person Western RPG, the player takes on the role of Courier 6, barely surviving after being robbed of their cargo, shot and put into a shallow grave by a New Vegas mob boss. The Courier sets out to track down their robbers and retrieve their cargo, and winds up getting tangled in the complex ideological and socioeconomic web of the many factions and settlements of post-nuclear Nevada.",
+    "cover_id": "co1u60",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1287446400,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3249,
+        "stock": 11
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3899,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 103298,
+    "name": "Doom Eternal",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Doom Eternal is a first-person shooter developed by id Software and the sequel to Doom (2016). Players control the Doom Slayer as he fights to end a demonic invasion of Earth. Combat is built around aggressive resource management, where health, armor, and ammo are gained by executing, igniting, or chainsawing enemies. The game introduces platforming segments, destructible enemy weak points, an expanded weapon arsenal, and a multiplayer mode called Battlemode, where one player-controlled Slayer fights two player-controlled demons.",
+    "cover_id": "co3p5n",
+    "genres": [
+      "Shooter"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1584576000,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3959,
+        "stock": 12
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4739,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 103329,
+    "name": "Control",
+    "platform": "Xbox One",
+    "summary": "Control is a third-person action-adventure game set in the Federal Bureau of Control, a secretive U.S. government agency that studies paranormal phenomena. Players control Jesse Faden, who arrives at the Bureau's headquarters, the Oldest House, to find it invaded by a hostile force called the Hiss. Gameplay combines supernatural abilities with a shape-shifting firearm, and the environment is reactive and destructible.",
+    "cover_id": "co2evj",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Xbox One"
+    ],
+    "release_date": 1566864000,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1004,
+        "stock": 13
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1199,
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "igdb_id": 19564,
+    "name": "Death Stranding",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Death Stranding is an action game set in a post-apocalyptic United States.\n\nPlayers control Sam Porter Bridges, a courier tasked with reconnecting isolated cities via a communication network while delivering essential cargo. The gameplay blends traversal, resource management, and narrative elements, with a focus on social connectivity through asynchronous multiplayer. It is known for its unique mechanics, atmospheric world, and philosophical themes.",
+    "cover_id": "cocsvh",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)"
+    ],
+    "release_date": 1573171200,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1359,
+        "stock": 14
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1619,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 26226,
+    "name": "Celeste",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Help Madeline survive her inner demons on her journey to the top of Celeste Mountain, in this super-tight platformer from the creators of TowerFall. Brave hundreds of hand-crafted challenges, uncover devious secrets, and piece together the mystery of the mountain.",
+    "cover_id": "cob9dh",
+    "genres": [
+      "Platform",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "PlayStation 4",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1516838400,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2069,
+        "stock": 15
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2459,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 26855,
+    "name": "Dead Cells",
+    "platform": "Xbox One",
+    "summary": "Dead Cells is a 2D side-scrolling action platformer combining roguelike and Metroidvania design. Players control the Prisoner, an immortal creature that possesses corpses and fights through procedurally generated levels filled with mutated enemies. Combat centers on melee weapons, bows, traps, and dodging, with enemy patterns that reward careful observation. Death is permanent for each run, stripping the player of most collected items, though an in-game currency called Cells allows for purchasing upgrades that persist between attempts. Levels are assembled from pre-designed sections in randomized configurations, and progression through the game unlocks new traversal abilities via collectible Runes.",
+    "cover_id": "co7jfv",
+    "genres": [
+      "Platform",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "PlayStation 5",
+      "Mac",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1533513600,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2799,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3319,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 12517,
+    "name": "Undertale",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "A small child falls into the Underground, where monsters have long been banished by humans and are hunting every human that they find. The player controls the child as they try to make it back to the Surface through hostile environments, all the while engaging with a turn-based combat system with puzzle-solving and bullet hell elements, as well as other unconventional game mechanics.",
+    "cover_id": "cob1t2",
+    "genres": [
+      "Puzzle",
+      "Role-playing (RPG)",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "PlayStation Vita",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1442275200,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3549,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4199,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 1879,
+    "name": "Terraria",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Terraria is a 2D sandbox action-adventure game with platforming and role-playing elements. Players create a character and are placed in a procedurally generated world where they mine resources, craft equipment, build structures, and fight enemies. Progression is driven by defeating bosses that unlock new tiers of items, biomes, and challenges. The game features a class system based on equipped gear, NPC recruitment tied to achievements, and supports both single-player and multiplayer modes. Terraria also includes official modding support through the tModLoader framework.",
+    "cover_id": "coaamg",
+    "genres": [
+      "Platform",
+      "Role-playing (RPG)",
+      "Simulator",
+      "Strategy",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "Nintendo 3DS",
+      "Windows Phone",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Wii U",
+      "PlayStation Vita",
+      "Xbox 360",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1305504000,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4319,
+        "stock": 18
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 5099,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 7346,
+    "name": "The Legend of Zelda: Breath of the Wild",
+    "platform": "Nintendo Switch",
+    "summary": "The Legend of Zelda: Breath of the Wild is the first 3D open-world game in the Zelda series. Link can travel anywhere and be equipped with weapons and armor found throughout the world to grant him various bonuses. Unlike many games in the series, Breath of the Wild does not impose a specific order in which quests or dungeons must be completed. While the game still has environmental obstacles such as weather effects, inhospitable lands, or powerful enemies, many of them can be overcome using the right method. A lot of critics ranked Breath of the Wild as one of the best video games of all time.",
+    "cover_id": "co3p2d",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "Wii U",
+      "Nintendo Switch"
+    ],
+    "release_date": 1488499200,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1094,
+        "stock": 19
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1289,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 26758,
+    "name": "Super Mario Odyssey",
+    "platform": "Nintendo Switch",
+    "summary": "Explore incredible places far from the Mushroom Kingdom as you join Mario and his new ally Cappy on a massive, globe-trotting 3D adventure. Use amazing new abilities, like the power to capture and control objects, animals, and enemies to collect Power Moons so you can power up the Odyssey airship and save Princess Peach from Bowser’s wedding plans!",
+    "cover_id": "co1mxf",
+    "genres": [
+      "Platform",
+      "Adventure"
+    ],
+    "platforms": [
+      "Nintendo Switch 2",
+      "Nintendo Switch"
+    ],
+    "release_date": 1509062400,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1479,
+        "stock": 20
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1739,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 26764,
+    "name": "Mario Kart 8 Deluxe",
+    "platform": "Nintendo Switch",
+    "summary": "Hit the road with the definitive version of Mario Kart 8 and play anytime, anywhere! Race your friends or battle them in a revised battle mode on new and returning battle courses. Play locally in up to 4-player multiplayer in 1080p while playing in TV Mode. Every track from the Wii U version, including DLC, makes a glorious return. Plus, the Inklings appear as all-new guest characters, along with returning favorites, such as King Boo, Dry Bones, and Bowser Jr.!",
+    "cover_id": "co213p",
+    "genres": [
+      "Racing",
+      "Arcade"
+    ],
+    "platforms": [
+      "Nintendo Switch 2",
+      "Nintendo Switch"
+    ],
+    "release_date": 1493337600,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2249,
+        "stock": 21
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2639,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 109462,
+    "name": "Animal Crossing: New Horizons",
+    "platform": "Nintendo Switch",
+    "summary": "Escape to a deserted island and create your own paradise as you explore, create, and customize in Animal Crossing: New Horizons. Your island getaway has a wealth of natural resources that can be used to craft everything from tools to creature comforts. You can hunt down insects at the crack of dawn, decorate your paradise throughout the day, or enjoy sunset on the beach while fishing in the ocean. The time of day and season match real life, so each day on your island is a chance to check in and find new surprises all year round.",
+    "cover_id": "co3wls",
+    "genres": [
+      "Simulator"
+    ],
+    "platforms": [
+      "Nintendo Switch"
+    ],
+    "release_date": 1584662400,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 3039,
+        "stock": 22
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3559,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 115289,
+    "name": "Hollow Knight: Silksong",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Hollow Knight: Silksong is the epic sequel to Hollow Knight, the epic action-adventure of bugs and heroes. As the lethal hunter Hornet, journey to all-new lands, discover new powers, battle vast hordes of bugs and beasts and uncover ancient secrets tied to your nature and your past.",
+    "cover_id": "cobebu",
+    "genres": [
+      "Platform",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "Linux",
+      "Nintendo Switch 2",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Mac",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1756944000,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3849,
+        "stock": 23
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3799,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 40477,
+    "name": "Slay the Spire",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Slay the Spire is a single-player roguelike deck-building game. Players choose from four characters, each with a unique set of cards, and attempt to climb a procedurally generated spire consisting of multiple floors of increasingly difficult enemies and bosses. Combat uses a card-based system where players build and refine their deck on the fly from rewards earned through encounters. Between battles, players collect relics that provide permanent buffs and make strategic choices about which paths to take, which cards to add or remove, and how to spend limited resources. The game is widely credited with popularizing the roguelike deck-building genre.",
+    "cover_id": "co1iyf",
+    "genres": [
+      "Role-playing (RPG)",
+      "Strategy",
+      "Turn-based strategy (TBS)",
+      "Adventure",
+      "Indie",
+      "Card & Board Game"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1548201600,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4679,
+        "stock": 24
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4619,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 90558,
+    "name": "Satisfactory",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Satisfactory is a first-person factory simulation game set on an alien planet. Players take the role of a Pioneer, an employee of the megacorporation FICSIT Inc., tasked with harvesting natural resources and constructing increasingly complex automated production lines. The goal is to manufacture components for \"Project Assembly,\" delivered via a space elevator to an orbital platform. The game features a hand-crafted open world spanning approximately 30 square kilometers across multiple biomes, a tiered technology progression system, cooperative multiplayer, and extensive logistics management through conveyor belts, pipelines, and vehicles.",
+    "cover_id": "co8tfy",
+    "genres": [
+      "Simulator",
+      "Strategy",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PC (Microsoft Windows)",
+      "PlayStation 5"
+    ],
+    "release_date": 1725926400,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1599,
+        "stock": 11
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1579,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 7046,
+    "name": "Factorio",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "You will be mining resources, researching technologies, building infrastructure, automating production and fighting enemies. Use your imagination to design your factory, combine simple elements into ingenious structures, apply management skills to keep it working and finally protect it from the creatures who don't really like you.",
+    "cover_id": "co1tfy",
+    "genres": [
+      "Real Time Strategy (RTS)",
+      "Simulator",
+      "Strategy",
+      "Indie"
+    ],
+    "platforms": [
+      "Linux",
+      "Nintendo Switch 2",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Nintendo Switch"
+    ],
+    "release_date": 1597363200,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1949,
+        "stock": 12
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2399,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 11737,
+    "name": "Outer Wilds",
+    "platform": "Xbox One",
+    "summary": "Outer Wilds is a critically-acclaimed and award-winning open world mystery about a solar system trapped in an endless time loop. The newest member of the space program in a small village on the planet Timber Hearth, the player navigates a space shuttle and travels across their solar system to get to the bottom of its mysteries by exploring the cosmos and gathering the knowledge hidden within each of the system's planets, left behind by another civilization in the distant past.",
+    "cover_id": "co65ac",
+    "genres": [
+      "Puzzle",
+      "Simulator",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1559001600,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2639,
+        "stock": 13
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3239,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 9254,
+    "name": "Subnautica",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Descend into the depths of an alien underwater world filled with wonder and peril. Craft equipment, pilot submarines and out-smart wildlife to explore lush coral reefs, volcanoes, cave systems, and more, all while trying to survive.",
+    "cover_id": "coa938",
+    "genres": [
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "Nintendo Switch 2",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "SteamVR",
+      "PlayStation 5",
+      "Mac",
+      "Oculus Rift",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1516665600,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3349,
+        "stock": 14
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4099,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 3042,
+    "name": "Dying Light",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Dying Light is a first-person, action survival horror game set in a vast and dangerous open world. During the day, players traverse an expansive urban environment overrun by a vicious outbreak, scavenging the world for supplies and crafting weapons to defend against the growing infected population. At night, the hunter becomes the hunted, as the infected become aggressive and more dangerous. Most frightening are the predators which only appear after sundown. Players must use everything in their power to survive until the morning’s first light.",
+    "cover_id": "co65yq",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Mac",
+      "Xbox One"
+    ],
+    "release_date": 1422230400,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4079,
+        "stock": 15
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4979,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 102584,
+    "name": "Dying Light 2: Stay Human",
+    "platform": "Xbox One",
+    "summary": "The last great human settlement exists within an unforgiving, infected world. Exceptional agility and combat skills make you a powerful ally and a valuable commodity. With your unique abilities you have the power to be an agent of change within this decaying metropolis. Use it wisely.",
+    "cover_id": "co65yk",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Xbox One"
+    ],
+    "release_date": 1643846400,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1034,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1259,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 9730,
+    "name": "Firewatch",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Firewatch is a single-player first-person video game where you, as a man named Henry, explore the Wyoming wilderness after taking a summer job as a fire lookout. What is supposed to be a peaceful respite from your complicated life takes a turn when you start to question some of the things that are happening to you.\n\nYour only human connection is over a handheld radio, which you’ll use to speak with your supervisor Delilah about the things both of you are experiencing.",
+    "cover_id": "cob1ts",
+    "genres": [
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1454976000,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1399,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1699,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 1020,
+    "name": "Grand Theft Auto V",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Grand Theft Auto V is a vast open world game set in Los Santos, a sprawling sun-soaked metropolis struggling to stay afloat in an era of economic uncertainty and cheap reality TV. The game blends storytelling and gameplay in new ways as players repeatedly jump in and out of the lives of the game’s three lead characters, playing all sides of the game’s interwoven story.",
+    "cover_id": "co2lbd",
+    "genres": [
+      "Shooter",
+      "Racing",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 3",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Xbox 360",
+      "Xbox One"
+    ],
+    "release_date": 1379376000,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1034,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1259,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 472,
+    "name": "The Elder Scrolls V: Skyrim",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Skyrim reimagines and revolutionizes the open-world fantasy epic, bringing to life a complete virtual world open for you to explore any way you choose. Play any type of character you can imagine, and do whatever you want; the legendary freedom of choice, storytelling, and adventure of The Elder Scrolls is realized like never before.",
+    "cover_id": "cocs1l",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1320883200,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1399,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1699,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 732,
+    "name": "Grand Theft Auto: San Andreas",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Returning after his mother's murder to the semi-fictional city of Los Santos (based on Los Angeles), Carl Johnson, a former gang banger, must take back the streets for his family and friends by gaining respect and once again gaining control over the streets. However, a story filled with crime, lies and corruption will lead him to trudge the entire state of San Andreas (based on California and Nevada) to rebuild his life.",
+    "cover_id": "co2lb9",
+    "genres": [
+      "Shooter",
+      "Racing",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox",
+      "PlayStation 3",
+      "PlayStation 4",
+      "Windows Phone",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Xbox 360",
+      "PlayStation 2"
+    ],
+    "release_date": 1098748800,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2129,
+        "stock": 18
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2579,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 71,
+    "name": "Portal",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Waking up in a seemingly empty laboratory, the player is made to complete various physics-based puzzle challenges through numerous test chambers in order to test out the new Aperture Science Handheld Portal Device, without an explanation as to how, why or by whom.",
+    "cover_id": "coay61",
+    "genres": [
+      "Platform",
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360",
+      "Nintendo Switch"
+    ],
+    "release_date": 1191974400,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2879,
+        "stock": 19
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3479,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 19560,
+    "name": "God of War",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "God of War is the sequel to God of War III as well as a continuation of the canon God of War chronology. Unlike previous installments, this game focuses on Norse mythology and follows an older and more seasoned Kratos and his son Atreus in the years since the third game. It is in this harsh, unforgiving world that he must fight to survive… and teach his son to do the same.",
+    "cover_id": "cobkt6",
+    "genres": [
+      "Role-playing (RPG)",
+      "Hack and slash/Beat 'em up",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5"
+    ],
+    "release_date": 1524182400,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3649,
+        "stock": 20
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4399,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 1009,
+    "name": "The Last of Us",
+    "platform": "PlayStation 3",
+    "summary": "The Last of Us is a third-person action-adventure game featuring a mix of exploration, stealth and combat. Players face both infected creatures and hostile human enemies while progressing through varied environments. The game includes a narrative-driven single-player campaign and a competitive online multiplayer mode called Factions. Trophy support is included, and additional downloadable content was made available separately.",
+    "cover_id": "co1r7f",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3"
+    ],
+    "release_date": 1371168000,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4439,
+        "stock": 21
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 5339,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 127,
+    "name": "Assassin's Creed II",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Discover an intriguing and epic story of power, revenge and conspiracy set during a pivotal moment in history: the Italian Renaissance.\nExperience the freedom and immersion of an all new open world and mission structure with settings such as the rooftops and canals of beautiful Venice. Your options in combat, assassination and escape are vast, with many new weapons, settings and gameplay elements.",
+    "cover_id": "co1rcf",
+    "genres": [
+      "Platform",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1258416000,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1124,
+        "stock": 22
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1139,
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "igdb_id": 20,
+    "name": "BioShock",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "BioShock is a horror-themed first-person shooter set in a steampunk underwater dystopia. The player is urged to turn everything into a weapon: biologically modifying their own body with Plasmids, hacking devices and systems, upgrading their weapons, crafting new ammo variants, and experimenting with different battle techniques are all possible. The game is described by the developers as a spiritual successor to their previous PC title System Shock 2. BioShock received high praise in critical reviews for its atmospheric audio and visual quality, absorbing and original plot and its unique gaming experience.",
+    "cover_id": "co2mli",
+    "genres": [
+      "Shooter",
+      "Puzzle",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1187654400,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1519,
+        "stock": 23
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1539,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 733,
+    "name": "Grand Theft Auto: Vice City",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "In the year 1986, Tommy Vercetti is heavily indebted to his mafia superiors after a drug deal gone awry, but his dreams of taking over Vice City (based on Miami) push him down a different path. Featuring a wide variety of vehicles and weapons, radio stations playing hit songs from the era and an intense atmosphere, GTA: Vice City is an open-world sandbox satire of '80's Miami.",
+    "cover_id": "co2lbb",
+    "genres": [
+      "Shooter",
+      "Racing",
+      "Adventure",
+      "Arcade"
+    ],
+    "platforms": [
+      "Xbox",
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "PlayStation 2"
+    ],
+    "release_date": 1035676800,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2309,
+        "stock": 24
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2339,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 231,
+    "name": "Half-Life",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Half-Life is a 1998 first-person shooter (FPS) game developed by Valve Corporation and published by Sierra Studios for Windows. It was Valve's debut product and the first game in the Half-Life series. The player assumes the role of Gordon Freeman, a theoretical physicist who must escape from the Black Mesa Research Facility after it is overrun by aliens following a disastrous scientific experiment. Its gameplay consists of diverse combat, exploration and puzzles.",
+    "cover_id": "coc2ea",
+    "genres": [
+      "Shooter",
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac"
+    ],
+    "release_date": 911433600,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 3119,
+        "stock": 10
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3159,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 74,
+    "name": "Mass Effect 2",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Are you prepared to lose everything to save the galaxy? You'll need to be, Commander Shephard. It's time to bring together your greatest allies and recruit the galaxy's fighting elite to continue the resistance against the invading Reapers. So steel yourself, because this is an astronomical mission where sacrifices must be made. You'll face tougher choices and new, deadlier enemies. Arm yourself and prepare for an unforgettable intergalactic adventure.\n\nGame Features:\n\nShift the fight in your favour. Equip yourself with powerful new weapons almost instantly thanks to a new inventory system. Plus, an improved health regeneration system means you'll spend less time hunting for restorative items.\n\nMake every decision matter. Divisive crew members are just the tip of the iceberg, Commander, because you'll also be tasked with issues of intergalactic diplomacy. And time's a wastin' so don't be afraid to use new prompt-based actions that let you interrupt conversations, even if they could alter the fate of your crew...and the galaxy.\n\nForge new alliances, carefully. You'll fight alongside some of your most trustworthy crew members, but you'll also get the opportunity to recruit new talent. Just choose your new partners with care because the fate of the galaxy rests on your shoulders, Commander.",
+    "cover_id": "co20ac",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1264464000,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3949,
+        "stock": 11
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3999,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 501,
+    "name": "Batman: Arkham City",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Batman: Arkham City builds upon the intense, atmospheric foundation of Batman: Arkham Asylum, sending players soaring into Arkham City, the new maximum security \"home\" for all of Gotham City's thugs, gangsters and insane criminal masterminds.\n\nSet inside the heavily fortified walls of a sprawling district in the heart of Gotham City, this highly anticipated sequel introduces a brand-new story that draws together a new all-star cast of classic characters and murderous villains from the Batman universe, as well as a vast range of new and enhanced gameplay features to deliver the ultimate experience as the Dark Knight.",
+    "cover_id": "co1voh",
+    "genres": [
+      "Hack and slash/Beat 'em up",
+      "Adventure"
+    ],
+    "platforms": [
+      "OnLive Game System",
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360",
+      "Nintendo Switch"
+    ],
+    "release_date": 1318896000,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4799,
+        "stock": 12
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4859,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 500,
+    "name": "Batman: Arkham Asylum",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Batman: Arkham Asylum is an action-adventure game developed by Rocksteady Studios and published by Warner Bros. Interactive Entertainment. Released in 2009, it follows Batman as he battles the Joker, who seizes control of Arkham Asylum and frees its inmates. The game features stealth, combat, and detective elements, with players using Batman's gadgets and skills to subdue enemies and solve puzzles.\n\nSet in a dark, immersive version of Gotham, the story explores Batman’s psychological battle with his foes, including Harley Quinn, Bane, and Scarecrow. The game received critical acclaim for its gameplay, atmosphere, and storytelling, becoming a defining title in superhero video games.",
+    "cover_id": "co1voj",
+    "genres": [
+      "Hack and slash/Beat 'em up",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "Ouya",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360",
+      "Nintendo Switch"
+    ],
+    "release_date": 1251158400,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 974,
+        "stock": 13
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1229,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 434,
+    "name": "Red Dead Redemption",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "A modern-day Western epic, Red Dead Redemption takes John Marston, a relic from the fast-closing time of the gunslinger, through an open world filled with wildlife, mini-games, and shootouts. Marston sets out to hunt down his old gang mates for the government, who have taken away his family. Along his journey, he meets many characters emblematic of the Wild West, heroism, and the new civilization.",
+    "cover_id": "co2lcv",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1274140800,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1319,
+        "stock": 14
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1659,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 73,
+    "name": "Mass Effect",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Mass Effect is an action role-playing game set in the year 2183. The player takes the role of Commander Shepard, a customizable character who serves as Executive Officer aboard the SSV Normandy. After a routine mission goes wrong, Shepard assembles a squad and pursues a threat that escalates into a galaxy-wide conflict. The game features real-time squad-based combat where players choose companions and tactics suited to different enemy types, from biotic-wielding opponents to heavily armored machines.\n\nThe game spans a large science fiction universe, with explorable locations ranging from the Citadel space station to alien homeworlds and remote outposts. Player decisions affect mission outcomes, crew relationships, and the overarching narrative across the trilogy.",
+    "cover_id": "co1x7o",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1195516800,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2009,
+        "stock": 15
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2519,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 1164,
+    "name": "Tomb Raider",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Tomb Raider explores the intense and gritty origin story of Lara Croft and her ascent from a young woman to a hardened survivor. Armed only with raw instincts and the ability to push beyond the limits of human endurance, Lara must fight to unravel the dark history of a forgotten island to escape its relentless hold.",
+    "cover_id": "co1rbu",
+    "genres": [
+      "Shooter",
+      "Platform",
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1362441600,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2719,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3399,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 529,
+    "name": "Far Cry 3",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Explore an island playground as stunningly beautiful as it is diverse – from mountain ranges to swampy grasslands and white sandy beaches. Fight your way through the island’s towns, temples, river ports and more.\n\nEncounter a diverse and realistic cast of characters, including one of Far Cry’s most notorious villains: Vaas Montenegro. Dive into this deep and enriching story where morals are questionable and hope is all but abandoned.",
+    "cover_id": "co1vpd",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1354060800,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3449,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4299,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 565,
+    "name": "Uncharted 2: Among Thieves",
+    "platform": "PlayStation 3",
+    "summary": "In the sequel to Drake's Fortune, Nathan Drake comes across a map that showcases the location of Marco Polo's missing ships. It takes him on a journey to find the infamous Cintamani Stone, and uncover the truth behind it.",
+    "cover_id": "co1tnb",
+    "genres": [
+      "Shooter",
+      "Platform",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3"
+    ],
+    "release_date": 1255392000,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4199,
+        "stock": 18
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 5219,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 731,
+    "name": "Grand Theft Auto IV",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Grand Theft Auto IV is an action-adventure video game developed by Rockstar North and published by Rockstar Games. It is the eleventh title in the Grand Theft Auto series, and the first main entry since 2004's Grand Theft Auto: San Andreas.\n\nThe game is played from a third-person perspective and its world is navigated on-foot or by vehicle. Throughout the single-player mode, players play as Niko Bellic. An online multiplayer mode is included with the game, allowing up to 32 players to engage in both co-operative and competitive gameplay in a recreation of the single-player setting.\n\nTwo expansion packs were later released for the game, The Lost and Damned and The Ballad of Gay Tony, which both feature new plots that are interconnected with the main Grand Theft Auto IV storyline, and follow new protagonists.",
+    "cover_id": "co2lbv",
+    "genres": [
+      "Shooter",
+      "Racing",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1209427200,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1439,
+        "stock": 20
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1779,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 7351,
+    "name": "Doom",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Developed by id software, the studio that pioneered the first-person shooter genre and created multiplayer Deathmatch, Doom returns as a brutally fun and challenging modern-day shooter experience. Relentless demons, impossibly destructive guns, and fast, fluid movement provide the foundation for intense, first-person combat – whether you’re obliterating demon hordes through the depths of Hell in the single-player campaign, or competing against your friends in numerous multiplayer modes. Expand your gameplay experience using Doom SnapMap game editor to easily create, play, and share your content with the world.",
+    "cover_id": "co1nc7",
+    "genres": [
+      "Shooter"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox One"
+    ],
+    "release_date": 1463011200,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2189,
+        "stock": 21
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2279,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 533,
+    "name": "Dishonored",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Dishonored is an immersive first-person action game that casts you as a supernatural assassin driven by revenge. With Dishonored’s flexible combat system, creatively eliminate your targets as you combine the supernatural abilities, weapons and unusual gadgets at your disposal. Pursue your enemies under the cover of darkness or ruthlessly attack them head on with weapons drawn. The outcome of each mission plays out based on the choices you make.",
+    "cover_id": "coabgu",
+    "genres": [
+      "Puzzle",
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1349740800,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2959,
+        "stock": 22
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3079,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 7599,
+    "name": "Life Is Strange",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Life Is Strange is a five part episodic game that sets out to revolutionize story based choice and consequence games by allowing the player to rewind time and affect the past, present and future.",
+    "cover_id": "co1r8e",
+    "genres": [
+      "Puzzle",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Xbox 360",
+      "Xbox One"
+    ],
+    "release_date": 1422489600,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3749,
+        "stock": 23
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3899,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 1011,
+    "name": "Borderlands 2",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "A new era of shoot and loot is about to begin. Play as one of four new vault hunters facing off against a massive new world of creatures, psychos and the evil mastermind, Handsome Jack. Make new friends, arm them with a bazillion weapons and fight alongside them in 4 player co-op on a relentless quest for revenge and redemption across the undiscovered and unpredictable living planet.",
+    "cover_id": "co9ba3",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "PlayStation Vita",
+      "Xbox 360",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1347926400,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4559,
+        "stock": 24
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4739,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 623,
+    "name": "Call of Duty 4: Modern Warfare",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Call of Duty 4: Modern Warfare differs from previous installments of the Call of Duty series. Previous Call of Duty games have a distinct three country-specific campaign style, while Call of Duty 4 has a more film-like plot with interlaced story lines from the perspectives of Sgt. Paul Jackson of the Marines 1st Force Recon and Sgt. 'Soap' MacTavish of the British 22nd SAS Regiment.",
+    "cover_id": "co1wko",
+    "genres": [
+      "Shooter",
+      "Simulator"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1194220800,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1154,
+        "stock": 10
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1199,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 75,
+    "name": "Mass Effect 3",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Mass Effect 3 is an action role-playing game in which Commander Shepard leads a final campaign against the Reapers, a machine race that has invaded Earth and is conquering civilizations across the galaxy. Players recruit squad members from various species and classes, forge alliances, and make choices that determine which characters survive. Combat features squad-based tactics with combinable biotic and tech powers, blind fire, and enhanced melee attacks.\n\nThe game includes a cooperative multiplayer mode where up to four players fight waves of enemies to liberate conflict zones. Progress in multiplayer contributes to war preparedness in the single-player campaign. New and returning squad members join Shepard's team, including soldier James Vega and EDI, an AI in a physical body.",
+    "cover_id": "co1x7q",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)",
+      "Strategy",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1330992000,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1559,
+        "stock": 11
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1619,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 26192,
+    "name": "The Last of Us Part II",
+    "platform": "PlayStation 4",
+    "summary": "The Last of Us Part II is an action-adventure game set five years after the events of The Last of Us. The player traverses post-apocalyptic environments such as buildings and forests to advance the story. They can use firearms, improvised weapons, and stealth to defend against hostile humans and cannibalistic creatures infected by a mutated strain of the Cordyceps fungus. The game intermittently switches control between Ellie and Abby, and also briefly Joel in the opening sequence. The nimble nature of the player character introduces platforming elements, allowing the player to jump and climb to traverse environments and gain advantages during combat.",
+    "cover_id": "co5ziw",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PlayStation 5"
+    ],
+    "release_date": 1592524800,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2369,
+        "stock": 12
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2459,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 1970,
+    "name": "Assassin's Creed IV Black Flag",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Assassin’s Creed IV Black Flag begins in 1715, when pirates established a lawless republic in the Caribbean and ruled the land and seas. These outlaws paralyzed navies, halted international trade, and plundered vast fortunes. They threatened the power structures that ruled Europe, inspired the imaginations of millions, and left a legacy that still endures.",
+    "cover_id": "co4qfn",
+    "genres": [
+      "Adventure"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "PlayStation 3",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Wii U",
+      "Xbox 360",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1383004800,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 3199,
+        "stock": 13
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3319,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 18,
+    "name": "Max Payne",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Max Payne is a man with nothing to lose in the violent, cold urban night. A fugitive undercover cop framed for murder, hunted by cops and the mob, Max is a man with his back against the wall, fighting a battle he cannot hope to win. Max Payne is a relentless story-driven game about a man on the edge, fighting to clear his name while struggling to uncover the truth about his slain family amongst a myriad of plot-twists and twisted thugs in the gritty bowels of New York during the century's worst blizzard.\n\nThe groundbreaking original cinematic action-shooter, Max Payne introduced the concept of Bullet Time in videogames. Through its stylish slow-motion gunplay combined with a dark and twisted story, Max Payne redefined the action-shooter genre.",
+    "cover_id": "co3wb2",
+    "genres": [
+      "Shooter"
+    ],
+    "platforms": [
+      "Xbox",
+      "PlayStation 3",
+      "PlayStation 4",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Xbox 360",
+      "Xbox One",
+      "PlayStation 2"
+    ],
+    "release_date": 995846400,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3249,
+        "stock": 14
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4199,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 128,
+    "name": "Assassin's Creed",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Assassin's Creed is a non-linear action-adventure video game, during which the player controls a 12th-century Levantine Assassin named Altaïr Ibn-La'Ahad during the Third Crusade, whose life is experienced through the Animus by his 21st century descendant, Desmond Miles.",
+    "cover_id": "co1rrw",
+    "genres": [
+      "Platform",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1194912000,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3959,
+        "stock": 15
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 5099,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 113112,
+    "name": "Hades",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "A rogue-lite hack and slash dungeon crawler in which Zagreus, son of Hades the Greek god of the dead, attempts to escape his home and his oppressive father by fighting the souls of the dead through the various layers of the ever-shifting underworld, while getting to know and forging relationships with its inhabitants.",
+    "cover_id": "cob9kr",
+    "genres": [
+      "Role-playing (RPG)",
+      "Hack and slash/Beat 'em up",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "PlayStation 5",
+      "Mac",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1600300800,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1004,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1289,
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "igdb_id": 15,
+    "name": "Fallout 3",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Fallout 3 from the creators of the award-winning Oblivion, featuring one of the most realized game worlds ever created. Create any kind of character you want and explore the open wastes of post-apocalyptic Washington D.C. Every minute is a fight for survival as you encounter Super Mutants, Ghouls, Raiders and other dangers of the Wasteland. Prepare for the future.\n\nThe third game in the Fallout series, Fallout 3 is a singleplayer action role-playing game (RPG) set in a post-apocalyptic Washington DC. Combining the horrific insanity of the Cold War era theory of mutually assured destruction gone terribly wrong, with the kitschy naivety of American 1950s nuclear propaganda, Fallout 3 will satisfy both players familiar with the popular first two games in its series as well as those coming to the franchise for the first time.",
+    "cover_id": "co1ycw",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1225152000,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1359,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1739,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 113,
+    "name": "Assassin's Creed Brotherhood",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Assassin's Creed Brotherhood is an action-adventure game set in Rome, where Master Assassin Ezio Auditore takes on the Templar Order. Players recruit and command a Brotherhood of Assassins to dismantle the corrupt powers entrenched in the city. The game combines stealth, combat, and leadership as Ezio rallies allies to fight alongside him.\n\nThe game also introduces a multiplayer mode to the series, where players choose from a roster of unique characters with distinct weapons and assassination techniques, competing against each other online.",
+    "cover_id": "cocdky",
+    "genres": [
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1289865600,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2069,
+        "stock": 18
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2639,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 76,
+    "name": "Dragon Age: Origins",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Dragon Age: Origins is a third-person role-playing game described as a spiritual successor to Baldur's Gate and Neverwinter Nights franchises. Players create their own character by customizing gender and appearance as well as choosing a race and class. Combat is in real time with the ability to pause at any moment: tactical options include an editor which allows the player to give the AI detailed instructions on how to behave in every possible situation. Although the main storyline is the same for every character created, the game features six unique prologues, two for each race. Dragon Age: Origins received critical acclaim upon release, with praise mostly directed at its story, setting, characters, music and combat system.",
+    "cover_id": "co2mvs",
+    "genres": [
+      "Role-playing (RPG)"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1257206400,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2799,
+        "stock": 19
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3559,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 9630,
+    "name": "Fallout 4",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Bethesda Game Studios welcome you to the world of Fallout 4, their most ambitious game ever, and the next generation of open-world gaming. As the sole survivor of Vault 111, you enter a world destroyed by nuclear war. Every second is a fight for survival, and every choice is yours. Only you can rebuild and determine the fate of the Wasteland. Welcome home.",
+    "cover_id": "co1yc6",
+    "genres": [
+      "Shooter",
+      "Role-playing (RPG)"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Xbox One"
+    ],
+    "release_date": 1447027200,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3549,
+        "stock": 20
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3799,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 1871,
+    "name": "The Walking Dead",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "The Walking Dead: Season One (also known as The Walking Dead: The Game) is an episodic interactive drama graphic adventure video game developed and published by Telltale Games. Based on Robert Kirkman's The Walking Dead comic book series, the game consists of five episodes, released between April and November 2012. It is available for Android, iOS, Kindle Fire HDX, Microsoft Windows, Mac OS X, PlayStation 3, PlayStation Vita, Xbox 360, PlayStation 4 and Xbox One. The game is the first of The Walking Dead video game series published by Telltale.",
+    "cover_id": "co2j1g",
+    "genres": [
+      "Point-and-click",
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "PlayStation Vita",
+      "Xbox 360",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1335225600,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4319,
+        "stock": 21
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4619,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 375,
+    "name": "Metal Gear Solid",
+    "platform": "PlayStation 3",
+    "summary": "Metal Gear Solid is a stealth game created by Hideo Kojima which follows the MSX2 video games Metal Gear and Metal Gear 2: Solid Snake. Despite a transition to 3D, Metal Gear Solid's gameplay remains similar to his predecessors. The game utilizes a traditional top-down view and the player must navigate the protagonist Solid Snake through the game's areas without being detected. Detection will set off an alarm which draws armed enemies to his location. Conversations with Snake's allies and cutscenes are used extensively to advance the plot and gain more insight into it. Metal Gear Solid is regarded as one of the greatest and most important video games of all time, and helped popularize the stealth genre and in-engine cinematic cutscenes.",
+    "cover_id": "cobpak",
+    "genres": [
+      "Shooter",
+      "Tactical",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation",
+      "PlayStation Portable"
+    ],
+    "release_date": 904780800,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1094,
+        "stock": 22
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1169,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 6036,
+    "name": "The Last of Us Remastered",
+    "platform": "PlayStation 4",
+    "summary": "The Last of Us Remastered is an updated release of the PS3 game The Last of Us. It is identical to the PS3 version but runs at a 1080p resolution and incorporates character models with a higher resolution. There are also improved shadows and lighting, upgraded textures, 60 frames per second and other types of improvements. In addition to the base game, two map packs and the expansion The Last of Us: Left Behind are included.",
+    "cover_id": "co5zks",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4"
+    ],
+    "release_date": 1406332800,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1479,
+        "stock": 23
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1579,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 119171,
+    "name": "Baldur's Gate III",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "An ancient evil has returned to Baldur's Gate, intent on devouring it from the inside out. The fate of Faerun lies in your hands. Alone, you may resist. But together, you can overcome.",
+    "cover_id": "co670h",
+    "genres": [
+      "Role-playing (RPG)",
+      "Strategy",
+      "Turn-based strategy (TBS)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "Xbox Series X|S",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Mac"
+    ],
+    "release_date": 1691020800,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2249,
+        "stock": 24
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2399,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 132,
+    "name": "Warcraft III: Reign of Chaos",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Warcraft III: Reign of Chaos is a real-time strategy game set in the high fantasy world of Azeroth. Players control one of four factions, the Human Alliance, Orcish Horde, Night Elves, or Undead Scourge, each with unique units, structures, and hero characters that gain experience and abilities through combat. The single-player campaign follows a sequential narrative across four faction-specific chapters. Multiplayer is supported through Battle.net with ranked matchmaking. The game includes a World Editor that allows players to create custom maps and scenarios, which gave rise to influential community creations including the mod Defense of the Ancients.",
+    "cover_id": "co1xuq",
+    "genres": [
+      "Real Time Strategy (RTS)",
+      "Strategy"
+    ],
+    "platforms": [
+      "PC (Microsoft Windows)",
+      "Mac"
+    ],
+    "release_date": 1025654400,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 3039,
+        "stock": 10
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3239,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 7342,
+    "name": "Inside",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Inside is a puzzle-platformer developed by Playdead, presented in a 2.5D side-scrolling format with a dark, predominantly monochromatic visual style. The player controls an unnamed boy navigating a dystopian environment, solving environmental puzzles, avoiding hostile guards and creatures, and using a mind-control device to manipulate bodies in order to progress. The game features no dialogue or HUD, relying on visual and audio cues to guide the player through its increasingly surreal and dangerous settings.",
+    "cover_id": "co2fca",
+    "genres": [
+      "Platform",
+      "Puzzle",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1467158400,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3849,
+        "stock": 11
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4099,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 730,
+    "name": "Grand Theft Auto III",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Featuring a fully 3-D living city, a combination of narrative driven and non-linear gameplay and a completely open environment, Grand Theft Auto III represents a huge leap forward in interactive entertainment. For the first time, players are put at the heart of their very own gangster movie, and let loose in a fully-realised 3 dimensional city, in which anything can happen and probably will.\n\nWith a cast of hundreds, 50 plus vehicles, ranging from sports cars to ice cream trucks and from boats to buses, 3 hours of music, including opera, reggae, house, drum and bass, pop and disco, a huge array of street ready weapons and some of the seediest characters in video game history, Grand Theft Auto 3 is a sprawling epic which will show you that sometimes, crime can pay and sometimes it can pay you back. Available now for PlayStation2, Xbox, PC and Macintosh.",
+    "cover_id": "co2lb8",
+    "genres": [
+      "Shooter",
+      "Racing",
+      "Simulator",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox",
+      "PlayStation 4",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "PlayStation 2"
+    ],
+    "release_date": 1003708800,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4679,
+        "stock": 12
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4979,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 427,
+    "name": "Final Fantasy VII",
+    "platform": "PlayStation 3",
+    "summary": "The Western release of Final Fantasy VII (released as Final Fantasy VII International in Japan) included additional elements and alterations, such as streamlining of the menu and Materia system, reducing the health of enemies, new visual cues to help with navigation across the world map, and additional cutscenes relating to Cloud's past.",
+    "cover_id": "co2kx2",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation",
+      "PlayStation Portable"
+    ],
+    "release_date": 873590400,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1184,
+        "stock": 13
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1259,
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "igdb_id": 1331,
+    "name": "Limbo",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Limbo is a black and white puzzle-platforming adventure. Players take the role of a young boy traveling through an eerie and treacherous world in an attempt to discover the fate of his sister.",
+    "cover_id": "co1qrs",
+    "genres": [
+      "Platform",
+      "Puzzle",
+      "Adventure",
+      "Indie"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "PlayStation Vita",
+      "Xbox 360",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1279670400,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1599,
+        "stock": 14
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1699,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 126,
+    "name": "Diablo II",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Like its predecessor, Diablo II is an action role-playing game with dark fantasy and horror themes. The player controls a new hero attempting to stop the destruction unleashed by Diablo's return. The game's 4 acts feature a variety of locations and settings to explore and battle in, as well as an increased cast of characters to play as and interact with. Diablo II had become one of the most popular online games of all time. Major factors that contributed to Diablo II's success include what fans found to be addictive hack-and-slash gameplay and free access to Battle.net.",
+    "cover_id": "co3gfq",
+    "genres": [
+      "Role-playing (RPG)",
+      "Hack and slash/Beat 'em up"
+    ],
+    "platforms": [
+      "PC (Microsoft Windows)",
+      "Mac"
+    ],
+    "release_date": 962236800,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1949,
+        "stock": 15
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2579,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 59,
+    "name": "The Elder Scrolls IV: Oblivion",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "The Elder Scrolls IV: Oblivion, the fourth game in the Elder Scrolls story, is set within the province of Cyrodiil, the heartland and Imperial capital of Tamriel. Emperor Uriel Septim VII is assassinated in flight from his own palace, but just before he dies he passes on to you the mystic Amulet of Kings. The adventure proper begins with the quest to find Uriel's lost and illegitimate son who is the only heir to the throne. In a world where the forces of darkness seek their ultimate dominion over the ranks of man and mer alike, you alone stand between the future of Tamriel and the gates of Oblivion.",
+    "cover_id": "co8fpz",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1142812800,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2639,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3479,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 11208,
+    "name": "NieR:Automata",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "NieR: Automata tells the story of androids 2B, 9S and A2 and their battle to reclaim the machine-driven dystopia overrun by powerful machines.",
+    "cover_id": "co5pcj",
+    "genres": [
+      "Role-playing (RPG)",
+      "Hack and slash/Beat 'em up"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox One"
+    ],
+    "release_date": 1487808000,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3349,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4399,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 559,
+    "name": "Call of Duty: Modern Warfare 2",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Call of Duty: Modern Warfare 2 is a first-person shooter video game developed by Infinity Ward and published by Activision for the Xbox 360 and PlayStation 3 video game consoles and the Microsoft Windows operating system. Officially announced on February 11, 2009, the game was released worldwide on November 10, 2009. It is the sixth installment of the Call of Duty series and the direct sequel to Call of Duty 4: Modern Warfare, continuing the same storyline, with Call of Duty: Modern Warfare 3 set to end the storyline.",
+    "cover_id": "co3cwt",
+    "genres": [
+      "Shooter"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1257811200,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4079,
+        "stock": 18
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 5339,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 39,
+    "name": "Mafia",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Mafia is a 3D action crime epic set in the seedy underworld of the 1930's. Rise from the lowly but well-dressed Footsoldier, to an envied and feared Made Man in an era of mob hits, car chases, and bootlegging. Earn a reputation as a tough enforcer, daring getaway driver, and deadly hitman in your quest for respect and power within the Salieri Family.",
+    "cover_id": "co1qrt",
+    "genres": [
+      "Fighting",
+      "Shooter",
+      "Racing",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox",
+      "PC (Microsoft Windows)",
+      "PlayStation 2"
+    ],
+    "release_date": 1030579200,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1034,
+        "stock": 19
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1139,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 7344,
+    "name": "Ori and the Blind Forest",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "The forest of Nibel is dying. After a powerful storm sets a series of devastating events in motion, an unlikely hero must journey to find his courage and confront a dark nemesis to save his home. Ori and the Blind Forest tells the tale of a young orphan destined for heroics, through a visually stunning action-platformer crafted by Moon Studios for Xbox One and PC. Featuring hand-painted artwork, meticulously animated character performance, and a fully orchestrated score, Ori and the Blind Forest explores a deeply emotional story about love and sacrifice, and the hope that exists in us all.",
+    "cover_id": "co1y41",
+    "genres": [
+      "Platform",
+      "Puzzle",
+      "Adventure"
+    ],
+    "platforms": [
+      "PC (Microsoft Windows)",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1426032000,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1399,
+        "stock": 20
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1539,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 5503,
+    "name": "Batman: Arkham Knight",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Batman: Arkham Knight is an action-adventure game developed by Rocksteady Studios, released in 2015. It is the final installment in the Arkham series. Players control Batman as he faces Scarecrow, who unites Gotham's criminals to destroy the Dark Knight. The mysterious Arkham Knight, a new adversary, aids Scarecrow in his plan.\n\nThe game features open-world exploration, stealth, combat, and puzzle-solving. A key addition is the Batmobile, used for traversal and combat. The story explores Batman’s psychological struggles and the collapse of his alliances as Gotham spirals into chaos.",
+    "cover_id": "coagib",
+    "genres": [
+      "Hack and slash/Beat 'em up",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1435017600,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2129,
+        "stock": 21
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2339,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 1266,
+    "name": "Assassin's Creed III",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Assassin's Creed III is an open-world action-adventure game set primarily in 18th-century Colonial America during the American Revolution. Players control two characters across the story: Haytham Kenway, a British Templar operating during the French and Indian War, and his half-Mohawk son Ratonhnhaké:ton (also known as Connor), who becomes an Assassin. Gameplay takes place across Boston, New York City, and a large wilderness frontier, with free-running, stealth, and combat using weapons including tomahawks, muskets, bows, and the series' signature Hidden Blades. The game introduces naval combat through Connor's captaining of a warship, as well as hunting, a homestead economy system, and seasonal weather that affects gameplay. A modern-day framing narrative follows Desmond Miles using the Animus to relive his ancestors' memories.",
+    "cover_id": "co1xii",
+    "genres": [
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Wii U",
+      "Xbox 360"
+    ],
+    "release_date": 1351555200,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2879,
+        "stock": 22
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3159,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 116,
+    "name": "Star Wars: Knights of the Old Republic",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Choose Your Path! Set 4,000 years before the Galactic Empire, you are the last hope for the Jedi Order and the Republic - can you master the ways of the Force to become their savior? Or will you fall to the dark side and achieve ultimate power? Hero, villain, peacekeeper, or chaos-bringer... you and your party will determine the fate of the galaxy!\n\nStar Wars: Knights of the Old Republic is a role-playing video game. Players will be able to create their own characters and be able to choose what gender, appearance, class, skills, attributes, and feats they have throughout the game - no two characters will be the same!",
+    "cover_id": "co1tmz",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox",
+      "Android",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "Mac",
+      "Nintendo Switch"
+    ],
+    "release_date": 1058227200,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3649,
+        "stock": 23
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3999,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 512,
+    "name": "Uncharted 3: Drake's Deception",
+    "platform": "PlayStation 3",
+    "summary": "A search for the fabled \"Atlantis of the Sands\" propels fortune hunter Nathan Drake on a trek into the heart of the Arabian Desert. When the terrible secrets of this lost city are unearthed, Drake's quest descends into a desperate bid for survival that strains the limits of his endurance and forces him to confront his deepest fears.",
+    "cover_id": "co1tp8",
+    "genres": [
+      "Shooter",
+      "Platform",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3"
+    ],
+    "release_date": 1320105600,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4439,
+        "stock": 24
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4859,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 247,
+    "name": "Half-Life 2: Episode Two",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Half-Life 2: Episode Two is a first-person shooter set in the aftermath of the Citadel's destruction. Players control Gordon Freeman as he and Alyx Vance travel through forests and underground tunnels toward a resistance base, facing Combine forces and new enemy types along the way. The game emphasizes vehicle-based combat sequences alongside the series' physics-driven puzzles and gunplay.",
+    "cover_id": "co2mw2",
+    "genres": [
+      "Shooter",
+      "Puzzle"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1191888000,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1124,
+        "stock": 10
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1229,
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "igdb_id": 19686,
+    "name": "Resident Evil 2",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Resident Evil 2 is a remake of 1998's Resident Evil 2. The game was not developed with the intent of improving the original, but rather a reimagining of the original story with redesigned maps, characters and story elements. Gameplay mechanics are more similar to Resident Evil 7: Biohazard though with the use of an over-the-shoulder camera.",
+    "cover_id": "co1ir3",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "Xbox Series X|S",
+      "PlayStation 4",
+      "Nintendo Switch 2",
+      "PC (Microsoft Windows)",
+      "iOS",
+      "PlayStation 5",
+      "Mac",
+      "Xbox One"
+    ],
+    "release_date": 1548374400,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1519,
+        "stock": 11
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1659,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "igdb_id": 3025,
+    "name": "Middle-earth: Shadow of Mordor",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Middle-earth: Shadow of Mordor is a open world third-person action role-playing video game developed by Monolith Productions and published by Warner Bros. Interactive Entertainment, which takes place in the world of J.R.R. Tolkien's Legendarium.\n\nThe game takes place in the 60-year gap between the events of Tolkien's The Hobbit and The Lord of The Rings. It is a story of revenge, slaughter, and mystery set entirely in Mordor, the Land of Shadows. At its center is Talion, an ordinary man who loses everything, including his mortal life.\n\nThe game is set in a fully open world, and features various role-playing game elements such as experience points and skills. There are various ways the player can complete their main objective. Aside from the main storyline, there are various side quests and random events the player can complete within Mordor.\n\nThe melee system is inspired by that of the Batman Arkham series. Getting into a good fighting rhythm, using both regular attacks and counter-attacks will improve the player's combo multiplier.\n\nA unique feature of Middle-earth: Shadow of Mordor is the Nemesis system. Every enemy in the game has their own name, rank, and memory. These enemies will continue to do their own jobs and tasks even when they're off screen. If the player does not kill an enemy in an encounter, this enemy will remember the player and change their tactics and conversations based on the encounter.",
+    "cover_id": "co20pd",
+    "genres": [
+      "Role-playing (RPG)",
+      "Hack and slash/Beat 'em up",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360",
+      "Xbox One"
+    ],
+    "release_date": 1412035200,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2309,
+        "stock": 12
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2519,
+        "stock": 16
+      }
+    ]
+  },
+  {
+    "igdb_id": 478,
+    "name": "The Witcher 2: Assassins of Kings",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "This third-person dark fantasy Western RPG and sequel to The Witcher (2007), featuring multiple endings and branching narrative paths, follows the travels of Geralt of Rivia, witcher, who, after being falsely accused of regicide, sets out to clear his name and find the real killer, in a time of political turmoil and the brink of war between the imperialistic Nilfgaardian Empire and the Four Kingdoms.",
+    "cover_id": "co1wy4",
+    "genres": [
+      "Role-playing (RPG)",
+      "Adventure"
+    ],
+    "platforms": [
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1305590400,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 3119,
+        "stock": 13
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3399,
+        "stock": 17
+      }
+    ]
+  },
+  {
+    "igdb_id": 7323,
+    "name": "Rise of the Tomb Raider",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Rise of the Tomb Raider is a third-person action-adventure game in which players control Lara Croft as she searches for the legendary city of Kitezh and a promise of immortality. Combat involves firearms, stealth, and melee weapons, while semi-open hub areas offer challenge tombs with puzzles, side missions, and resource scavenging for crafting. Players earn experience and unlock skills across three trees focused on combat, hunting, and survival. The game features an Expeditions mode that allows replaying levels with modifiers in place of traditional multiplayer.",
+    "cover_id": "co1rqa",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "PlayStation 4",
+      "Linux",
+      "PlayStation VR",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360",
+      "Xbox One"
+    ],
+    "release_date": 1447113600,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3949,
+        "stock": 14
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4299,
+        "stock": 18
+      }
+    ]
+  },
+  {
+    "igdb_id": 545,
+    "name": "Call of Duty: Black Ops",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Call of Duty: Black Ops is the seventh main Call of Duty game and the sequel to Call of Duty: World at War. The game differs from most previous installments, which would involve a usual three-country campaign, while Call of Duty: Black Ops features two playable countries (Russia and the USA) but only has an American campaign. Several new features are also introduced, such as dive-to-prone and the available use of a flashlight on certain weapons. Furthermore, the campaign's playable characters now speak while being controlled by the player.\n\nExtra game included within:\n\n+ Zork (Apple II)",
+    "cover_id": "co1wkl",
+    "genres": [
+      "Shooter"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1289260800,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4799,
+        "stock": 15
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 5219,
+        "stock": 19
+      }
+    ]
+  },
+  {
+    "igdb_id": 1372,
+    "name": "Counter-Strike: Global Offensive",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Counter-Strike: Global Offensive is a team-based multiplayer first-person shooter developed by Valve and Hidden Path Entertainment. Two teams, Terrorists and Counter-Terrorists, compete in objective-based rounds across various game modes including bomb defusal, hostage rescue, and deathmatch. The game features an economy system where players purchase weapons and equipment at the start of each round based on performance in previous rounds. Competitive matchmaking, community servers, and a robust skin trading ecosystem support a large active player base.",
+    "cover_id": "coc32n",
+    "genres": [
+      "Shooter",
+      "Tactical"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "Linux",
+      "PC (Microsoft Windows)",
+      "Mac",
+      "Xbox 360"
+    ],
+    "release_date": 1345507200,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 974,
+        "stock": 16
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1319,
+        "stock": 8
+      }
+    ]
+  },
+  {
+    "igdb_id": 2031,
+    "name": "Wolfenstein: The New Order",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Wolfenstein: The New Order is an action-adventure shooter game played from a first-person perspective. It is the semi-sequel to 2009's Wolfenstein, however utilizes very little from the game and drops any direct references to veil or supernatural.\n\nTo progress through the story, the player battle enemies throughout levels. The game utilizes a health system in which players' health is divided into separate sections that regenerate; if an entire section is lost, the player must use a health pack to replenish the missing health. In combat, a cover system can be used as assistance against enemies. The player have the ability to lean around, over, and under cover, which can be used as a tactical advantage during shootouts and stealth levels. The game gives the player a wide variety of weapon options—they can be found on the ground, retrieved from dead enemies, or removed from their stationary position and carried around.",
+    "cover_id": "co21c0",
+    "genres": [
+      "Shooter",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PlayStation 4",
+      "PC (Microsoft Windows)",
+      "Xbox 360",
+      "Xbox One"
+    ],
+    "release_date": 1400544000,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1319,
+        "stock": 17
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1779,
+        "stock": 9
+      }
+    ]
+  },
+  {
+    "igdb_id": 14362,
+    "name": "Detroit: Become Human",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Detroit: Become Human is an interactive narrative adventure game developed by Quantic Dream and released in 2018. Set in a near-future Detroit where androids serve humans, the story follows three android protagonists—Kara, Connor, and Markus—who shape the city’s fate through their choices. Gameplay combines exploration, dialogue interactions, and quick-time events, with branching storylines and multiple endings. The narrative explores themes of artificial intelligence, freedom, and morality.",
+    "cover_id": "cocot9",
+    "genres": [
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 4",
+      "PC (Microsoft Windows)"
+    ],
+    "release_date": 1527206400,
+    "reference_price_cents": 2999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 2009,
+        "stock": 18
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2279,
+        "stock": 10
+      }
+    ]
+  },
+  {
+    "igdb_id": 40,
+    "name": "Mafia II",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Mafia II is a third-person action-adventure game set in the fictional American city of Empire Bay between 1945 and 1951. Players control Vito Scaletta through a story-driven campaign involving organized crime, navigating an open world on foot or by vehicle. Gameplay combines shooting, driving, and limited melee combat, with a wanted system that escalates law enforcement response based on criminal activity. The game features era-appropriate vehicles, licensed period music across multiple radio stations, and a cover-based combat system.",
+    "cover_id": "co2n13",
+    "genres": [
+      "Shooter",
+      "Racing",
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1282608000,
+    "reference_price_cents": 3999,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 2719,
+        "stock": 19
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3079,
+        "stock": 11
+      }
+    ]
+  },
+  {
+    "igdb_id": 1384,
+    "name": "Hotline Miami",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "A top-down slasher/shooter with unlockable gameplay-altering masks and weapons, featuring a neon-flavoured electronic aesthetic, in which a hitman receives anonymous calls ordering him to travel to certain residences and crime dens and massacre those within, as he stumbles through unreal visions and inconsistencies without any answers to how, why or who.",
+    "cover_id": "co1vqp",
+    "genres": [
+      "Shooter",
+      "Indie",
+      "Arcade"
+    ],
+    "platforms": [
+      "Google Stadia",
+      "Xbox Series X|S",
+      "PlayStation 3",
+      "PlayStation 4",
+      "Linux",
+      "Android",
+      "PC (Microsoft Windows)",
+      "PlayStation 5",
+      "Mac",
+      "PlayStation Vita",
+      "Xbox One",
+      "Nintendo Switch"
+    ],
+    "release_date": 1350950400,
+    "reference_price_cents": 4999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 3449,
+        "stock": 20
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 3899,
+        "stock": 12
+      }
+    ]
+  },
+  {
+    "igdb_id": 230,
+    "name": "StarCraft",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "StarCraft is a real-time strategy game set in a distant sector of the Milky Way galaxy in the 26th century. Players command one of three species across separate campaigns: the Terrans, resourceful human colonists cut off from Earth; the Zerg, an insectoid swarm that assimilates other species; and the Protoss, a technologically advanced race with powerful psionic abilities. Each species features distinct units, structures, and strategic options. The game includes a story-driven single-player campaign for each faction and competitive multiplayer via Battle.net.",
+    "cover_id": "co9n6m",
+    "genres": [
+      "Real Time Strategy (RTS)",
+      "Strategy"
+    ],
+    "platforms": [
+      "PC (Microsoft Windows)",
+      "Mac"
+    ],
+    "release_date": 891302400,
+    "reference_price_cents": 5999,
+    "offers": [
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 4199,
+        "stock": 21
+      },
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 4739,
+        "stock": 13
+      }
+    ]
+  },
+  {
+    "igdb_id": 37,
+    "name": "Dead Space",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Dead Space is a 2008 science fiction survival horror video game developed by EA Redwood Shores (now Visceral Games) for Microsoft Windows, PlayStation 3 and Xbox 360. The game was released on all platforms through October 2008. The game puts the player in control of an engineer named Isaac Clarke, who battles the Necromorphs, reanimated human corpses, aboard an interstellar mining ship, the USG Ishimura.",
+    "cover_id": "co2g7w",
+    "genres": [
+      "Shooter",
+      "Puzzle"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1223942400,
+    "reference_price_cents": 1499,
+    "offers": [
+      {
+        "seller": "Demo Seller 1",
+        "price_cents": 1064,
+        "stock": 22
+      },
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1199,
+        "stock": 14
+      }
+    ]
+  },
+  {
+    "igdb_id": 537,
+    "name": "Assassin's Creed Revelations",
+    "platform": "PC (Microsoft Windows)",
+    "summary": "Assassin's Creed Revelations is a third-person action-adventure stealth game set primarily in Constantinople during the rise of the Ottoman Empire. Players control an aging Ezio Auditore as he searches for five keys to unlock a library built by Altair, while also playing brief flashback sequences as Altair and first-person platforming sections as Desmond Miles. Gameplay retains the series' mix of combat, climbing, and stealth, adding a hookblade for faster traversal and zipline access, a bomb crafting system, and a tower defense minigame. The multiplayer mode from Brotherhood returns with expanded maps, characters, and modes.",
+    "cover_id": "co1xih",
+    "genres": [
+      "Adventure"
+    ],
+    "platforms": [
+      "PlayStation 3",
+      "PC (Microsoft Windows)",
+      "Xbox 360"
+    ],
+    "release_date": 1321228800,
+    "reference_price_cents": 1999,
+    "offers": [
+      {
+        "seller": "Demo Seller 2",
+        "price_cents": 1439,
+        "stock": 23
+      },
+      {
+        "seller": "Demo Seller 3",
+        "price_cents": 1619,
+        "stock": 15
+      }
+    ]
+  }
+]

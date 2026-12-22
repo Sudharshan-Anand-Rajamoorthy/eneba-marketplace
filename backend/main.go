@@ -26,6 +26,7 @@ func router(database *sql.DB, secret []byte, allowedOrigin string) *gin.Engine {
 	}
 	r.POST("/api/auth/register", authenticate(database, secret, true))
 	r.POST("/api/auth/login", authenticate(database, secret, false))
+	r.POST("/api/auth/google", googleAuth(database, secret, os.Getenv("GOOGLE_CLIENT_ID")))
 	r.POST("/api/cart/quote", quoteCart(database))
 	protected := r.Group("/api")
 	protected.Use(requireAuth(database, secret))
