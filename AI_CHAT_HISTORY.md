@@ -1218,3 +1218,111 @@ The expanded snapshot now produces 110 products in the isolated database, includ
 ## Assistant (progress)
 
 ::browser-complete{title="Checked local catalogue interface"}
+
+
+## Note on subsequent entries
+
+The following entries summarize the final engineering, verification, authentication, and deployment phases completed after the earlier export. User prompts are paraphrased into concise, structured specifications for readability. Credentials and tokens are redacted.
+
+## User
+
+Conduct an independent audit of the imported IGDB catalogue snapshot, narrow the active embedded seed to approximately 30–40 confidently verified titles, archive unreviewed and excluded candidates separately, and verify that additive import, repeat restarts, backend tests, and the frontend production build succeed without modifying existing databases or deploying.
+
+## Assistant
+
+Audited the snapshot and discovered `backend/db/catalogue_seed.json` contained 103 entries (IGDB ID `121`, *Minecraft: Java Edition*, had already been excluded due to overlap with original product #4 and preserved in `backend/catalogue-excluded-121.json`).
+
+- Archived all 103 post-exclusion candidates verbatim to `backend/catalogue-candidates-103.json`.
+- Cross-checked 36 recognisable titles directly against the live IGDB v4 API (`id`, `name`, `cover.image_id`, `platform` presence in `platforms`, and `first_release_date`) and verified HTTP `200 OK` `image/jpeg` cover responses for all 36.
+- Updated `backend/db/catalogue_seed.json` to those 36 verified entries (22 PC, 6 PlayStation 4, 4 Nintendo Switch, 4 Xbox One) while preserving all simulated prices, reference prices, and stock verbatim.
+- Updated `backend/db/db_test.go` to expect 42 products (6 original + 36 verified), 6 sellers, and 84 offers on a fresh database.
+- Updated `CATALOGUE_QA_REPORT.md` (36 Verified, 67 Needs review, 1 Excluded), `README.md`, and `PROJECT_STATUS.md`.
+- Verified `go test -v ./...`, `npm run build`, isolated database startup/restart persistence, and a complete end-to-end HTTP API purchase journey (registration, typo search, quote, `401` unauthenticated checkout, `201` idempotent checkout, stock decrement, order history, and cross-user `404` denial).
+
+## User
+
+Perform a pre-deployment review covering the Git diff, snapshot counts, exclusion guarantees, secret/database hygiene, documentation consistency, tests, build, and Render/Vercel configuration, and provide a manual browser testing checklist. Do not commit, push, or deploy.
+
+## Assistant
+
+Verified that all 36 records in `catalogue_seed.json` are unique and valid, the 67 unreviewed entries remain archived in `catalogue-candidates-103.json` (not embedded), IGDB ID `121` is excluded, the six original products remain intact, no `.env` or `.db` files appear in `git status`, and `README.md`, `PROJECT_STATUS.md`, and `CATALOGUE_QA_REPORT.md` agree on all counts. Both `go test ./...` and `npm run build` passed, and `frontend/vercel.json` remained unchanged. Provided a structured manual browser QA checklist.
+
+## User
+
+Start the Go backend against an isolated temporary SQLite database and launch the Vite frontend development server so I can perform manual browser verification without touching `marketplace.db`, `catalogue-test.db`, or `catalogue-qa.db`.
+
+## Assistant
+
+Started the Go backend on `http://localhost:8080` using a temporary SQLite database (`manual-qa.db`) with an ephemeral `JWT_SECRET`, and started the Vite dev server on `http://localhost:5173`. Both servers remained active with all project database files untouched.
+
+## User
+
+Diagnose why the homepage displays only three game cards under "Popular games", then enhance the homepage discovery experience with fuller product sections (Popular games, Great deals ordered by actual discount, Featured games), an Explore by platform section, balanced responsive grids, and working "Show all" links without inventing sales figures or duplicating items.
+
+## Assistant
+
+Identified that the three-card limit originated in `backend/db/schema.go`, where `homepage_block_products` only mapped three products each to blocks 2 and 3.
+
+- Updated `homepage()` in `backend/catalogue.go` to populate up to 10 distinct in-stock products per section when the expanded catalogue is present: **Popular games** (10), **Great deals** (10, ordered by calculated `discount_percent DESC`), and **Featured games** (10) — 30 unique products total with zero duplicates.
+- Updated `frontend/src/pages/Home.tsx` with a wider `max-w-[1440px]` container, refined hero banner CTAs, and an **Explore by platform** row linking to `/store?platform=...` for PC, PlayStation 4, Xbox One, and Nintendo Switch.
+- Verified `go test ./...`, `npm run build`, and live `/api/home` responses across both `:8080` and the Vite proxy `:5173`.
+
+## User
+
+Improve search relevance ranking (exact, prefix, substring, alias, numeral equivalence, and bounded typo fallback), build a polished autocomplete dropdown with debouncing, highlighting, thumbnails, prices, keyboard navigation, and mobile safety, and upgrade the visual styling to a layered electric-violet palette.
+
+## Assistant
+
+- Added `normalizeSearch`, `expandAliases` (`gta`, `rdr`, `tlou`, `botw`), `normalizeNumeral` (`2`–`6` ↔ Roman numerals), and `searchScore` in `backend/catalogue.go`.
+- Rebuilt `frontend/src/components/Header.tsx` with a 250 ms debounced autocomplete dropdown featuring trending catalogue searches, separated **Suggestions** and **Matching products** sections (thumbnails, platform labels, starting prices, match highlighting), clear button, `Escape` / `ArrowUp` / `ArrowDown` / `Enter` keyboard support, click-outside dismissal, and platform navigation links.
+- Introduced CSS custom properties in `frontend/src/styles.css` for the layered electric-violet palette (`#180833` through `#5920BB`, `#FFE500` primary accent, `#00E6C3` secondary accent) and applied them consistently across header, footer, cards, forms, and buttons.
+- Verified search test cases (including `The Witcher 3`, `witcherr`, `Bloodborne`, `bloodbrn`, `Minecraft`, `RDR 2`, and empty results), `go test ./...`, and `npm run build`.
+
+## User
+
+Redesign the login and registration pages to match an Eneba-inspired split layout (brand mark, greeting headline, elevated form card, password visibility toggle, optional offers checkbox, social provider layout, and compact footer) while integrating real Google OAuth 2.0 Sign-In and Sign-Up using our Web Client ID.
+
+## Assistant
+
+- Added `POST /api/auth/google` in `backend/auth.go` and `backend/main.go`, validating Google ID tokens server-side against `https://oauth2.googleapis.com/tokeninfo` (`aud == GOOGLE_CLIENT_ID`, valid issuer, `email_verified == "true"`, expiration check), creating or retrieving the SQLite user with a random bcrypt hash to preserve JWT `identityBinding`, and issuing the application's standard JWT.
+- Integrated Google Identity Services in `frontend/index.html`, added `accountApi.google` in `frontend/src/api/account.ts`, added `loginWithGoogle` in `frontend/src/context/AuthContext.tsx`, and added `frontend/src/vite-env.d.ts` for Vite environment typings.
+- Rebuilt `frontend/src/pages/AuthPage.tsx` with the split greeting/card layout, `#FFE500` primary CTA, Show/Hide password toggle, optional offers checkbox, live Google Sign-In/Sign-Up button (`VITE_GOOGLE_CLIENT_ID`), inline SVG icons for Facebook/Apple/Steam/Discord/Twitch/X (marked as preview-only), and the compact footer strip.
+- Configured local development via gitignored `frontend/.env.local` (`VITE_GOOGLE_CLIENT_ID=<GOOGLE_CLIENT_ID>`). Verified `go test ./...` and `npm run build`.
+
+## User
+
+Commit and push all verified changes to GitHub, configure the Google OAuth environment variable on both Render and Vercel, and deploy the updated application.
+
+## Assistant
+
+- Verified `git status` contained no `.env`, `.db`, or secret files, and confirmed `go test ./...` and `npm run build` passed.
+- Committed and pushed all 31 files to `origin/main` as commit `41856d7`.
+- Configured `GOOGLE_CLIENT_ID=<GOOGLE_CLIENT_ID>` on Render service `eneba-marketplace-api` (`srv-dcl7dqflot8c73dl4gpg`) and confirmed deploy `dep-dclfqn710bcc738agpc0` reached `live` status.
+- After Vercel CLI was authenticated, added `VITE_GOOGLE_CLIENT_ID=<GOOGLE_CLIENT_ID>` (`Config`) to project `eneba-marketplace` for both **Production** and **Preview** environments and triggered a production redeploy of `https://eneba-marketplace-three-sepia.vercel.app`.
+- Confirmed both live `/api/health` endpoints returned `{"status":"ok"}`.
+
+## User
+
+Verify against the live application and source code that visitors can browse every marketplace product, filter by platform, region, category, or price, change sort order, and search by name.
+
+## Assistant
+
+Audited `frontend/src/pages/Store.tsx`, `backend/catalogue.go`, and live production endpoints on `https://eneba-marketplace-three-sepia.vercel.app/api`:
+
+- Verified full pagination across all **42 unique products**.
+- Verified single and combined filters across platform, region (`Global` 40, `Europe` 2), category (`Adventure` 31, `Role-playing` 14, `Shooter` 9), and inclusive EUR price ranges.
+- Verified `name_asc`, `price_asc`, and `price_desc` sorting.
+- Verified exact, partial, alias, typo-tolerant, and empty-result name search.
+- Identified a UX opportunity to replace the exact-match free-text filter inputs with multi-select checkbox dropdowns and adjust `page_size` from `8` to `10` to balance the 5-column desktop grid.
+
+## User
+
+Upgrade the store sidebar filters (Platform, Category, and Region) from free-text inputs to Eneba-style collapsible multi-select checkbox dropdowns backed by real catalogue options and counts.
+
+## Assistant
+
+- Added `GET /api/filters` in `backend/catalogue.go` and `backend/main.go` to return real distinct platforms, regions, and categories with counts directly from SQLite.
+- Updated `GET /api/products` to support comma-separated multi-select values for `platform`, `region`, and `category` while remaining backward-compatible with single-value URLs.
+- Added `api.filters()` and facet types in `frontend/src/api/marketplace.ts`.
+- Updated `frontend/src/pages/Store.tsx` with collapsible **Platform**, **Category**, and **Region** checkbox dropdown sections, active count badges, instant filtering, removable active filter chips, and `page_size=10` for two balanced 5-card rows on desktop.
+- Verified `go test ./...`, `npm run build`, and live `/api/filters` and multi-select `/api/products` responses.

@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"sort"
@@ -118,10 +119,13 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 		platform := strings.TrimSpace(c.Query("platform"))
 		region := strings.TrimSpace(c.Query("region"))
 		category := strings.ToLower(strings.TrimSpace(c.Query("category")))
-		if !utf8.ValidString(query) || utf8.RuneCountInString(query) > 64 || len(platform) > 100 || len(region) > 100 || len(category) > 100 {
+		if !utf8.ValidString(query) || utf8.RuneCountInString(query) > 64 || len(platform) > 300 || len(region) > 300 || len(category) > 300 {
 			badRequest(c, "search or filter is too long")
 			return
 		}
+		platformFilters := splitFilterValues(platform)
+		regionFilters := splitFilterValues(region)
+		categoryFilters := splitFilterValues(category)
 		rows, err := database.Query(productQuery)
 		if err != nil {
 			serverError(c)
@@ -135,10 +139,13 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 				serverError(c)
 				return
 			}
-			if platform != "" && !strings.EqualFold(platform, p.Platform) || region != "" && !strings.EqualFold(region, p.Region) {
+			if len(platformFilters) > 0 && !matchesAnyExact(p.Platform, platformFilters) {
 				continue
 			}
-			if category != "" && !strings.Contains(strings.ToLower(p.Genres), category) {
+			if len(regionFilters) > 0 && !matchesAnyExact(p.Region, regionFilters) {
+				continue
+			}
+			if len(categoryFilters) > 0 && !matchesAnySubstring(strings.ToLower(p.Genres), categoryFilters) {
 				continue
 			}
 			priceRequired := c.Query("min_price") != "" || c.Query("max_price") != "" || order != "name_asc"
@@ -198,6 +205,104 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 			end = total
 		}
 		c.JSON(http.StatusOK, gin.H{"items": matches[start:end], "total": total, "page": page, "page_size": size})
+	}
+}
+
+func splitFilterValues(raw string) []string {
+	if raw == "" {
+		return nil
+	}
+	parts := strings.Split(raw, ",")
+	out := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if v := strings.TrimSpace(part); v != "" {
+			out = append(out, strings.ToLower(v))
+		}
+	}
+	return out
+}
+
+func matchesAnyExact(value string, filters []string) bool {
+	lv := strings.ToLower(value)
+	for _, f := range filters {
+		if lv == f {
+			return true
+		}
+	}
+	return false
+}
+
+func matchesAnySubstring(haystackLower string, filters []string) bool {
+	for _, f := range filters {
+		if strings.Contains(haystackLower, f) {
+			return true
+		}
+	}
+	return false
+}
+
+type filterOption struct {
+	Value string `json:"value"`
+	Count int    `json:"count"`
+}
+
+func listFilters(database *sql.DB) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		rows, err := database.Query(`SELECT p.platform, p.region, COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id),'[]') FROM products p`)
+		if err != nil {
+			serverError(c)
+			return
+		}
+		defer rows.Close()
+		platCounts := map[string]int{}
+		regCounts := map[string]int{}
+		catCounts := map[string]int{}
+		for rows.Next() {
+			var plat, reg, genresRaw string
+			if err := rows.Scan(&plat, &reg, &genresRaw); err != nil {
+				serverError(c)
+				return
+			}
+			if plat != "" {
+				platCounts[plat]++
+			}
+			if reg != "" {
+				regCounts[reg]++
+			}
+			var genres []string
+			if json.Unmarshal([]byte(genresRaw), &genres) == nil {
+				seen := map[string]bool{}
+				for _, g := range genres {
+					g = strings.TrimSpace(g)
+					if g != "" && !seen[g] {
+						seen[g] = true
+						catCounts[g]++
+					}
+				}
+			}
+		}
+		if rows.Err() != nil {
+			serverError(c)
+			return
+		}
+		toSorted := func(m map[string]int) []filterOption {
+			out := make([]filterOption, 0, len(m))
+			for k, v := range m {
+				out = append(out, filterOption{Value: k, Count: v})
+			}
+			sort.Slice(out, func(i, j int) bool {
+				if out[i].Count != out[j].Count {
+					return out[i].Count > out[j].Count
+				}
+				return strings.ToLower(out[i].Value) < strings.ToLower(out[j].Value)
+			})
+			return out
+		}
+		c.JSON(http.StatusOK, gin.H{
+			"platforms":  toSorted(platCounts),
+			"regions":    toSorted(regCounts),
+			"categories": toSorted(catCounts),
+		})
 	}
 }
 

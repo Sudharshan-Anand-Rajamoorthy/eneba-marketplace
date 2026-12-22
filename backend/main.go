@@ -16,6 +16,7 @@ func router(database *sql.DB, secret []byte, allowedOrigin string) *gin.Engine {
 	r.Use(func(c *gin.Context) { c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 64<<10); c.Next() })
 	r.GET("/api/health", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"status": "ok"}) })
 	r.GET("/api/products", listProducts(database))
+	r.GET("/api/filters", listFilters(database))
 	r.GET("/api/products/:id", productDetails(database))
 	r.GET("/api/home", homepage(database))
 	if database != nil {
