@@ -10,7 +10,7 @@ export function useGameMetadata(name: string) {
   if (!name) return
   let request = cache.get(name)
   if (!request) {
-   request = igdb.games(new URLSearchParams({ q: name })).then(data => data.items.find(item => normalize(item.name) === normalize(name))).catch(() => undefined)
+   request = igdb.games(new URLSearchParams({ q: name })).then(data => data.items.find(item => normalize(item.name) === normalize(name))).catch(() => { cache.delete(name); return undefined })
    cache.set(name, request)
   }
   let active = true

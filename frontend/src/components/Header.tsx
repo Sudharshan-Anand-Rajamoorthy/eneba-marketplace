@@ -162,12 +162,14 @@ export function Header() {
       return
     }
     if (e.key === 'ArrowDown') {
+      if (!navOptions.length) return
       e.preventDefault()
       setOpen(true)
       setActiveIndex(prev => (prev + 1 < navOptions.length ? prev + 1 : 0))
       return
     }
     if (e.key === 'ArrowUp') {
+      if (!navOptions.length) return
       e.preventDefault()
       setActiveIndex(prev => (prev - 1 >= 0 ? prev - 1 : navOptions.length - 1))
     }
@@ -190,6 +192,11 @@ export function Header() {
             <input
               ref={inputRef}
               id="global-search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={open}
+              aria-controls={open ? 'search-suggestions' : undefined}
+              aria-activedescendant={open && activeIndex >= 0 && activeIndex < navOptions.length ? `search-option-${activeIndex}` : undefined}
               value={search}
               onFocus={() => setOpen(true)}
               onChange={e => {
@@ -224,6 +231,7 @@ export function Header() {
 
           {open && (
             <div
+              id="search-suggestions"
               role="listbox"
               aria-label="Search suggestions"
               className="absolute left-0 right-0 top-full z-50 mt-1 max-h-[70vh] overflow-y-auto border border-white/20 bg-[#4B18A8] shadow-2xl"
@@ -238,6 +246,10 @@ export function Header() {
                       <li key={term}>
                         <button
                           type="button"
+                          role="option"
+                          id={`search-option-${idx}`}
+                          aria-selected={activeIndex === idx}
+                          tabIndex={-1}
                           onMouseDown={e => e.preventDefault()}
                           onClick={() => goToQuery(term)}
                           className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm text-white transition ${activeIndex === idx ? 'bg-[#5920BB] text-[#FFE500]' : 'hover:bg-[#5920BB]'}`}
@@ -268,6 +280,10 @@ export function Header() {
                         <button
                           key={term}
                           type="button"
+                          role="option"
+                          id={`search-option-${idx}`}
+                          aria-selected={activeIndex === idx}
+                          tabIndex={-1}
                           onMouseDown={e => e.preventDefault()}
                           onClick={() => goToQuery(term)}
                           className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-white transition ${activeIndex === idx ? 'bg-[#5920BB]' : 'hover:bg-[#5920BB]'}`}
@@ -289,6 +305,10 @@ export function Header() {
                         <button
                           key={p.id}
                           type="button"
+                          role="option"
+                          id={`search-option-${optIdx}`}
+                          aria-selected={activeIndex === optIdx}
+                          tabIndex={-1}
                           onMouseDown={e => e.preventDefault()}
                           onClick={() => {
                             setOpen(false)
