@@ -36,7 +36,7 @@
   {
     "igdb_id": 25076,
     "name": "Red Dead Redemption 2",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Red Dead Redemption 2 is the epic tale of outlaw Arthur Morgan and the infamous Van der Linde gang, on the run across America at the dawn of the modern age.",
     "cover_id": "co1q1f",
     "genres": [
@@ -68,7 +68,7 @@
   {
     "igdb_id": 1877,
     "name": "Cyberpunk 2077",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Cyberpunk 2077 is an open-world action-adventure game set in Night City, a sprawling metropolis driven by power, glamour, and body modification. Players assume the role of V, a mercenary outlaw in pursuit of a unique implant that holds the key to immortality. The game allows extensive customization of cyberware, skills, and playstyle. Choices made throughout the journey influence both the narrative and the world.",
     "cover_id": "coaih8",
     "genres": [
@@ -104,7 +104,7 @@
   {
     "igdb_id": 72,
     "name": "Portal 2",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Sequel to the acclaimed Portal (2007), Portal 2 pits the protagonist of the original game, Chell, and her new robot friend, Wheatley, against more puzzles conceived by GLaDOS, an A.I. with the sole purpose of testing the Portal Gun's mechanics and taking revenge on Chell for the events of Portal. As a result of several interactions and revelations, Chell once again pushes to escape Aperture Science Labs.",
     "cover_id": "co1rs4",
     "genres": [
@@ -138,7 +138,7 @@
   {
     "igdb_id": 233,
     "name": "Half-Life 2",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "1998. HALF-LIFE sends a shock through the game industry with its combination of pounding action and continuous, immersive storytelling.\n\nNOW. By taking the suspense, challenge and visceral charge of the original, and adding startling new realism and responsiveness, Half-Life 2 opens the door to a world where the player's presence affects everything around them, from the physical environment to the behaviors even the emotions of both friends and enemies.",
     "cover_id": "co1nmw",
     "genres": [
@@ -316,7 +316,7 @@
   {
     "igdb_id": 76882,
     "name": "Sekiro: Shadows Die Twice",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Sekiro: Shadows Die Twice is an action-adventure game set in a reimagined late 1500s Sengoku-era Japan.\n\nPlayers control Wolf, a shinobi on a mission to rescue his kidnapped lord and seek revenge on his enemies. The game emphasizes precise sword combat, stealth, and mobility, replacing traditional RPG elements with a posture-based dueling system.",
     "cover_id": "co2a23",
     "genres": [
@@ -346,7 +346,7 @@
   {
     "igdb_id": 11133,
     "name": "Dark Souls III",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Dark Souls III is an action role-playing game developed by FromSoftware and published by Bandai Namco Entertainment. Released in March 2016, it is the fourth entry in the Souls series and the final instalment in the Dark Souls trilogy. Set in the decaying kingdom of Lothric, players take on the role of the \"Ashen One,\" an undead warrior tasked with rekindling the First Flame to prevent the world from falling into darkness.\n\nThe game features challenging combat, intricate level design, and a deep, lore-rich narrative.",
     "cover_id": "cob9ed",
     "genres": [
@@ -376,7 +376,7 @@
   {
     "igdb_id": 11800,
     "name": "Divinity: Original Sin II",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Divinity: Original Sin II is a single- and multiplayer top-down, party-based role-playing game with pen & paper RPG-like levels of freedom. It features turn-based combat, a strong focus on systematic gameplay and a well-grounded narrative.",
     "cover_id": "co1y5v",
     "genres": [
@@ -407,7 +407,7 @@
   {
     "igdb_id": 103298,
     "name": "Doom Eternal",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Doom Eternal is a first-person shooter developed by id Software and the sequel to Doom (2016). Players control the Doom Slayer as he fights to end a demonic invasion of Earth. Combat is built around aggressive resource management, where health, armor, and ammo are gained by executing, igniting, or chainsawing enemies. The game introduces platforming segments, destructible enemy weak points, an expanded weapon arsenal, and a multiplayer mode called Battlemode, where one player-controlled Slayer fights two player-controlled demons.",
     "cover_id": "co3p5n",
     "genres": [
@@ -473,7 +473,7 @@
   {
     "igdb_id": 19564,
     "name": "Death Stranding",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Death Stranding is an action game set in a post-apocalyptic United States.\n\nPlayers control Sam Porter Bridges, a courier tasked with reconnecting isolated cities via a communication network while delivering essential cargo. The gameplay blends traversal, resource management, and narrative elements, with a focus on social connectivity through asynchronous multiplayer. It is known for its unique mechanics, atmospheric world, and philosophical themes.",
     "cover_id": "cocsvh",
     "genres": [
@@ -503,7 +503,7 @@
   {
     "igdb_id": 26226,
     "name": "Celeste",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Help Madeline survive her inner demons on her journey to the top of Celeste Mountain, in this super-tight platformer from the creators of TowerFall. Brave hundreds of hand-crafted challenges, uncover devious secrets, and piece together the mystery of the mountain.",
     "cover_id": "cob9dh",
     "genres": [
@@ -575,7 +575,7 @@
   {
     "igdb_id": 12517,
     "name": "Undertale",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "A small child falls into the Underground, where monsters have long been banished by humans and are hunting every human that they find. The player controls the child as they try to make it back to the Surface through hostile environments, all the while engaging with a turn-based combat system with puzzle-solving and bullet hell elements, as well as other unconventional game mechanics.",
     "cover_id": "cob1t2",
     "genres": [
@@ -611,7 +611,7 @@
   {
     "igdb_id": 1879,
     "name": "Terraria",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Terraria is a 2D sandbox action-adventure game with platforming and role-playing elements. Players create a character and are placed in a procedurally generated world where they mine resources, craft equipment, build structures, and fight enemies. Progression is driven by defeating bosses that unlock new tiers of items, biomes, and challenges. The game features a class system based on equipped gear, NPC recruitment tied to achievements, and supports both single-player and multiplayer modes. Terraria also includes official modding support through the tModLoader framework.",
     "cover_id": "coaamg",
     "genres": [
@@ -771,7 +771,7 @@
   {
     "igdb_id": 40477,
     "name": "Slay the Spire",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Slay the Spire is a single-player roguelike deck-building game. Players choose from four characters, each with a unique set of cards, and attempt to climb a procedurally generated spire consisting of multiple floors of increasingly difficult enemies and bosses. Combat uses a card-based system where players build and refine their deck on the fly from rewards earned through encounters. Between battles, players collect relics that provide permanent buffs and make strategic choices about which paths to take, which cards to add or remove, and how to spend limited resources. The game is widely credited with popularizing the roguelike deck-building genre.",
     "cover_id": "co1iyf",
     "genres": [
@@ -810,7 +810,7 @@
   {
     "igdb_id": 90558,
     "name": "Satisfactory",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Satisfactory is a first-person factory simulation game set on an alien planet. Players take the role of a Pioneer, an employee of the megacorporation FICSIT Inc., tasked with harvesting natural resources and constructing increasingly complex automated production lines. The goal is to manufacture components for \"Project Assembly,\" delivered via a space elevator to an orbital platform. The game features a hand-crafted open world spanning approximately 30 square kilometers across multiple biomes, a tiered technology progression system, cooperative multiplayer, and extensive logistics management through conveyor belts, pipelines, and vehicles.",
     "cover_id": "co8tfy",
     "genres": [
@@ -841,7 +841,7 @@
   {
     "igdb_id": 7046,
     "name": "Factorio",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "You will be mining resources, researching technologies, building infrastructure, automating production and fighting enemies. Use your imagination to design your factory, combine simple elements into ingenious structures, apply management skills to keep it working and finally protect it from the creatures who don't really like you.",
     "cover_id": "co1tfy",
     "genres": [
@@ -910,7 +910,7 @@
   {
     "igdb_id": 9254,
     "name": "Subnautica",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Descend into the depths of an alien underwater world filled with wonder and peril. Craft equipment, pilot submarines and out-smart wildlife to explore lush coral reefs, volcanoes, cave systems, and more, all while trying to survive.",
     "cover_id": "coa938",
     "genres": [
@@ -949,7 +949,7 @@
   {
     "igdb_id": 9730,
     "name": "Firewatch",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Firewatch is a single-player first-person video game where you, as a man named Henry, explore the Wyoming wilderness after taking a summer job as a fire lookout. What is supposed to be a peaceful respite from your complicated life takes a turn when you start to question some of the things that are happening to you.\n\nYour only human connection is over a handheld radio, which you’ll use to speak with your supervisor Delilah about the things both of you are experiencing.",
     "cover_id": "cob1ts",
     "genres": [
@@ -982,7 +982,7 @@
   {
     "igdb_id": 71,
     "name": "Portal",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Waking up in a seemingly empty laboratory, the player is made to complete various physics-based puzzle challenges through numerous test chambers in order to test out the new Aperture Science Handheld Portal Device, without an explanation as to how, why or by whom.",
     "cover_id": "coay61",
     "genres": [
@@ -1046,7 +1046,7 @@
   {
     "igdb_id": 113112,
     "name": "Hades",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "A rogue-lite hack and slash dungeon crawler in which Zagreus, son of Hades the Greek god of the dead, attempts to escape his home and his oppressive father by fighting the souls of the dead through the various layers of the ever-shifting underworld, while getting to know and forging relationships with its inhabitants.",
     "cover_id": "cob9kr",
     "genres": [
@@ -1083,7 +1083,7 @@
   {
     "igdb_id": 119171,
     "name": "Baldur's Gate III",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "An ancient evil has returned to Baldur's Gate, intent on devouring it from the inside out. The fate of Faerun lies in your hands. Alone, you may resist. But together, you can overcome.",
     "cover_id": "co670h",
     "genres": [
@@ -1118,7 +1118,7 @@
   {
     "igdb_id": 7342,
     "name": "Inside",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Inside is a puzzle-platformer developed by Playdead, presented in a 2.5D side-scrolling format with a dark, predominantly monochromatic visual style. The player controls an unnamed boy navigating a dystopian environment, solving environmental puzzles, avoiding hostile guards and creatures, and using a mind-control device to manipulate bodies in order to progress. The game features no dialogue or HUD, relying on visual and audio cues to guide the player through its increasingly surreal and dangerous settings.",
     "cover_id": "co2fca",
     "genres": [
@@ -1154,7 +1154,7 @@
   {
     "igdb_id": 1331,
     "name": "Limbo",
-    "platform": "PC (Microsoft Windows)",
+    "platform": "PC",
     "summary": "Limbo is a black and white puzzle-platforming adventure. Players take the role of a young boy traveling through an eerie and treacherous world in an attempt to discover the fate of his sister.",
     "cover_id": "co1qrs",
     "genres": [

@@ -16,13 +16,13 @@ CREATE TABLE IF NOT EXISTS digital_keys (id INTEGER PRIMARY KEY, order_item_id I
 
 // Seed the whole sample catalogue only when the products table is empty.
 const seed = `
-INSERT INTO products (id,name,slug,description,platform,region) VALUES
- (1,'Hades II','hades-ii','Battle beyond the Underworld in this action roguelike.','Steam','Global'),
- (2,'Stardew Valley','stardew-valley','Build a new life on your own farm.','Steam','Global'),
- (3,'Hollow Knight','hollow-knight','Explore a vast, interconnected underground kingdom.','Steam','Europe'),
- (4,'Minecraft: Java & Bedrock Edition','minecraft-java-bedrock','Create, explore and survive in a world of blocks.','PC','Europe'),
- (5,'ELDEN RING','elden-ring','Explore the Lands Between in an open-world action RPG.','Steam','Global'),
- (6,'Forza Horizon 5','forza-horizon-5','Race across the vibrant landscapes of Mexico.','Xbox','Global');
+INSERT INTO products (id,name,slug,description,platform,region,launcher) VALUES
+ (1,'Hades II','hades-ii','Battle beyond the Underworld in this action roguelike.','PC','Global','Steam'),
+ (2,'Stardew Valley','stardew-valley','Build a new life on your own farm.','PC','Global','Steam'),
+ (3,'Hollow Knight','hollow-knight','Explore a vast, interconnected underground kingdom.','PC','Europe','Steam'),
+ (4,'Minecraft: Java & Bedrock Edition','minecraft-java-bedrock','Create, explore and survive in a world of blocks.','PC','Europe',''),
+ (5,'ELDEN RING','elden-ring','Explore the Lands Between in an open-world action RPG.','PC','Global','Steam'),
+ (6,'Forza Horizon 5','forza-horizon-5','Race across the vibrant landscapes of Mexico.','Xbox One','Global','');
 INSERT OR IGNORE INTO sellers (id,name) VALUES (1,'Gameverse'),(2,'Pixel Keys'),(3,'Digital Realm');
 INSERT INTO offers (product_id,seller_id,price_cents,stock) VALUES
  (1,1,2199,20),(1,2,2299,12),(2,1,899,30),(2,3,950,15),

@@ -5,6 +5,7 @@ export interface Product {
   description: string
   image_url: string
   platform: string
+  launcher: string
   region: string
   original_price_cents: number | null
   price_cents: number | null

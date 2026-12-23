@@ -40,6 +40,7 @@ func initialize(db *sql.DB) error {
 		return err
 	}
 	hasOriginal := false
+	hasLauncher := false
 	for rows.Next() {
 		var cid, notnull, pk int
 		var name, typ string
@@ -47,6 +48,9 @@ func initialize(db *sql.DB) error {
 		if err := rows.Scan(&cid, &name, &typ, &notnull, &defaultValue, &pk); err != nil {
 			rows.Close()
 			return err
+		}
+		if name == "launcher" {
+			hasLauncher = true
 		}
 		if name == "original_price_cents" {
 			hasOriginal = true
@@ -59,6 +63,11 @@ func initialize(db *sql.DB) error {
 	rows.Close()
 	if !hasOriginal {
 		if _, err = tx.Exec("ALTER TABLE products ADD COLUMN original_price_cents INTEGER"); err != nil {
+			return err
+		}
+	}
+	if !hasLauncher {
+		if _, err = tx.Exec("ALTER TABLE products ADD COLUMN launcher TEXT NOT NULL DEFAULT ''"); err != nil {
 			return err
 		}
 	}
@@ -76,6 +85,9 @@ func initialize(db *sql.DB) error {
  WHEN 'hades-ii' THEN 2999 WHEN 'stardew-valley' THEN 1499 WHEN 'hollow-knight' THEN 1499
  WHEN 'minecraft-java-bedrock' THEN 2999 WHEN 'elden-ring' THEN 5999 WHEN 'forza-horizon-5' THEN 5999 END
  WHERE original_price_cents IS NULL AND slug IN ('hades-ii','stardew-valley','hollow-knight','minecraft-java-bedrock','elden-ring','forza-horizon-5')`); err != nil {
+		return err
+	}
+	if _, err = tx.Exec(`UPDATE products SET launcher=CASE WHEN lower(trim(platform))='steam' AND launcher='' THEN 'Steam' ELSE launcher END, platform=CASE lower(trim(platform)) WHEN 'steam' THEN 'PC' WHEN 'pc (microsoft windows)' THEN 'PC' WHEN 'xbox' THEN 'Xbox One' ELSE platform END WHERE lower(trim(platform)) IN ('steam','pc (microsoft windows)','xbox')`); err != nil {
 		return err
 	}
 	if err = importCatalogue(tx, catalogueSnapshot); err != nil {

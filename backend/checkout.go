@@ -75,7 +75,7 @@ func quote(q queryer, items []cartLine, checkPrice bool) (quoteResult, error) {
 	for _, item := range items {
 		line := quoteLine{OfferID: item.OfferID, Quantity: item.Quantity}
 		var active int
-		err := q.QueryRow(`SELECT p.name,s.name,o.price_cents,o.stock,o.active FROM offers o JOIN products p ON p.id=o.product_id JOIN sellers s ON s.id=o.seller_id WHERE o.id=?`, item.OfferID).Scan(&line.ProductName, &line.SellerName, &line.UnitPriceCents, &line.Stock, &active)
+		err := q.QueryRow(`SELECT p.name,s.name,o.price_cents,o.stock,o.active FROM offers o JOIN products p ON p.id=o.product_id JOIN sellers s ON s.id=o.seller_id WHERE o.id=? AND p.platform IN ('PC','PlayStation 4','Xbox One','Nintendo Switch')`, item.OfferID).Scan(&line.ProductName, &line.SellerName, &line.UnitPriceCents, &line.Stock, &active)
 		if errors.Is(err, sql.ErrNoRows) {
 			return result, errUnavailable
 		}

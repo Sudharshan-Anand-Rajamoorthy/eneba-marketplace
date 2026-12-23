@@ -60,7 +60,7 @@ func TestCatalogueEndpoints(t *testing.T) {
 		}
 	})
 	t.Run("filters and sorting", func(t *testing.T) {
-		items := list("/api/products?platform=steam&region=global&min_price=800&max_price=2500&sort=price_desc", 2)
+		items := list("/api/products?platform=pc&region=global&min_price=800&max_price=2500&sort=price_desc", 2)
 		if items[0].Name != "Hades II" || items[1].Name != "Stardew Valley" {
 			t.Fatal(items)
 		}

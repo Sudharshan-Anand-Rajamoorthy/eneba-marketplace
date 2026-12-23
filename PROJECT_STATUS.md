@@ -104,3 +104,5 @@ Complete the assignment submission, provide the full chat record, and verify rem
 - The marketplace still has six seeded products and two homepage product blocks. IGDB artwork depends on configured credentials, an exact title match and provider availability; not every product is guaranteed a cover. Sample reference prices are illustrative. Changes require deployment and live verification.
 
 Catalogue data review: **36 verified** (active deployment seed `backend/db/catalogue_seed.json`), **67 need review** (archived in `backend/catalogue-candidates-103.json`), **1 excluded** from future seeding due to overlap (`backend/catalogue-excluded-121.json`). Existing imported rows in older databases are preserved. See `CATALOGUE_QA_REPORT.md`.
+
+Platform normalization: implemented local migration and unsupported-platform exclusion. Steam launcher is retained separately; deployment remains unmodified.

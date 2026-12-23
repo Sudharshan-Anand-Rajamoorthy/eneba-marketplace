@@ -43,7 +43,7 @@ func importCatalogue(tx *sql.Tx, snapshot []byte) error {
 	for _, e := range entries {
 		validPlatform := false
 		for _, p := range e.Platforms {
-			if p == e.Platform {
+			if p == e.Platform || (e.Platform == "PC" && p == "PC (Microsoft Windows)") {
 				validPlatform = true
 			}
 		}

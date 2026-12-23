@@ -335,7 +335,7 @@ export function Header() {
       <nav aria-label="Main navigation" className="border-t border-white/10 bg-[#2D0D65]">
         <div className="mx-auto flex max-w-[1440px] gap-8 overflow-x-auto px-4 py-3 text-sm font-semibold text-white/95 sm:px-7">
           <Link className="whitespace-nowrap hover:text-[#FFE500]" to="/store">All games</Link>
-          <Link className="whitespace-nowrap hover:text-[#FFE500]" to="/store?platform=PC%20(Microsoft%20Windows)">PC</Link>
+          <Link className="whitespace-nowrap hover:text-[#FFE500]" to="/store?platform=PC">PC</Link>
           <Link className="whitespace-nowrap hover:text-[#FFE500]" to="/store?platform=PlayStation%204">PlayStation</Link>
           <Link className="whitespace-nowrap hover:text-[#FFE500]" to="/store?platform=Xbox%20One">Xbox</Link>
           <Link className="whitespace-nowrap hover:text-[#FFE500]" to="/store?platform=Nintendo%20Switch">Nintendo Switch</Link>

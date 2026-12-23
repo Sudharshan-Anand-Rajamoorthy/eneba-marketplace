@@ -20,6 +20,7 @@ type product struct {
 	Description        string `json:"description"`
 	ImageURL           string `json:"image_url"`
 	Platform           string `json:"platform"`
+	Launcher           string `json:"launcher"`
 	Region             string `json:"region"`
 	PriceCents         *int64 `json:"price_cents"`
 	OriginalPriceCents *int64 `json:"original_price_cents"`
@@ -43,17 +44,17 @@ type homeBlock struct {
 	Products []product `json:"products"`
 }
 
-const productQuery = `SELECT p.id,p.name,p.slug,p.description,p.image_url,p.platform,p.region,p.original_price_cents,
+const productQuery = `SELECT p.id,p.name,p.slug,p.description,p.image_url,p.platform,p.launcher,p.region,p.original_price_cents,
  (SELECT MIN(o.price_cents) FROM offers o WHERE o.product_id=p.id AND o.active=1 AND o.stock>0),
  COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id),'[]')
- FROM products p`
+ FROM (SELECT * FROM products WHERE platform IN ('PC','PlayStation 4','Xbox One','Nintendo Switch')) p`
 
 type scanner interface{ Scan(...any) error }
 
 func scanProduct(row scanner) (product, error) {
 	var p product
 	var price, original sql.NullInt64
-	err := row.Scan(&p.ID, &p.Name, &p.Slug, &p.Description, &p.ImageURL, &p.Platform, &p.Region, &original, &price, &p.Genres)
+	err := row.Scan(&p.ID, &p.Name, &p.Slug, &p.Description, &p.ImageURL, &p.Platform, &p.Launcher, &p.Region, &original, &price, &p.Genres)
 	if original.Valid {
 		p.OriginalPriceCents = &original.Int64
 	}
@@ -248,7 +249,7 @@ type filterOption struct {
 
 func listFilters(database *sql.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		rows, err := database.Query(`SELECT p.platform, p.region, COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id),'[]') FROM products p`)
+		rows, err := database.Query(`SELECT p.platform, p.region, COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id),'[]') FROM (SELECT * FROM products WHERE platform IN ('PC','PlayStation 4','Xbox One','Nintendo Switch')) p`)
 		if err != nil {
 			serverError(c)
 			return

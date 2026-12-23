@@ -87,7 +87,7 @@ export function ProductPage() {
   const otherOffers = data?.offers.filter(item => item.id !== selected) ?? []
   const inCart = items.find(item => item.offerId === selected)?.quantity || 0
   const genres = useMemo(() => parseGenres(data?.product.genres), [data?.product.genres])
-  const activation = useMemo(() => getActivationSteps(data?.product.platform || ''), [data?.product.platform])
+  const activation = useMemo(() => getActivationSteps(data?.product.launcher || data?.product.platform || ''), [data?.product.launcher, data?.product.platform])
   const descriptionText = metadata.summary || data?.product.description || ''
   const cashbackPercent = data ? getDemoCashbackPercent(data.product.discount_percent) : 8
 

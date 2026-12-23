@@ -5,7 +5,7 @@ import { ProductGrid } from '../components/ProductCard'
 import { StateMessage } from '../components/StateMessage'
 
 const PLATFORMS = [
-  { label: 'PC Games', value: 'PC (Microsoft Windows)', desc: 'Windows digital keys', accent: 'from-[#35207c] to-[#1e1147]' },
+  { label: 'PC Games', value: 'PC', desc: 'Windows digital keys', accent: 'from-[#35207c] to-[#1e1147]' },
   { label: 'PlayStation', value: 'PlayStation 4', desc: 'PS4 favourites', accent: 'from-[#1a3365] to-[#161a3f]' },
   { label: 'Xbox', value: 'Xbox One', desc: 'Xbox One classics', accent: 'from-[#1b4d2e] to-[#152922]' },
   { label: 'Nintendo Switch', value: 'Nintendo Switch', desc: 'Portable adventures', accent: 'from-[#6d1f2f] to-[#2e1131]' },
