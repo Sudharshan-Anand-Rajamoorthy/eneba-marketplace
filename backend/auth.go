@@ -153,6 +153,7 @@ type googleCredentialRequest struct {
 }
 
 type googleTokenInfo struct {
+	Sub           string `json:"sub"`
 	Aud           string `json:"aud"`
 	Iss           string `json:"iss"`
 	Email         string `json:"email"`
@@ -161,7 +162,10 @@ type googleTokenInfo struct {
 }
 
 func googleAuth(database *sql.DB, secret []byte, clientID string) gin.HandlerFunc {
-	httpClient := &http.Client{Timeout: 10 * time.Second}
+	return googleAuthWithClient(database, secret, clientID, &http.Client{Timeout: 10 * time.Second}, "https://oauth2.googleapis.com/tokeninfo")
+}
+
+func googleAuthWithClient(database *sql.DB, secret []byte, clientID string, httpClient *http.Client, tokenInfoURL string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		if strings.TrimSpace(clientID) == "" {
 			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Google sign-in is not configured"})
@@ -172,7 +176,7 @@ func googleAuth(database *sql.DB, secret []byte, clientID string) gin.HandlerFun
 			badRequest(c, "missing Google credential")
 			return
 		}
-		resp, err := httpClient.Get("https://oauth2.googleapis.com/tokeninfo?id_token=" + url.QueryEscape(input.Credential))
+		resp, err := httpClient.Get(tokenInfoURL + "?id_token=" + url.QueryEscape(input.Credential))
 		if err != nil {
 			c.JSON(http.StatusBadGateway, gin.H{"error": "could not verify Google token"})
 			return
@@ -187,15 +191,13 @@ func googleAuth(database *sql.DB, secret []byte, clientID string) gin.HandlerFun
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid Google token"})
 			return
 		}
-		if info.Aud != clientID || info.EmailVerified != "true" || (info.Iss != "accounts.google.com" && info.Iss != "https://accounts.google.com") {
+		if info.Aud != clientID || strings.TrimSpace(info.Sub) == "" || len(info.Sub) > 255 || info.EmailVerified != "true" || (info.Iss != "accounts.google.com" && info.Iss != "https://accounts.google.com") {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid Google token"})
 			return
 		}
-		if info.Exp != "" {
-			if expSec, err := strconv.ParseInt(info.Exp, 10, 64); err != nil || time.Now().Unix() >= expSec {
-				c.JSON(http.StatusUnauthorized, gin.H{"error": "expired Google token"})
-				return
-			}
+		if expSec, err := strconv.ParseInt(info.Exp, 10, 64); err != nil || time.Now().Unix() >= expSec {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "expired or invalid Google token"})
+			return
 		}
 		email := strings.ToLower(strings.TrimSpace(info.Email))
 		address, err := mail.ParseAddress(email)
@@ -205,7 +207,8 @@ func googleAuth(database *sql.DB, secret []byte, clientID string) gin.HandlerFun
 		}
 		var u user
 		var hash string
-		err = database.QueryRow(`SELECT id,email,password_hash FROM users WHERE email=?`, email).Scan(&u.ID, &u.Email, &hash)
+		var storedSub sql.NullString
+		err = database.QueryRow(`SELECT id,email,password_hash,google_sub FROM users WHERE email=?`, email).Scan(&u.ID, &u.Email, &hash, &storedSub)
 		if errors.Is(err, sql.ErrNoRows) {
 			var randomBytes [32]byte
 			if _, err = rand.Read(randomBytes[:]); err != nil {
@@ -218,19 +221,43 @@ func googleAuth(database *sql.DB, secret []byte, clientID string) gin.HandlerFun
 				return
 			}
 			hash = string(hashed)
-			res, err := database.Exec(`INSERT INTO users (email,password_hash) VALUES (?,?)`, email, hash)
+			res, err := database.Exec(`INSERT INTO users (email,password_hash,google_sub) VALUES (?,?,?) ON CONFLICT DO NOTHING`, email, hash, info.Sub)
 			if err != nil {
 				serverError(c)
 				return
 			}
-			u.ID, err = res.LastInsertId()
+			inserted, err := res.RowsAffected()
 			if err != nil {
 				serverError(c)
 				return
 			}
-			u.Email = email
+			if inserted == 0 {
+				err = database.QueryRow(`SELECT id,email,password_hash,google_sub FROM users WHERE email=?`, email).Scan(&u.ID, &u.Email, &hash, &storedSub)
+				if errors.Is(err, sql.ErrNoRows) {
+					c.JSON(http.StatusConflict, gin.H{"error": "This Google account is already linked to another email."})
+					return
+				}
+				if err != nil {
+					serverError(c)
+					return
+				}
+				if !storedSub.Valid || storedSub.String != info.Sub {
+					c.JSON(http.StatusConflict, gin.H{"error": "This email is already registered with a different sign-in method. Sign in with your existing account."})
+					return
+				}
+			} else {
+				u.ID, err = res.LastInsertId()
+				if err != nil {
+					serverError(c)
+					return
+				}
+				u.Email = email
+			}
 		} else if err != nil {
 			serverError(c)
+			return
+		} else if !storedSub.Valid || storedSub.String != info.Sub {
+			c.JSON(http.StatusConflict, gin.H{"error": "This email is already registered with a different sign-in method. Sign in with your existing account."})
 			return
 		}
 		token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{

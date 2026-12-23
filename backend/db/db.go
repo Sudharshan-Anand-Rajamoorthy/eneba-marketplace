@@ -34,6 +34,36 @@ func initialize(db *sql.DB) error {
 	if err != nil {
 		return fmt.Errorf("initialize schema: %w", err)
 	}
+	userRows, err := tx.Query("PRAGMA table_info(users)")
+	if err != nil {
+		return err
+	}
+	hasGoogleSub := false
+	for userRows.Next() {
+		var cid, notnull, pk int
+		var name, typ string
+		var defaultValue any
+		if err = userRows.Scan(&cid, &name, &typ, &notnull, &defaultValue, &pk); err != nil {
+			userRows.Close()
+			return err
+		}
+		if name == "google_sub" {
+			hasGoogleSub = true
+		}
+	}
+	if err = userRows.Err(); err != nil {
+		userRows.Close()
+		return err
+	}
+	userRows.Close()
+	if !hasGoogleSub {
+		if _, err = tx.Exec("ALTER TABLE users ADD COLUMN google_sub TEXT"); err != nil {
+			return err
+		}
+	}
+	if _, err = tx.Exec("CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub_unique ON users(google_sub) WHERE google_sub IS NOT NULL"); err != nil {
+		return err
+	}
 	// Add the optional reference price to databases created before discounts were introduced.
 	rows, err := tx.Query("PRAGMA table_info(products)")
 	if err != nil {

@@ -1,9 +1,34 @@
 package db
 
 import (
+	"database/sql"
 	"path/filepath"
 	"testing"
 )
+
+func TestGoogleSubjectMigrationPreservesLegacyUsers(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "legacy.db")
+	legacy, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = legacy.Exec(`CREATE TABLE users (id INTEGER PRIMARY KEY,email TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); INSERT INTO users(id,email,password_hash) VALUES(5,'legacy@example.test','legacy-hash')`); err != nil {
+		t.Fatal(err)
+	}
+	legacy.Close()
+	for i := 0; i < 2; i++ {
+		database, err := Open(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var email, hash string
+		var sub sql.NullString
+		if err = database.QueryRow(`SELECT email,password_hash,google_sub FROM users WHERE id=5`).Scan(&email, &hash, &sub); err != nil || email != "legacy@example.test" || hash != "legacy-hash" || sub.Valid {
+			t.Fatalf("legacy user changed: %v", err)
+		}
+		database.Close()
+	}
+}
 
 func TestInitializationIsRepeatableAndKeepsData(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "test.db")
