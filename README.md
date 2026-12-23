@@ -69,7 +69,3 @@ All paths have the `/api` prefix. `GET /home` returns homepage blocks; `GET /pro
 The frontend is hosted on Vercel with root `frontend`, build command `npm run build`, and output directory `dist`. `frontend/vercel.json` forwards `/api` to the Render backend and provides SPA routing. The Go service uses Render root `backend`, build command `go build -o app .`, start command `./app`, and health check `/api/health`. Configure the backend secret and any optional credentials in the hosting dashboard, and keep the Google client IDs consistent if enabled.
 
 **Storage limitation:** the free-tier Render filesystem is ephemeral. A restart, spin-down or redeployment can erase users, orders and keys; sample products are restored on an empty database. This is a demonstration, not permanent storage. Confirm current host limits before deploying.
-
-## Submission and limitations
-
-Submit the repository, public demo and complete AI conversation history or a share link, as required by the assignment. [AI_CHAT_HISTORY.md](AI_CHAT_HISTORY.md) contains available messages but its completeness still needs verification against the original conversation. Test the live flow and responsive layouts before submission. The demo uses a small catalogue, basic in-memory filtering, simulated data and no real payment processing. The project is not intended for real transactions.
