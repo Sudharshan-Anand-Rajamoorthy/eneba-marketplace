@@ -448,7 +448,8 @@ func isSearchNumber(s string) bool {
 // be joined, so "spiderman" matches "spider-man". Digits are never fuzzy.
 func wordSearchMatch(query, name string) bool {
 	words := strings.Fields(name)
-	for _, q := range strings.Fields(query) {
+	queryWords := strings.Fields(query)
+	for _, q := range queryWords {
 		matched := false
 		for i, w := range words {
 			if isSearchNumber(q) || isSearchNumber(w) {
@@ -470,6 +471,11 @@ func wordSearchMatch(query, name string) bool {
 					break
 				}
 				limit := 0
+				// A three-letter typo is allowed only with other query words,
+				// and only when its first letter agrees with the title word.
+				if len(q) == 3 && len(queryWords) > 1 && len(candidate) == 4 && q[0] == candidate[0] {
+					limit = 1
+				}
 				if len(q) >= 4 {
 					limit = 1
 				}

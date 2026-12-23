@@ -24,7 +24,7 @@ func TestWordSearch(t *testing.T) {
 		}
 	}
 	app := router(database, []byte("test-secret-at-least-32-characters"), "")
-	for _, tc := range []struct{ q, want string }{{"witchr 3", "The Witcher 3: Wild Hunt"}, {"spiderman", "Marvel's Spider-Man"}, {"spider man", "Marvel's Spider-Man"}, {"wicher", "Wicher"}, {"cyberpnk", "Cyberpunk 2077"}, {"red dead 2", "Red Dead Redemption 2"}, {"zzzz", ""}} {
+	for _, tc := range []struct{ q, want string }{{"elden rng", "ELDEN RING"}, {"rng", ""}, {"witchr 3", "The Witcher 3: Wild Hunt"}, {"spiderman", "Marvel's Spider-Man"}, {"spider man", "Marvel's Spider-Man"}, {"wicher", "Wicher"}, {"cyberpnk", "Cyberpunk 2077"}, {"red dead 2", "Red Dead Redemption 2"}, {"zzzz", ""}} {
 		t.Run(tc.q, func(t *testing.T) {
 			w := httptest.NewRecorder()
 			app.ServeHTTP(w, httptest.NewRequest("GET", "/api/products?q="+url.QueryEscape(tc.q)+"&page_size=100", nil))
