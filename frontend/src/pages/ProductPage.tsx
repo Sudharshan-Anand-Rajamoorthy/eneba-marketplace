@@ -9,9 +9,8 @@ import {
   PAYMENT_BADGES,
   getActivationSteps,
   getDemoCashbackPercent,
-  getSellerMeta,
   loadLocalReviews,
-  loadWishlistCount,
+  loadWishlist,
   parseGenres,
   saveLocalReview,
   toggleWishlist,
@@ -38,7 +37,7 @@ export function ProductPage() {
   const [error, setError] = useState('')
   const [selected, setSelected] = useState<number | null>(null)
   const [added, setAdded] = useState(false)
-  const [wishlist, setWishlist] = useState<{ liked: boolean; count: number }>({ liked: false, count: 0 })
+  const [wishlist, setWishlist] = useState<{ liked: boolean }>({ liked: false })
   const [tab, setTab] = useState<'description' | 'activation'>('description')
   const [expandedDesc, setExpandedDesc] = useState(false)
   const [reviews, setReviews] = useState<LocalReview[]>([])
@@ -58,7 +57,7 @@ export function ProductPage() {
     setExpandedDesc(false)
     setTab('description')
     setShowReviewForm(false)
-    setWishlist(loadWishlistCount(numericId))
+    setWishlist(loadWishlist(numericId))
     setReviews(loadLocalReviews(numericId))
 
     api.product(numericId, controller.signal)
@@ -211,7 +210,6 @@ export function ProductPage() {
                   }`}
                 >
                   <span className="text-base leading-none">{wishlist.liked ? '♥' : '♡'}</span>
-                  <span className="mt-1">{wishlist.count}</span>
                 </button>
               </div>
 
@@ -350,18 +348,17 @@ export function ProductPage() {
           {/* Seller Offers Comparison */}
           <section className="mt-12">
             <h2 className="mb-1 text-xl font-bold text-white">Recommended offer</h2>
-            <p className="mb-4 text-xs text-[#CBBCEB]">All sellers, ratings, prices and stock are simulated demonstration data.</p>
+            <p className="mb-4 text-xs text-[#CBBCEB]">All sellers, prices and stock are simulated demonstration data.</p>
 
             {offer ? (() => {
-              const meta = getSellerMeta(offer.seller_id)
               return (
                 <div className="flex flex-wrap items-center justify-between gap-4 border border-[#FFE500] bg-[#351078] p-5">
                   <div className="min-w-44">
                     <p className="text-base font-bold text-white">
-                      {offer.seller_name} <span className="ml-1 text-xs font-bold text-[#00E6C3]">✔ Demo verified</span>
+                      {offer.seller_name}
                     </p>
                     <p className="mt-1 text-xs text-[#e0d5f5]">
-                      <span className="font-bold text-[#FFE500]">★ {meta.rating}</span> {meta.label} · {offer.stock} in stock
+                      {offer.stock} in stock
                     </p>
                   </div>
                   <div className="flex items-center gap-5">
@@ -391,7 +388,6 @@ export function ProductPage() {
                 </h3>
                 <div className="space-y-2">
                   {otherOffers.map(item => {
-                    const meta = getSellerMeta(item.seller_id)
                     const isLowest = lowestInStockOffer?.id === item.id
                     return (
                       <div
@@ -420,7 +416,6 @@ export function ProductPage() {
                               )}
                             </p>
                             <p className="text-xs text-[#CBBCEB]">
-                              <span className="text-[#FFE500]">★ {meta.rating}</span> {meta.label} ·{' '}
                               {item.stock > 0 ? `${item.stock} available` : 'Out of stock'}
                             </p>
                           </div>

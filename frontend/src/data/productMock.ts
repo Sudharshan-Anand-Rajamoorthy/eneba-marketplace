@@ -1,9 +1,3 @@
-export interface SellerMeta {
-  rating: string
-  label: string
-  salesNote: string
-}
-
 export interface LocalReview {
   id: string
   author: string
@@ -25,16 +19,6 @@ const PAYMENT_BADGES = [
 ]
 
 export { PAYMENT_BADGES }
-
-export function getSellerMeta(sellerId: number): SellerMeta {
-  const ratings = ['9.70', '9.45', '9.82', '9.30', '9.60', '9.55']
-  const rating = ratings[Math.abs(sellerId) % ratings.length]
-  return {
-    rating,
-    label: Number(rating) >= 9.6 ? 'Excellent' : 'Very good',
-    salesNote: 'Simulated seller rating',
-  }
-}
 
 export function getDemoCashbackPercent(discountPercent: number): number {
   if (discountPercent >= 35) return 12
@@ -98,20 +82,18 @@ export function getActivationSteps(platform: string): { launcher: string; steps:
   }
 }
 
-export function loadWishlistCount(productId: number): { liked: boolean; count: number } {
-  const baseCount = 40 + ((productId * 17) % 190)
+export function loadWishlist(productId: number): { liked: boolean } {
   try {
     const raw = localStorage.getItem('gamespace-wishlist')
     const ids = raw ? (JSON.parse(raw) as number[]) : []
     const liked = Array.isArray(ids) && ids.includes(productId)
-    return { liked, count: liked ? baseCount + 1 : baseCount }
+    return { liked }
   } catch {
-    return { liked: false, count: baseCount }
+    return { liked: false }
   }
 }
 
-export function toggleWishlist(productId: number): { liked: boolean; count: number } {
-  const baseCount = 40 + ((productId * 17) % 190)
+export function toggleWishlist(productId: number): { liked: boolean } {
   try {
     const raw = localStorage.getItem('gamespace-wishlist')
     const parsed = raw ? (JSON.parse(raw) as number[]) : []
@@ -119,9 +101,9 @@ export function toggleWishlist(productId: number): { liked: boolean; count: numb
     const exists = ids.includes(productId)
     const next = exists ? ids.filter(id => id !== productId) : [...ids, productId]
     localStorage.setItem('gamespace-wishlist', JSON.stringify(next))
-    return { liked: !exists, count: !exists ? baseCount + 1 : baseCount }
+    return { liked: !exists }
   } catch {
-    return { liked: false, count: baseCount }
+    return { liked: false }
   }
 }
 
