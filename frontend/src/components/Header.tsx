@@ -36,6 +36,8 @@ export function Header() {
   const [search, setSearch] = useState(params.get('q') || '')
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [completedQuery, setCompletedQuery] = useState('')
+  const [searchError, setSearchError] = useState(false)
   const [results, setResults] = useState<Product[]>([])
   const [total, setTotal] = useState(0)
   const [activeIndex, setActiveIndex] = useState(-1)
@@ -66,14 +68,18 @@ export function Header() {
       setResults([])
       setTotal(0)
       setLoading(false)
+      setCompletedQuery('')
+      setSearchError(false)
       return
     }
     const controller = new AbortController()
+    setLoading(true)
+    setSearchError(false)
     const timer = window.setTimeout(() => {
-      setLoading(true)
       const q = new URLSearchParams({ q: trimmed, page_size: '6' })
       api.products(q, controller.signal)
         .then(data => {
+          if (controller.signal.aborted) return
           setResults(data.items)
           setTotal(data.total)
           setActiveIndex(-1)
@@ -82,10 +88,14 @@ export function Header() {
           if (!controller.signal.aborted) {
             setResults([])
             setTotal(0)
+            setSearchError(true)
           }
         })
         .finally(() => {
-          if (!controller.signal.aborted) setLoading(false)
+          if (!controller.signal.aborted) {
+            setCompletedQuery(trimmed)
+            setLoading(false)
+          }
         })
     }, 250)
     return () => {
@@ -94,8 +104,11 @@ export function Header() {
     }
   }, [trimmed, open])
 
+  const isSearching = !!trimmed && (loading || completedQuery !== trimmed)
+
   const querySuggestions = useMemo(() => {
     if (!trimmed) return TRENDING_SEARCHES
+    if (isSearching || searchError) return []
     const seen = new Set<string>()
     const list: string[] = []
     for (const p of results) {
@@ -106,17 +119,17 @@ export function Header() {
       }
     }
     return list
-  }, [trimmed, results])
+  }, [trimmed, results, isSearching, searchError])
 
   const navOptions: NavOption[] = useMemo(() => {
     const opts: NavOption[] = querySuggestions.map(value => ({ kind: 'query', value }))
-    if (trimmed) {
+    if (trimmed && !isSearching && !searchError) {
       for (const p of results) {
         opts.push({ kind: 'product', product: p })
       }
     }
     return opts
-  }, [querySuggestions, results, trimmed])
+  }, [querySuggestions, results, trimmed, isSearching, searchError])
 
   function goToQuery(q: string) {
     const value = q.trim()
@@ -236,8 +249,10 @@ export function Header() {
                     ))}
                   </ul>
                 </div>
-              ) : loading ? (
-                <div className="p-5 text-sm text-[#CBBCEB]">Searching catalogue…</div>
+              ) : isSearching ? (
+                <div role="status" className="p-5 text-sm text-[#CBBCEB]">Searching catalogue…</div>
+              ) : searchError ? (
+                <div role="alert" className="p-5 text-sm text-[#CBBCEB]">Could not load suggestions. Please try again.</div>
               ) : results.length === 0 ? (
                 <div className="p-5 text-sm text-[#CBBCEB]">
                   No games found for “{trimmed}”. Try a different title or check spelling.
