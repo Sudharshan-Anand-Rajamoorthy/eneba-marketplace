@@ -14,7 +14,8 @@ export interface Product {
 }
 export interface Offer { id: number; seller_id: number; seller_name: string; price_cents: number; stock: number }
 export interface ProductDetails { product: Product; offers: Offer[] }
-export interface HomeBlock { id: number; type: string; title: string; position: number; image_url: string | null; link_url: string | null; products: Product[] }
+export interface HomeBlock { id: number; type: string; title: string; description: string; position: number; image_url: string | null; link_url: string | null; products: Product[] }
+export interface HomePlatform { platform: string; label: string; description: string }
 export interface ProductList { items: Product[]; total: number; page: number; page_size: number }
 export interface FilterOption { value: string; count: number }
 export interface FilterFacets { platforms: FilterOption[]; regions: FilterOption[]; categories: FilterOption[] }
@@ -28,7 +29,7 @@ async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   return response.json() as Promise<T>
 }
 export const api = {
-  home: (signal?: AbortSignal) => get<{items: HomeBlock[]}>('/home', signal),
+  home: (signal?: AbortSignal) => get<{items: HomeBlock[]; platforms: HomePlatform[]}>('/home', signal),
   filters: (signal?: AbortSignal) => get<FilterFacets>('/filters', signal),
   products: (params: URLSearchParams, signal?: AbortSignal) => get<ProductList>(`/products?${params}`, signal),
   product: (id: number, signal?: AbortSignal) => get<ProductDetails>(`/products/${id}`, signal),

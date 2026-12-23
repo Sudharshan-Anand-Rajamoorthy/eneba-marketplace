@@ -97,6 +97,9 @@ func TestCatalogueEndpoints(t *testing.T) {
 		if _, err := database.Exec("UPDATE homepage_blocks SET title='Changed in database' WHERE id=2"); err != nil {
 			t.Fatal(err)
 		}
+		if _, err := database.Exec("UPDATE homepage_banner_content SET description='Database banner' WHERE block_id=1; UPDATE homepage_platform_tiles SET label='Database PC' WHERE platform='PC'"); err != nil {
+			t.Fatal(err)
+		}
 		body := get("/api/home", 200)
 		var blocks []homeBlock
 		if err := json.Unmarshal(body["items"], &blocks); err != nil {
@@ -104,6 +107,12 @@ func TestCatalogueEndpoints(t *testing.T) {
 		}
 		if len(blocks) != 3 || blocks[1].Title != "Changed in database" || len(blocks[1].Products) != 3 {
 			t.Fatalf("%+v", blocks)
+		}
+		var tiles []struct {
+			Label string `json:"label"`
+		}
+		if err := json.Unmarshal(body["platforms"], &tiles); err != nil || len(tiles) != 4 || tiles[0].Label != "Database PC" || blocks[0].Description != "Database banner" {
+			t.Fatalf("homepage content not read from database: %+v %+v %v", blocks, tiles, err)
 		}
 	})
 	t.Run("invalid requests", func(t *testing.T) {

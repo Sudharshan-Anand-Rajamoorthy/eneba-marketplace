@@ -35,13 +35,14 @@ type offer struct {
 	Stock      int    `json:"stock"`
 }
 type homeBlock struct {
-	ID       int64     `json:"id"`
-	Type     string    `json:"type"`
-	Title    string    `json:"title"`
-	Position int       `json:"position"`
-	ImageURL *string   `json:"image_url"`
-	LinkURL  *string   `json:"link_url"`
-	Products []product `json:"products"`
+	ID          int64     `json:"id"`
+	Type        string    `json:"type"`
+	Title       string    `json:"title"`
+	Position    int       `json:"position"`
+	ImageURL    *string   `json:"image_url"`
+	LinkURL     *string   `json:"link_url"`
+	Description string    `json:"description"`
+	Products    []product `json:"products"`
 }
 
 const productQuery = `SELECT p.id,p.name,p.slug,p.description,p.image_url,p.platform,p.launcher,p.region,p.original_price_cents,
@@ -591,7 +592,7 @@ func productDetails(database *sql.DB) gin.HandlerFunc {
 
 func homepage(database *sql.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		rows, err := database.Query(`SELECT id,type,title,position,image_url,link_url FROM homepage_blocks ORDER BY position,id`)
+		rows, err := database.Query(`SELECT b.id,b.type,b.title,b.position,b.image_url,b.link_url,COALESCE(c.description,'') FROM homepage_blocks b LEFT JOIN homepage_banner_content c ON c.block_id=b.id ORDER BY b.position,b.id`)
 		if err != nil {
 			serverError(c)
 			return
@@ -599,7 +600,7 @@ func homepage(database *sql.DB) gin.HandlerFunc {
 		blocks := make([]homeBlock, 0)
 		for rows.Next() {
 			var b homeBlock
-			if err := rows.Scan(&b.ID, &b.Type, &b.Title, &b.Position, &b.ImageURL, &b.LinkURL); err != nil {
+			if err := rows.Scan(&b.ID, &b.Type, &b.Title, &b.Position, &b.ImageURL, &b.LinkURL, &b.Description); err != nil {
 				rows.Close()
 				serverError(c)
 				return
@@ -737,6 +738,32 @@ func homepage(database *sql.DB) gin.HandlerFunc {
 				})
 			}
 		}
-		c.JSON(http.StatusOK, gin.H{"items": blocks})
+		type platformTile struct {
+			Platform    string `json:"platform"`
+			Label       string `json:"label"`
+			Description string `json:"description"`
+		}
+		tiles := make([]platformTile, 0)
+		tileRows, err := database.Query(`SELECT platform,label,description FROM homepage_platform_tiles ORDER BY position,platform`)
+		if err != nil {
+			serverError(c)
+			return
+		}
+		for tileRows.Next() {
+			var tile platformTile
+			if err = tileRows.Scan(&tile.Platform, &tile.Label, &tile.Description); err != nil {
+				tileRows.Close()
+				serverError(c)
+				return
+			}
+			tiles = append(tiles, tile)
+		}
+		err = tileRows.Err()
+		tileRows.Close()
+		if err != nil {
+			serverError(c)
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"items": blocks, "platforms": tiles})
 	}
 }

@@ -110,6 +110,15 @@ func initialize(db *sql.DB) error {
 			return fmt.Errorf("seed database: %w", err)
 		}
 	}
+	// Seed homepage copy separately so existing databases receive it without
+	// modifying their homepage blocks or overwriting edited content.
+	if _, err = tx.Exec(`INSERT OR IGNORE INTO homepage_banner_content(block_id,description)
+ SELECT id,'Compare simulated seller offers across PC, PlayStation, Xbox and Nintendo Switch with instant demonstration key delivery.' FROM homepage_blocks WHERE id=1 AND type='banner';
+ INSERT OR IGNORE INTO homepage_platform_tiles(platform,label,description,position) VALUES
+ ('PC','PC Games','Windows digital keys',1),('PlayStation 4','PlayStation','PS4 favourites',2),
+ ('Xbox One','Xbox','Xbox One classics',3),('Nintendo Switch','Nintendo Switch','Portable adventures',4)`); err != nil {
+		return err
+	}
 	// Reference prices are demonstration data, independent of seller offer prices.
 	if _, err = tx.Exec(`UPDATE products SET original_price_cents = CASE slug
  WHEN 'hades-ii' THEN 2999 WHEN 'stardew-valley' THEN 1499 WHEN 'hollow-knight' THEN 1499

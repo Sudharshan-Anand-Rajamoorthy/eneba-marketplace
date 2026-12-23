@@ -1,23 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api, type HomeBlock } from '../api/marketplace'
+import { api, type HomeBlock, type HomePlatform } from '../api/marketplace'
 import { ProductGrid } from '../components/ProductCard'
 import { StateMessage } from '../components/StateMessage'
 
-const PLATFORMS = [
-  { label: 'PC Games', value: 'PC', desc: 'Windows digital keys', accent: 'from-[#35207c] to-[#1e1147]' },
-  { label: 'PlayStation', value: 'PlayStation 4', desc: 'PS4 favourites', accent: 'from-[#1a3365] to-[#161a3f]' },
-  { label: 'Xbox', value: 'Xbox One', desc: 'Xbox One classics', accent: 'from-[#1b4d2e] to-[#152922]' },
-  { label: 'Nintendo Switch', value: 'Nintendo Switch', desc: 'Portable adventures', accent: 'from-[#6d1f2f] to-[#2e1131]' },
-]
+const PLATFORM_COLORS: Record<string, string> = {
+  PC: 'from-[#35207c] to-[#1e1147]', 'PlayStation 4': 'from-[#1a3365] to-[#161a3f]',
+  'Xbox One': 'from-[#1b4d2e] to-[#152922]', 'Nintendo Switch': 'from-[#6d1f2f] to-[#2e1131]',
+}
 
 export function Home() {
   const [blocks, setBlocks] = useState<HomeBlock[] | null>(null)
+  const [platforms, setPlatforms] = useState<HomePlatform[]>([])
   const [error, setError] = useState('')
   useEffect(() => {
     const controller = new AbortController()
     api.home(controller.signal)
-      .then(data => setBlocks(data.items))
+      .then(data => { setBlocks(data.items); setPlatforms(data.platforms ?? []) })
       .catch(e => { if (!controller.signal.aborted) setError(e.message) })
     return () => controller.abort()
   }, [])
@@ -29,16 +28,16 @@ export function Home() {
         <Link to="/store" className="text-sm font-bold text-[#ffdb45] hover:underline">Show all →</Link>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {PLATFORMS.map(p => (
+        {platforms.map(p => (
           <Link
-            key={p.value}
-            to={`/store?platform=${encodeURIComponent(p.value)}`}
-            className={`group flex flex-col justify-between border border-white/10 bg-gradient-to-br ${p.accent} p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#ffdb45]`}
+            key={p.platform}
+            to={`/store?platform=${encodeURIComponent(p.platform)}`}
+            className={`group flex flex-col justify-between border border-white/10 bg-gradient-to-br ${PLATFORM_COLORS[p.platform] || 'from-[#35207c] to-[#1e1147]'} p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#ffdb45]`}
           >
             <span className="text-xs font-bold uppercase tracking-wider text-[#ffdb45]">Platform</span>
             <div className="mt-4">
               <h3 className="text-lg font-extrabold text-white group-hover:text-[#ffdb45]">{p.label}</h3>
-              <p className="mt-1 text-xs text-[#d6cae9]">{p.desc}</p>
+              <p className="mt-1 text-xs text-[#d6cae9]">{p.description}</p>
             </div>
           </Link>
         ))}
@@ -69,7 +68,7 @@ export function Home() {
                       <p className="mb-3 text-xs font-bold uppercase tracking-[.2em] text-[#ffdb45]">Discover more for less</p>
                       <h1 className="text-3xl font-black leading-tight sm:text-5xl">{block.title}</h1>
                       <p className="mt-4 max-w-xl text-sm text-[#e0d6f2] sm:text-base">
-                        Compare simulated seller offers across PC, PlayStation, Xbox and Nintendo Switch with instant demonstration key delivery.
+                        {block.description}
                       </p>
                       <div className="mt-7 flex flex-wrap gap-3">
                         {block.link_url?.startsWith('/') && !block.link_url.startsWith('//') && (
