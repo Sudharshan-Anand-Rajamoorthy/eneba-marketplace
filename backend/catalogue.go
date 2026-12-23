@@ -171,15 +171,6 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 				scores[p.ID] = s
 			}
 		}
-		// Only use approximate matching when no literal, alias or token matches remain after filters.
-		if query != "" && len(matches) == 0 {
-			for _, p := range products {
-				if typoMatch(query, p.Name) {
-					matches = append(matches, p)
-					scores[p.ID] = 40
-				}
-			}
-		}
 		sort.Slice(matches, func(i, j int) bool {
 			a, b := matches[i], matches[j]
 			if order != "name_asc" && *a.PriceCents != *b.PriceCents {
@@ -371,6 +362,21 @@ func searchScore(rawQuery string, p product) int {
 	qNoThe := strings.TrimPrefix(qNorm, "the ")
 	qExpanded := expandAliases(qNorm)
 	qExpandedNoThe := strings.TrimPrefix(qExpanded, "the ")
+	// A numeric query component must occur as the same number in the title.
+	for _, word := range strings.Fields(qExpanded) {
+		if isSearchNumber(word) {
+			found := false
+			for _, candidate := range strings.Fields(nameNorm) {
+				if isSearchNumber(candidate) && normalizeNumeral(candidate) == normalizeNumeral(word) {
+					found = true
+					break
+				}
+			}
+			if !found {
+				return 0
+			}
+		}
+	}
 
 	// 1. Exact match (including after stripping leading "the" or expanding alias)
 	if nameNorm == qNorm || nameNoThe == qNoThe || nameNorm == qExpanded || nameNoThe == qExpandedNoThe {
@@ -417,7 +423,73 @@ func searchScore(rawQuery string, p product) int {
 	if allInNameOrPlat && matchedPlat && len(qTokens) > 0 {
 		return 70
 	}
+	if wordSearchMatch(qExpanded, nameNorm) {
+		return 40
+	}
 	return 0
+}
+
+func isSearchNumber(s string) bool {
+	if s == "ii" || s == "iii" || s == "iv" || s == "v" || s == "vi" {
+		return true
+	}
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
+}
+
+// Match every query word against title words; adjoining title words can also
+// be joined, so "spiderman" matches "spider-man". Digits are never fuzzy.
+func wordSearchMatch(query, name string) bool {
+	words := strings.Fields(name)
+	for _, q := range strings.Fields(query) {
+		matched := false
+		for i, w := range words {
+			if isSearchNumber(q) || isSearchNumber(w) {
+				if isSearchNumber(q) && isSearchNumber(w) && normalizeNumeral(q) == normalizeNumeral(w) {
+					matched = true
+				}
+				if matched {
+					break
+				}
+				continue
+			}
+			candidates := []string{w}
+			if i+1 < len(words) && !isSearchNumber(words[i+1]) {
+				candidates = append(candidates, w+words[i+1])
+			}
+			for _, candidate := range candidates {
+				if strings.Contains(candidate, q) {
+					matched = true
+					break
+				}
+				limit := 0
+				if len(q) >= 4 {
+					limit = 1
+				}
+				if len(q) >= 7 {
+					limit = 2
+				}
+				if limit > 0 && len(candidate) >= len(q)-limit && len(candidate) <= len(q)+limit && editDistance([]rune(q), []rune(candidate)) <= limit {
+					matched = true
+					break
+				}
+			}
+			if matched {
+				break
+			}
+		}
+		if !matched {
+			return false
+		}
+	}
+	return true
 }
 
 // A small bounded edit-distance fallback for a full name or one word.

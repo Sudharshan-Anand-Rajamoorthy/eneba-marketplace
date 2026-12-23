@@ -105,4 +105,8 @@ Complete the assignment submission, provide the full chat record, and verify rem
 
 Catalogue data review: **36 verified** (active deployment seed `backend/db/catalogue_seed.json`), **67 need review** (archived in `backend/catalogue-candidates-103.json`), **1 excluded** from future seeding due to overlap (`backend/catalogue-excluded-121.json`). Existing imported rows in older databases are preserved. See `CATALOGUE_QA_REPORT.md`.
 
-Platform normalization: implemented local migration and unsupported-platform exclusion. Steam launcher is retained separately; deployment remains unmodified.
+Platform normalization: deployed migration and unsupported-platform exclusion. Steam launcher is retained separately.
+
+Search now supports word-by-word typo matching, punctuation/spacing variants, and exact numeric tokens; backend tests and frontend build passed locally.
+
+Google sign-in now binds new accounts to Google subject IDs and rejects existing unbound email collisions. Legacy Google accounts without a subject cannot sign in through Google automatically; email verification and account recovery/linking remain unimplemented.
