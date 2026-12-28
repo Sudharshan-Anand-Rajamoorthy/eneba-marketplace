@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api, type HomeBlock, type HomePlatform } from '../api/marketplace'
+import { api, type HomeBlock, type HomePlatform, type Promotion } from '../api/marketplace'
 import { ProductGrid } from '../components/ProductCard'
 import { StateMessage } from '../components/StateMessage'
 
@@ -12,11 +12,12 @@ const PLATFORM_COLORS: Record<string, string> = {
 export function Home() {
   const [blocks, setBlocks] = useState<HomeBlock[] | null>(null)
   const [platforms, setPlatforms] = useState<HomePlatform[]>([])
+  const [promo, setPromo] = useState<Promotion>()
   const [error, setError] = useState('')
   useEffect(() => {
     const controller = new AbortController()
     api.home(controller.signal)
-      .then(data => { setBlocks(data.items); setPlatforms(data.platforms ?? []) })
+      .then(data => { setBlocks(data.items); setPromo(data.promotion); setPlatforms(data.platforms ?? []) })
       .catch(e => { if (!controller.signal.aborted) setError(e.message) })
     return () => controller.abort()
   }, [])
@@ -65,18 +66,20 @@ export function Home() {
                     style={block.image_url ? { backgroundImage: `linear-gradient(90deg, rgba(28,8,66,.96), rgba(54,24,107,.5)), url(${JSON.stringify(block.image_url)})` } : undefined}
                   >
                     <div className="relative max-w-2xl">
-                      <p className="mb-3 text-xs font-bold uppercase tracking-[.2em] text-[#ffdb45]">Discover more for less</p>
+                      <p className="mb-3 text-xs font-bold uppercase tracking-[.2em] text-[#ffdb45]">{promo?.tagline}</p>
                       <h1 className="text-3xl font-black leading-tight sm:text-5xl">{block.title}</h1>
                       <p className="mt-4 max-w-xl text-sm text-[#e0d6f2] sm:text-base">
                         {block.description}
                       </p>
                       <div className="mt-7 flex flex-wrap gap-3">
-                        {block.link_url?.startsWith('/') && !block.link_url.startsWith('//') && (
-                          <Link className="action" to={block.link_url}>Explore store →</Link>
+                        {promo?.primary_label && block.link_url?.startsWith('/') && !block.link_url.startsWith('//') && (
+                          <Link className="action" to={block.link_url}>{promo.primary_label}</Link>
                         )}
-                        <Link className="inline-flex items-center justify-center border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#ffdb45] hover:text-[#ffdb45]" to="/store?sort=price_asc">
-                          Best value offers
-                        </Link>
+                        {promo?.secondary_label && promo.secondary_url.startsWith('/') && !promo.secondary_url.startsWith('//') && (
+                          <Link className="inline-flex items-center justify-center border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:border-[#ffdb45] hover:text-[#ffdb45]" to={promo.secondary_url}>
+                            {promo.secondary_label}
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </section>

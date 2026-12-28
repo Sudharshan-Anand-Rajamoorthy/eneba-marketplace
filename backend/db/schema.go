@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS offers (id INTEGER PRIMARY KEY, product_id INTEGER NO
 CREATE TABLE IF NOT EXISTS homepage_blocks (id INTEGER PRIMARY KEY, type TEXT NOT NULL CHECK(type IN ('banner','products')), title TEXT NOT NULL, position INTEGER NOT NULL, image_url TEXT, link_url TEXT);
 CREATE TABLE IF NOT EXISTS homepage_block_products (block_id INTEGER NOT NULL REFERENCES homepage_blocks(id), product_id INTEGER NOT NULL REFERENCES products(id), position INTEGER NOT NULL, PRIMARY KEY(block_id, product_id));
 CREATE TABLE IF NOT EXISTS homepage_banner_content (block_id INTEGER PRIMARY KEY REFERENCES homepage_blocks(id), description TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS homepage_promotion (id INTEGER PRIMARY KEY, tagline TEXT NOT NULL, primary_label TEXT NOT NULL, secondary_label TEXT NOT NULL, secondary_url TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS trending_searches (position INTEGER PRIMARY KEY, term TEXT NOT NULL UNIQUE);
 CREATE TABLE IF NOT EXISTS homepage_platform_tiles (platform TEXT PRIMARY KEY, label TEXT NOT NULL, description TEXT NOT NULL, position INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), status TEXT NOT NULL, total_cents INTEGER NOT NULL CHECK(total_cents >= 0), idempotency_key TEXT NOT NULL, request_fingerprint TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id, idempotency_key));
 CREATE TABLE IF NOT EXISTS order_items (id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), offer_id INTEGER NOT NULL REFERENCES offers(id), product_name TEXT NOT NULL, seller_name TEXT NOT NULL, unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents >= 0), quantity INTEGER NOT NULL CHECK(quantity > 0));

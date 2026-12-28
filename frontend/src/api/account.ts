@@ -6,12 +6,19 @@ export interface OrderItem { id: number; product_name: string; seller_name: stri
 export interface Order { id: number; status: string; total_cents: number; created_at: string; items?: OrderItem[] }
 export interface CheckoutItem { offer_id: number; quantity: number; unit_price_cents: number }
 export class ApiError extends Error { constructor(message: string, public status: number) { super(message) } }
+// Only authenticated requests can invalidate the current session.
+let onUnauthorized: ((token: string) => void) | undefined
+export function watchUnauthorized(handler: (token: string) => void) {
+ onUnauthorized = handler
+ return () => { if (onUnauthorized === handler) onUnauthorized = undefined }
+}
 async function request<T>(path: string, options: { token?: string; body?: unknown; key?: string; signal?: AbortSignal } = {}): Promise<T> {
  const headers: Record<string,string> = {}
  if (options.body !== undefined) headers['Content-Type'] = 'application/json'
  if (options.token) headers.Authorization = `Bearer ${options.token}`
  if (options.key) headers['Idempotency-Key'] = options.key
  const response = await fetch(`/api${path}`, { method: options.body === undefined ? 'GET' : 'POST', headers, body: options.body === undefined ? undefined : JSON.stringify(options.body), signal: options.signal })
+ if (response.status === 401 && options.token && !options.signal?.aborted) onUnauthorized?.(options.token)
  const data = await response.json().catch(() => null) as { error?: string } | null
  if (!response.ok) throw new ApiError(data?.error || `Request failed (${response.status})`, response.status)
  return data as T

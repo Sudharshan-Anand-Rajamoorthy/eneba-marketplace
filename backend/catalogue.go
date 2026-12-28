@@ -112,12 +112,17 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 			badRequest(c, "min_price must not exceed max_price")
 			return
 		}
-		order := c.DefaultQuery("sort", "name_asc")
-		if order != "name_asc" && order != "price_asc" && order != "price_desc" {
+		defaultSort := "name_asc"
+		if strings.TrimSpace(c.Query("q")) != "" {
+			defaultSort = "relevance"
+		}
+		order := c.DefaultQuery("sort", defaultSort)
+		if order != "relevance" && order != "name_asc" && order != "price_asc" && order != "price_desc" {
 			badRequest(c, "invalid sort")
 			return
 		}
 		query := strings.ToLower(strings.TrimSpace(c.Query("q")))
+		priceSort := order == "price_asc" || order == "price_desc"
 		platform := strings.TrimSpace(c.Query("platform"))
 		region := strings.TrimSpace(c.Query("region"))
 		category := strings.ToLower(strings.TrimSpace(c.Query("category")))
@@ -150,7 +155,7 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 			if len(categoryFilters) > 0 && !matchesAnySubstring(strings.ToLower(p.Genres), categoryFilters) {
 				continue
 			}
-			priceRequired := c.Query("min_price") != "" || c.Query("max_price") != "" || order != "name_asc"
+			priceRequired := c.Query("min_price") != "" || c.Query("max_price") != "" || priceSort
 			if priceRequired && (p.PriceCents == nil || *p.PriceCents < int64(min) || *p.PriceCents > int64(max)) {
 				continue
 			}
@@ -174,13 +179,13 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 		}
 		sort.Slice(matches, func(i, j int) bool {
 			a, b := matches[i], matches[j]
-			if order != "name_asc" && *a.PriceCents != *b.PriceCents {
+			if priceSort && *a.PriceCents != *b.PriceCents {
 				if order == "price_desc" {
 					return *a.PriceCents > *b.PriceCents
 				}
 				return *a.PriceCents < *b.PriceCents
 			}
-			if query != "" && order == "name_asc" && scores[a.ID] != scores[b.ID] {
+			if order == "relevance" && scores[a.ID] != scores[b.ID] {
 				return scores[a.ID] > scores[b.ID]
 			}
 			if strings.ToLower(a.Name) != strings.ToLower(b.Name) {
@@ -764,6 +769,37 @@ func homepage(database *sql.DB) gin.HandlerFunc {
 			serverError(c)
 			return
 		}
-		c.JSON(http.StatusOK, gin.H{"items": blocks, "platforms": tiles})
+		var tagline, primary, secondary, link string
+		err = database.QueryRow("SELECT tagline,primary_label,secondary_label,secondary_url FROM homepage_promotion WHERE id=1").Scan(&tagline, &primary, &secondary, &link)
+		if err != nil && err != sql.ErrNoRows {
+			serverError(c)
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"items": blocks, "platforms": tiles, "promotion": gin.H{"tagline": tagline, "primary_label": primary, "secondary_label": secondary, "secondary_url": link}})
+	}
+}
+
+func trendingSearches(database *sql.DB) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		rows, err := database.Query("SELECT term FROM trending_searches ORDER BY position LIMIT 6")
+		if err != nil {
+			serverError(c)
+			return
+		}
+		defer rows.Close()
+		terms := make([]string, 0, 6)
+		for rows.Next() {
+			var term string
+			if err := rows.Scan(&term); err != nil {
+				serverError(c)
+				return
+			}
+			terms = append(terms, term)
+		}
+		if rows.Err() != nil {
+			serverError(c)
+			return
+		}
+		c.JSON(http.StatusOK, gin.H{"items": terms})
 	}
 }

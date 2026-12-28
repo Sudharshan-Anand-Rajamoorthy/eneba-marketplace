@@ -58,11 +58,15 @@ The React client communicates through typed API modules. React Context stores au
 
 SQLite holds users, products, seller offers, homepage blocks, orders and simulated keys. The embedded catalogue snapshot adds missing products on startup without overwriting existing offers or orders; on a fresh database it supplies 36 reviewed IGDB records in addition to the six original products. [Catalogue QA](CATALOGUE_QA_REPORT.md) records the review and limitations. IGDB metadata is optional and cached; product data and offers remain available if it is unavailable. Artwork rights should be reviewed before any use beyond the assignment.
 
-At checkout, the backend validates the signed-in user and offer availability, checks quoted prices, calculates the total and atomically creates the order and keys. Keys are accessible only to the order owner. Checkout retries use an idempotency key. Reference prices and discounts are illustrative, not verified historical prices.
+The cart accepts up to 50 distinct offers and 100 units per offer, subject to stock. The cart blocks checkout until availability is confirmed. A 401 on a protected request clears the rejected session and returns the buyer to login. Signing back into the same account restores the requested page and any pending checkout, including its original retry key.
+
+At checkout, the backend validates the signed-in user and offer availability, checks quoted prices, calculates the total and atomically creates the order and keys. Keys are accessible only to the order owner. Checkout retries use an idempotency key. Discounts on the product page use the selected seller's price. Reference prices and discounts are illustrative, not verified historical prices.
 
 ## API overview
 
-All paths have the `/api` prefix. `GET /home` returns homepage blocks; `GET /products` supports search, filters, sorting and pagination; `GET /products/:id` returns product and seller offers; and `GET /filters` returns filter values. `POST /auth/register`, `/auth/login`, and optionally `/auth/google` authenticate users. `POST /cart/quote` retrieves current prices and stock. `POST /checkout`, `GET /auth/me`, `GET /orders`, and `GET /orders/:id` require a bearer token. IGDB discovery endpoints remain available separately for metadata.
+All paths have the `/api` prefix. `GET /home` returns homepage blocks, platform tiles and promotional copy. `GET /trending-searches` returns curated demo suggestions in display order. SQLite seeds both promotional copy and suggestions additively on startup. These suggestions do not measure visitor activity.
+
+`GET /products` supports search, filters, sorting and pagination. Searches default to `sort=relevance`. Browsing defaults to `sort=name_asc`, which also orders searches alphabetically when selected. Both support `price_asc` and `price_desc`. `GET /products/:id` returns product and seller offers; and `GET /filters` returns filter values. `POST /auth/register`, `/auth/login`, and optionally `/auth/google` authenticate users. `POST /cart/quote` retrieves current prices and stock. `POST /checkout`, `GET /auth/me`, `GET /orders`, and `GET /orders/:id` require a bearer token. IGDB discovery endpoints remain available separately for metadata.
 
 ## Deployment
 

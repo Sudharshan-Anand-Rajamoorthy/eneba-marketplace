@@ -4,15 +4,6 @@ import { api, money, type Product } from '../api/marketplace'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 
-const TRENDING_SEARCHES = [
-  'The Witcher 3',
-  'Bloodborne',
-  "Baldur's Gate III",
-  'Cyberpunk 2077',
-  'Red Dead Redemption 2',
-  'Minecraft',
-]
-
 function Highlight({ text, query }: { text: string; query: string }) {
   const q = query.trim()
   if (!q) return <>{text}</>
@@ -62,6 +53,14 @@ export function Header() {
   }, [])
 
   const trimmed = search.trim()
+  const [trending, setTrending] = useState<string[] | null>(null)
+  useEffect(() => {
+    if (!open || trimmed || trending) return
+    const controller = new AbortController()
+    api.trending(controller.signal).then(data => setTrending(data.items))
+      .catch(() => { if (!controller.signal.aborted) setTrending([]) })
+    return () => controller.abort()
+  }, [open, trimmed, trending])
 
   useEffect(() => {
     if (!open || !trimmed) {
@@ -107,7 +106,7 @@ export function Header() {
   const isSearching = !!trimmed && (loading || completedQuery !== trimmed)
 
   const querySuggestions = useMemo(() => {
-    if (!trimmed) return TRENDING_SEARCHES
+    if (!trimmed) return trending ?? []
     if (isSearching || searchError) return []
     const seen = new Set<string>()
     const list: string[] = []
@@ -119,7 +118,7 @@ export function Header() {
       }
     }
     return list
-  }, [trimmed, results, isSearching, searchError])
+  }, [trimmed, results, isSearching, searchError, trending])
 
   const navOptions: NavOption[] = useMemo(() => {
     const opts: NavOption[] = querySuggestions.map(value => ({ kind: 'query', value }))
@@ -239,10 +238,10 @@ export function Header() {
               {!trimmed ? (
                 <div className="p-3">
                   <p className="mb-2 px-2 text-xs font-bold uppercase tracking-wider text-[#00E6C3]">
-                    Trending searches
+                    {!trending ? 'Loading suggestions…' : trending.length ? 'Trending searches' : 'Type to search games'}
                   </p>
                   <ul className="space-y-0.5">
-                    {TRENDING_SEARCHES.map((term, idx) => (
+                    {querySuggestions.map((term, idx) => (
                       <li key={term}>
                         <button
                           type="button"

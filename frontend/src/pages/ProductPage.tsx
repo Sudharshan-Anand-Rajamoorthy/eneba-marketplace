@@ -4,7 +4,7 @@ import { api, money, type Product, type ProductDetails } from '../api/marketplac
 import { ProductArt, ProductGrid } from '../components/ProductCard'
 import { StateMessage } from '../components/StateMessage'
 import { useGameMetadata } from '../api/metadata'
-import { useCart } from '../context/CartContext'
+import { MAX_OFFERS, MAX_QUANTITY, useCart } from '../context/CartContext'
 import {
   PAYMENT_BADGES,
   getActivationSteps,
@@ -88,7 +88,12 @@ export function ProductPage() {
   const genres = useMemo(() => parseGenres(data?.product.genres), [data?.product.genres])
   const activation = useMemo(() => getActivationSteps(data?.product.launcher || data?.product.platform || ''), [data?.product.launcher, data?.product.platform])
   const descriptionText = metadata.summary || data?.product.description || ''
-  const cashbackPercent = data ? getDemoCashbackPercent(data.product.discount_percent) : 8
+  const reference = data?.product.original_price_cents
+  const discount = offer && reference && reference > offer.price_cents
+    ? Math.round((reference - offer.price_cents) * 100 / reference) : 0
+  const cashbackPercent = getDemoCashbackPercent(discount)
+  const cartFull = items.length >= MAX_OFFERS
+  const blocked = (id: number) => cartFull && !items.some(item => item.offerId === id)
 
   const avgScores = useMemo(() => {
     if (reviews.length === 0) {
@@ -116,7 +121,7 @@ export function ProductPage() {
     if (!data) return
     const chosenId = targetOfferId ?? offer?.id
     const chosenStock = targetStock ?? offer?.stock ?? 0
-    if (!chosenId || chosenStock <= 0) return
+    if (!chosenId || chosenStock <= 0 || blocked(chosenId)) return
     const qtyInCart = items.find(item => item.offerId === chosenId)?.quantity || 0
     if (qtyInCart < chosenStock) {
       add(data.product.id, chosenId, chosenStock)
@@ -125,7 +130,7 @@ export function ProductPage() {
   }
 
   function handleAddToCart() {
-    if (!data || !offer || offer.stock <= inCart) return
+    if (!data || !offer || blocked(offer.id) || Math.min(offer.stock, MAX_QUANTITY) <= inCart) return
     add(data.product.id, offer.id, offer.stock)
     setAdded(true)
   }
@@ -185,9 +190,9 @@ export function ProductPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    {data.product.discount_percent > 0 && (
+                    {discount > 0 && (
                       <span className="rounded-full border border-[#00E6C3]/50 bg-[#00E6C3]/15 px-3 py-0.5 text-xs font-bold text-[#00E6C3]">
-                        Simulated deal -{data.product.discount_percent}%
+                        Simulated deal -{discount}%
                       </span>
                     )}
                     <span className="border border-white/25 bg-[#2D0D65] px-2 py-0.5 text-[11px] font-bold uppercase text-white">
@@ -281,8 +286,8 @@ export function ProductPage() {
                       {data.product.original_price_cents && data.product.original_price_cents > offer.price_cents && (
                         <s className="text-sm text-[#CBBCEB]">{money(data.product.original_price_cents)}</s>
                       )}
-                      {data.product.discount_percent > 0 && (
-                        <span className="text-xs font-extrabold text-[#a6e84c]">-{data.product.discount_percent}%</span>
+                      {discount > 0 && (
+                        <span className="text-xs font-extrabold text-[#a6e84c]">-{discount}%</span>
                       )}
                     </div>
                     <p className="mt-2 flex items-center gap-2 text-xs text-[#00E6C3]">
@@ -301,7 +306,7 @@ export function ProductPage() {
                 <div className="mt-5 flex gap-2">
                   <button
                     type="button"
-                    disabled={!offer || offer.stock <= 0}
+                    disabled={!offer || blocked(offer.id) || offer.stock <= 0}
                     onClick={() => handleBuyNow()}
                     className="action flex-1 text-sm"
                   >
@@ -310,7 +315,7 @@ export function ProductPage() {
                   <button
                     type="button"
                     aria-label="Add to cart"
-                    disabled={!offer || offer.stock <= inCart}
+                    disabled={!offer || blocked(offer.id) || Math.min(offer.stock, MAX_QUANTITY) <= inCart}
                     onClick={handleAddToCart}
                     className="grid h-12 w-12 shrink-0 place-items-center border border-white/40 bg-[#2D0D65] text-lg text-white transition hover:border-[#FFE500] hover:text-[#FFE500] disabled:opacity-40"
                   >
@@ -318,8 +323,11 @@ export function ProductPage() {
                   </button>
                 </div>
 
-                {offer && offer.stock <= inCart && (
-                  <p className="mt-2 text-xs text-[#FFE500]">All available stock is already in your cart.</p>
+                {offer && Math.min(offer.stock, MAX_QUANTITY) <= inCart && (
+                  <p className="mt-2 text-xs text-[#FFE500]">Maximum available quantity already in your cart.</p>
+                )}
+                {cartFull && (
+                  <p className="mt-2 text-xs text-[#FFE500]">Cart limit reached ({MAX_OFFERS} different offers). <Link className="underline" to="/cart">Review cart</Link></p>
                 )}
                 {added && (
                   <p role="status" className="mt-2 text-xs text-[#00E6C3]">
@@ -368,7 +376,7 @@ export function ProductPage() {
                     </div>
                     <button
                       type="button"
-                      disabled={offer.stock <= 0}
+                      disabled={blocked(offer.id) || offer.stock <= 0}
                       onClick={() => handleBuyNow(offer.id, offer.stock)}
                       className="action px-5 py-2.5 text-sm"
                     >
@@ -424,7 +432,7 @@ export function ProductPage() {
                           <strong className="text-lg text-white">{money(item.price_cents)}</strong>
                           <button
                             type="button"
-                            disabled={item.stock === 0}
+                            disabled={blocked(item.id) || item.stock === 0}
                             onClick={() => handleBuyNow(item.id, item.stock)}
                             className="border border-white/40 bg-[#2D0D65] px-4 py-2 text-xs font-bold text-white transition hover:border-[#FFE500] hover:text-[#FFE500] disabled:opacity-40"
                           >

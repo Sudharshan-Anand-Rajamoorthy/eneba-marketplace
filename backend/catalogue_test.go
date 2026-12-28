@@ -78,6 +78,20 @@ func TestCatalogueEndpoints(t *testing.T) {
 		}
 		list("/api/products?q=nothingmatches", 0)
 	})
+	t.Run("search ordering", func(t *testing.T) {
+		if _, err := database.Exec("UPDATE products SET name='A Hades Story' WHERE id=2"); err != nil {
+			t.Fatal(err)
+		}
+		defer database.Exec("UPDATE products SET name='Stardew Valley' WHERE id=2")
+		for _, suffix := range []string{"", "&sort=relevance"} {
+			if got := list("/api/products?q=hades"+suffix, 2); got[0].ID != 1 {
+				t.Fatal(got)
+			}
+		}
+		if got := list("/api/products?q=hades&sort=name_asc&page_size=1", 2); got[0].ID != 2 {
+			t.Fatal(got)
+		}
+	})
 	t.Run("product and offers", func(t *testing.T) {
 		body := get("/api/products/1", 200)
 		var p product
@@ -100,7 +114,18 @@ func TestCatalogueEndpoints(t *testing.T) {
 		if _, err := database.Exec("UPDATE homepage_banner_content SET description='Database banner' WHERE block_id=1; UPDATE homepage_platform_tiles SET label='Database PC' WHERE platform='PC'"); err != nil {
 			t.Fatal(err)
 		}
+		if _, err := database.Exec("UPDATE homepage_promotion SET tagline='Updated'; UPDATE trending_searches SET term='Hades' WHERE position=1"); err != nil {
+			t.Fatal(err)
+		}
 		body := get("/api/home", 200)
+		var promo map[string]string
+		var terms []string
+		if json.Unmarshal(body["promotion"], &promo) != nil || promo["tagline"] != "Updated" || promo["secondary_url"] == "" {
+			t.Fatal(promo)
+		}
+		if json.Unmarshal(get("/api/trending-searches", 200)["items"], &terms) != nil || len(terms) != 6 || terms[0] != "Hades" {
+			t.Fatal(terms)
+		}
 		var blocks []homeBlock
 		if err := json.Unmarshal(body["items"], &blocks); err != nil {
 			t.Fatal(err)

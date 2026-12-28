@@ -19,6 +19,7 @@ func router(database *sql.DB, secret []byte, allowedOrigin string) *gin.Engine {
 	r.GET("/api/filters", listFilters(database))
 	r.GET("/api/products/:id", productDetails(database))
 	r.GET("/api/home", homepage(database))
+	r.GET("/api/trending-searches", trendingSearches(database))
 	if database != nil {
 		igdb := newIGDB(database)
 		r.GET("/api/games", igdb.games)

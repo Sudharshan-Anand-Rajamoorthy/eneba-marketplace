@@ -250,10 +250,11 @@ export function Store() {
             <label className="flex items-center gap-3 text-sm">
               Sort by{' '}
               <select
-                value={params.get('sort') || 'name_asc'}
+                value={params.get('sort') || (query?.trim() ? 'relevance' : 'name_asc')}
                 onChange={e => update('sort', e.target.value)}
                 className="field w-auto"
               >
+                {query?.trim() && <option value="relevance">Relevance</option>}
                 <option value="name_asc">Name: A to Z</option>
                 <option value="price_asc">Price: low to high</option>
                 <option value="price_desc">Price: high to low</option>
