@@ -245,7 +245,7 @@ export function Store() {
         <section>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-[#CBBCEB]">
-              {data && !loading && !error ? `${data.total} results` : 'Browse the catalogue'}
+              {data && !loading && !error ? `${data.total} ${data.total === 1 ? 'result' : 'results'}` : 'Browse the catalogue'}
             </p>
             <label className="flex items-center gap-3 text-sm">
               Sort by{' '}

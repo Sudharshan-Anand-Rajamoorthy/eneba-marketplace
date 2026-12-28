@@ -16,7 +16,7 @@ The original IGDB candidate dataset contained **104** entries. This audit narrow
 
 Platform breakdown for the 36 verified imported games:
 
-- **PC (Microsoft Windows):** 22
+- **PC:** 22
 - **PlayStation 4:** 6
 - **Nintendo Switch:** 4
 - **Xbox One:** 4
@@ -34,8 +34,23 @@ Platform breakdown for the 36 verified imported games:
 
 - **Backend unit & integration tests:** `go test -v ./...` passed (including `TestInitializationIsRepeatableAndKeepsData` asserting 42 products, 6 sellers, 84 offers, preserved stock/prices across restart, and foreign key enforcement).
 - **Frontend production build:** `npm run build` (`tsc -b && vite build`) succeeded with zero errors.
-- **Isolated fresh DB & API checks:** Verified 42 products, 36 `catalogue_metadata` rows, 84 offers, 0 duplicate IGDB IDs, 0 duplicate product names, IGDB ID `121` absent, platform filters (PC 22, PS4 6, Switch 4, Xbox One 4), typo search (`q=witcherr` -> *The Witcher 3: Wild Hunt*), ascending price sorting, and product detail offers.
-- **Local browser purchase journey:** See `PROJECT_STATUS.md` for the latest end-to-end browser verification result (pending final update from browser QA run).
+- **Isolated fresh DB & API checks:** Verified 42 products, 36 `catalogue_metadata` rows, 84 offers, 0 duplicate IGDB IDs, 0 duplicate product names, IGDB ID `121` absent, platform filters (36 imports plus six original products, 27 PC, 6 PS4, 4 Switch and 5 Xbox One), typo search (`q=witcherr` -> *The Witcher 3: Wild Hunt*), ascending price sorting, and product detail offers.
+- **Local browser purchase journey:** See `PROJECT_STATUS.md` for the latest end-to-end browser verification result.
+
+## Genre evidence for the original six products
+
+The additive `original_genres` table uses the existing product slugs. Imported catalogue metadata takes precedence. No IGDB identifiers, release dates, offers or product records were assigned or replaced. Storefront RPG and Simulation labels use the catalogue names Role-playing (RPG) and Simulator.
+
+| Product and source | Catalogue categories |
+| --- | --- |
+| [Hades II](https://store.steampowered.com/app/1145350/) | Action, Indie, Role-playing (RPG) |
+| [Stardew Valley](https://store.steampowered.com/app/413150/) | Indie, Role-playing (RPG), Simulator |
+| [Hollow Knight](https://store.steampowered.com/app/367520/) | Action, Adventure, Indie |
+| [Minecraft Java & Bedrock](https://www.minecraft.net/en-us/article/what-minecraft) | Sandbox |
+| [ELDEN RING](https://store.steampowered.com/app/1245620/) | Action, Role-playing (RPG) |
+| [Forza Horizon 5](https://store.steampowered.com/app/1551360/) | Action, Adventure, Racing, Simulator, Sports |
+
+The full-catalogue regression checks all 42 products for genre coverage and compares each category count against the exact filtered results.
 
 ## Complete verification inventory (all 104 original candidates)
 

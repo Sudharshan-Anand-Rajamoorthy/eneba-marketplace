@@ -47,7 +47,7 @@ type homeBlock struct {
 
 const productQuery = `SELECT p.id,p.name,p.slug,p.description,p.image_url,p.platform,p.launcher,p.region,p.original_price_cents,
  (SELECT MIN(o.price_cents) FROM offers o WHERE o.product_id=p.id AND o.active=1 AND o.stock>0),
- COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id),'[]')
+ COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id), (SELECT genres FROM original_genres WHERE slug=p.slug),'[]')
  FROM (SELECT * FROM products WHERE platform IN ('PC','PlayStation 4','Xbox One','Nintendo Switch')) p`
 
 type scanner interface{ Scan(...any) error }
@@ -131,6 +131,11 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 			return
 		}
 		platformFilters := splitFilterValues(platform)
+		for i, value := range platformFilters {
+			if value == "ps4" || value == "playstation4" {
+				platformFilters[i] = "playstation 4"
+			}
+		}
 		regionFilters := splitFilterValues(region)
 		categoryFilters := splitFilterValues(category)
 		rows, err := database.Query(productQuery)
@@ -152,7 +157,7 @@ func listProducts(database *sql.DB) gin.HandlerFunc {
 			if len(regionFilters) > 0 && !matchesAnyExact(p.Region, regionFilters) {
 				continue
 			}
-			if len(categoryFilters) > 0 && !matchesAnySubstring(strings.ToLower(p.Genres), categoryFilters) {
+			if len(categoryFilters) > 0 && !matchesGenre(p.Genres, categoryFilters) {
 				continue
 			}
 			priceRequired := c.Query("min_price") != "" || c.Query("max_price") != "" || priceSort
@@ -230,9 +235,13 @@ func matchesAnyExact(value string, filters []string) bool {
 	return false
 }
 
-func matchesAnySubstring(haystackLower string, filters []string) bool {
-	for _, f := range filters {
-		if strings.Contains(haystackLower, f) {
+func matchesGenre(raw string, filters []string) bool {
+	var genres []string
+	if json.Unmarshal([]byte(raw), &genres) != nil {
+		return false
+	}
+	for _, genre := range genres {
+		if matchesAnyExact(strings.TrimSpace(genre), filters) {
 			return true
 		}
 	}
@@ -246,7 +255,7 @@ type filterOption struct {
 
 func listFilters(database *sql.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		rows, err := database.Query(`SELECT p.platform, p.region, COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id),'[]') FROM (SELECT * FROM products WHERE platform IN ('PC','PlayStation 4','Xbox One','Nintendo Switch')) p`)
+		rows, err := database.Query(`SELECT p.platform, p.region, COALESCE((SELECT genres FROM catalogue_metadata WHERE product_id=p.id), (SELECT genres FROM original_genres WHERE slug=p.slug),'[]') FROM (SELECT * FROM products WHERE platform IN ('PC','PlayStation 4','Xbox One','Nintendo Switch')) p`)
 		if err != nil {
 			serverError(c)
 			return
@@ -364,16 +373,37 @@ func searchScore(rawQuery string, p product) int {
 	if qNorm == "" || nameNorm == "" {
 		return 0
 	}
+	// Consume platform phrases before checking title numbers. A bare 4 is still a sequel.
+	words := strings.Fields(qNorm)
+	title := make([]string, 0, len(words))
+	for i := 0; i < len(words); i++ {
+		word := words[i]
+		if (word == "playstation" || word == "ps") && i+1 < len(words) && words[i+1] == "4" {
+			word = "ps4"
+			i++
+		}
+		if word == "ps4" || word == "playstation4" {
+			if p.Platform != "PlayStation 4" {
+				return 0
+			}
+			continue
+		}
+		title = append(title, word)
+	}
+	if len(title) == 0 {
+		return 70
+	}
+	qNorm = strings.Join(title, " ")
 	nameNoThe := strings.TrimPrefix(nameNorm, "the ")
 	qNoThe := strings.TrimPrefix(qNorm, "the ")
 	qExpanded := expandAliases(qNorm)
 	qExpandedNoThe := strings.TrimPrefix(qExpanded, "the ")
-	// A numeric query component must occur as the same number in the title.
+	// Reject unrelated sequels before literal and fuzzy matching.
 	for _, word := range strings.Fields(qExpanded) {
 		if isSearchNumber(word) {
 			found := false
 			for _, candidate := range strings.Fields(nameNorm) {
-				if isSearchNumber(candidate) && normalizeNumeral(candidate) == normalizeNumeral(word) {
+				if numberMatches(word, candidate) {
 					found = true
 					break
 				}
@@ -417,7 +447,7 @@ func searchScore(rawQuery string, p product) int {
 			continue
 		}
 		allInName = false
-		if platSet[nq] || (qt == "ps4" && platSet["playstation"] && platSet["4"]) || (qt == "switch" && platSet["nintendo"] && platSet["switch"]) {
+		if platSet[nq] {
 			matchedPlat = true
 			continue
 		}
@@ -433,6 +463,17 @@ func searchScore(rawQuery string, p product) int {
 		return 40
 	}
 	return 0
+}
+
+func numberMatches(query, title string) bool {
+	if !isSearchNumber(title) {
+		return false
+	}
+	if normalizeNumeral(query) == normalizeNumeral(title) {
+		return true
+	}
+	// Multi-digit fragments can identify a year-like number, never a short sequel.
+	return len(query) >= 2 && len(title) >= 4 && title[0] >= '0' && title[0] <= '9' && strings.Contains(title, query)
 }
 
 func isSearchNumber(s string) bool {
@@ -459,7 +500,7 @@ func wordSearchMatch(query, name string) bool {
 		matched := false
 		for i, w := range words {
 			if isSearchNumber(q) || isSearchNumber(w) {
-				if isSearchNumber(q) && isSearchNumber(w) && normalizeNumeral(q) == normalizeNumeral(w) {
+				if isSearchNumber(q) && numberMatches(q, w) {
 					matched = true
 				}
 				if matched {

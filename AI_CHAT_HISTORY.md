@@ -4878,3 +4878,192 @@ The chat history contains all 283 accessible Codex messages through the latest p
 - The unavailable Claude transcript, referenced screenshots and this final response remain outside the chat export.
 
 **No commits, pushes, deployments or production database modifications were made.** The changes are ready for your review and approval.
+
+
+---
+
+## Codex continuation (UTC)
+
+This continuation begins after the previous local review response. The separate Claude transcript, screenshots, and messages beyond the accessible exports remain unavailable. This export ends with the latest recorded implementation update. The closing response for this task will only be accessible after it is sent.
+
+### User — 2026-12-28T09:17:23.039Z
+
+I approve the changes. Append your latest response to AI_CHAT_HISTORY.md, commit and push only the intended changes, let Render and Vercel deploy, then verify all five fixes and the complete purchase journey on the live site.
+
+
+### Assistant (commentary) — 2026-12-28T09:17:27.211Z
+
+I’ll append the previous response, check the exact files going into the commit, and push only the approved changes. Then I’ll track both deployments and test the live purchase journey with a fresh demo account.
+
+### Assistant (commentary) — 2026-12-28T09:18:32.312Z
+
+Commit `e062312` is on GitHub. Both Go packages passed, the frontend production build passed, and the staged diff contained only the 18 intended files. The Antigravity file and three unrelated documents stayed out of the commit.
+
+### Assistant (commentary) — 2026-12-28T09:19:35.344Z
+
+Render reports `live` and Vercel reports `READY` for the same commit. The live homepage API returned the new promotional fields through Vercel, and desktop search and seller switching passed. I’m finishing the mobile purchase and cart checks.
+
+### Assistant (final_answer) — 2026-12-28T09:19:58.296Z
+
+## Deployment successful
+
+All five fixes are deployed and verified on the live marketplace.
+
+**Commit:** [`e062312`](https://github.com/Sudharshan-Anand-Rajamoorthy/eneba-marketplace/commit/e062312de2bc95a4e39bdc0284011c1d59358177)
+
+| Deployment | Status |
+|---|---|
+| [Vercel frontend](https://eneba-marketplace-three-sepia.vercel.app/) | ✅ Ready |
+| [Render backend](https://eneba-marketplace-api-vd7m.onrender.com/api/health) | ✅ Live |
+
+### Live verification
+
+| Feature | Result |
+|---|---|
+| Alphabetical and relevance sorting | ✅ Passed |
+| Seller-specific discount calculation | ✅ Passed |
+| Backend-driven promotions and trending searches | ✅ Passed |
+| Session expiry and checkout recovery | ✅ Passed |
+| Cart limit and stock validation | ✅ Passed |
+| Desktop and mobile layouts | ✅ Passed |
+| Registration and login | ✅ Passed |
+| Simulated payment | ✅ Passed |
+| Digital key delivery and order history | ✅ Passed |
+
+### Complete live purchase
+
+Successfully purchased **Hades II** from Pixel Keys for **€22.99** using a fresh demonstration account. Order #1 was marked paid, and the same digital key was retrieved through order history.
+
+The live session-recovery test forced authentication failures on all four protected endpoints. Actual expired JWTs were tested locally.
+
+### Repository
+
+- Previous response appended to `AI_CHAT_HISTORY.md`.
+- All 18 intended files committed and pushed.
+- Antigravity history and unrelated documents excluded.
+- Backend tests and frontend production build passed.
+
+**No outstanding defects were found during these checks.** Render’s ephemeral SQLite storage remains an existing deployment limitation.
+
+### User — 2026-12-28T19:00:24.426Z
+
+Read AGENTS.md, the assignment PDF and the existing implementation first. Implement the following three improvements identified during the final senior engineering review.\
+\
+1\. Search and catalogue filtering\
+\- Fix PS4, PlayStation 4 and combined searches such as “Bloodborne PS4”.\
+\- Improve partial numeric searches without breaking sequel-number matching.\
+\- Add verified genre metadata to the six original products while preserving existing records.\
+\- Use exact genre matching consistently and add regression tests against the full catalogue.\
+\
+2\. Checkout recovery and code readability\
+\- Display pending checkout products, sellers, quantities and totals before retrying.\
+\- Prevent outdated checkout attempts from silently overriding modified carts.\
+\- Preserve price-change and checkout error messages.\
+\- Prevent duplicate checkout attempts across browser tabs.\
+\- Improve formatting and readability of compressed React components without unnecessary architectural changes.\
+\- Add regression tests for these scenarios.\
+\
+3\. Submission readiness\
+\- Update README.md with a concise demonstration walkthrough, PowerShell compatibility and environment configuration instructions.\
+\- Update PROJECT_STATUS.md and CATALOGUE_QA_REPORT.md where applicable.\
+\- Identify any remaining submission gaps.\
+\
+Verification:\
+Run backend tests, frontend production build, API checks, desktop and mobile browser verification, and the complete purchase journey using an isolated SQLite database. Verify all fixes and existing functionality. Resolve any regressions introduced.\
+\
+Mandatory AI conversation history:\
+Append all accessible user prompts and assistant responses since the existing AI_CHAT_HISTORY.md cutoff, including this request and subsequent implementation exchanges. Preserve original wording and chronological order. Avoid duplication, redact sensitive information and explicitly identify inaccessible messages. Do not overwrite existing history or modify ANTIGRAVITY_CHAT_HISTORY.md.\
+\
+Preserve existing functionality, design, customer data, prices, offers, stock, orders and digital keys. Avoid unnecessary dependencies, scope expansion and unrelated refactoring.\
+\
+Proceed through implementation and verification without stopping after planning. Provide a concise final report covering modified files, actual test results, remaining limitations and deployment readiness.\
+\
+IMPORTANT: Do not commit, push, deploy, modify production data or change hosting configuration without my explicit approval. Complete everything locally first and wait for my review.
+
+
+### Assistant (commentary) — 2026-12-28T19:00:30.018Z
+
+I’ll read AGENTS.md and use the PDF skill to check the assignment, then trace the catalogue and checkout code. I’ll keep all changes local and use temporary SQLite databases for verification.
+
+### Assistant (commentary) — 2026-12-28T19:01:16.964Z
+
+I found two search issues. The numeric check treated the “4” in PlayStation 4 as a sequel number, and category filtering searched raw JSON text. I also checked the six original games against Steam and Minecraft’s official site. I’ll use those genres without assigning new IGDB IDs or changing product records.
+
+### Assistant (commentary) — 2026-12-28T19:02:17.727Z
+
+The catalogue changes are in place, with tests against all 42 products. For checkout, I’ll save the reviewed seller and product names alongside the quoted prices. If the cart changes, the buyer will see the previous attempt and must explicitly choose the current cart. A browser lock will prevent two tabs from submitting at once.
+
+### Assistant (commentary) — 2026-12-28T19:04:33.730Z
+
+The full-catalogue Go tests and frontend production build passed. I’ll now exercise the built React app in Chromium against a temporary Go server, including a real price change, a lost payment response, a modified cart, and two tabs trying to check out.
+
+### Assistant (commentary) — 2026-12-28T19:07:04.305Z
+
+The browser test passed on desktop and mobile. I also dropped the response after SQLite had recorded payment. The second tab was blocked, and retrying recovered the same paid order and both keys. I’ll add checks for older saved checkouts and verify that restarting with the genre update preserves existing records.
+
+### Assistant (commentary) — 2026-12-28T19:09:06.278Z
+
+The older saved checkout recovered its product and seller names. After the simulated genre upgrade and two restarts, all rows in the seven customer and marketplace tables matched their pre-upgrade values. I also ran the README’s secret-generation commands in PowerShell 5.1 and 7.7. I’ll finish the submission notes and append the missing conversation records now.
+
+### Assistant (final_answer) — 2026-12-28T19:09:45.889Z
+
+## Implementation complete — ready for your review
+
+All three improvements have been implemented and verified locally.
+
+### 1. Search and catalogue
+
+- Fixed `PS4`, `PlayStation 4` and `Bloodborne PS4` searches.
+- Added partial numeric matching while preserving sequel-number accuracy.
+- Added verified genre metadata for all six original products.
+- Implemented exact genre filtering across all 42 products.
+
+### 2. Checkout recovery
+
+- Pending checkouts display products, sellers, quantities and totals.
+- Modified carts cannot silently retry outdated purchases.
+- Price-change and checkout errors remain visible.
+- Concurrent checkout submissions across browser tabs are prevented.
+- Reformatted compressed React components for readability.
+
+### 3. Verification results
+
+| Verification | Result |
+|---|---|
+| Go backend tests | ✅ Passed |
+| Frontend production build | ✅ Passed |
+| Full catalogue and API checks | ✅ Passed |
+| Desktop and mobile layouts | ✅ Passed |
+| Registration and login | ✅ Passed |
+| Price-change recovery | ✅ Passed |
+| Modified-cart protection | ✅ Passed |
+| Two-tab checkout protection | ✅ Passed |
+| Interrupted payment recovery | ✅ Passed |
+| Digital keys and order history | ✅ Passed |
+| Database preservation across restarts | ✅ Passed |
+| PowerShell 5.1 and 7 compatibility | ✅ Passed |
+
+The isolated purchase test created exactly **one paid order for €32.98**, delivered two digital keys and recovered both through order history.
+
+### Modified files
+
+- Backend catalogue, schema and database initialization.
+- Frontend checkout, cart, authentication, orders and store components.
+- [Full catalogue regression tests](<[USER_HOME]/Desktop/Eneba assignment/backend/full_catalogue_test.go>).
+- [Browser regression tests](<[USER_HOME]/Desktop/Eneba assignment/tests/checkout_browser.py>).
+- [README.md](<[USER_HOME]/Desktop/Eneba assignment/README.md>), [PROJECT_STATUS.md](<[USER_HOME]/Desktop/Eneba assignment/PROJECT_STATUS.md>) and [CATALOGUE_QA_REPORT.md](<[USER_HOME]/Desktop/Eneba assignment/CATALOGUE_QA_REPORT.md>).
+
+### AI conversation history
+
+Appended 12 genuine messages to [AI_CHAT_HISTORY.md](<[USER_HOME]/Desktop/Eneba assignment/AI_CHAT_HISTORY.md>) without overwriting existing history. The Antigravity file remains unchanged.
+
+### Remaining limitations
+
+- The unavailable Claude transcript and this final response still require export.
+- External artwork and Google authentication were excluded from this isolated browser run.
+- Cross-tab protection requires browser storage and Web Locks.
+- Render's existing ephemeral SQLite storage limitation remains.
+
+**Deployment readiness:** Local verification passed. The changes are ready for your approval and subsequent live verification.
+
+**Nothing has been committed, pushed or deployed. Production data and hosting configuration remain untouched.**

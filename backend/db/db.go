@@ -110,6 +110,16 @@ func initialize(db *sql.DB) error {
 			return fmt.Errorf("seed database: %w", err)
 		}
 	}
+	// Genre sources and label mappings are documented in CATALOGUE_QA_REPORT.md.
+	if _, err = tx.Exec(`INSERT OR IGNORE INTO original_genres(slug,genres) VALUES
+ ('hades-ii','["Action","Indie","Role-playing (RPG)"]'),
+ ('stardew-valley','["Indie","Role-playing (RPG)","Simulator"]'),
+ ('hollow-knight','["Action","Adventure","Indie"]'),
+ ('minecraft-java-bedrock','["Sandbox"]'),
+ ('elden-ring','["Action","Role-playing (RPG)"]'),
+ ('forza-horizon-5','["Action","Adventure","Racing","Simulator","Sports"]')`); err != nil {
+		return err
+	}
 	// Seed homepage copy separately so existing databases receive it without
 	// modifying their homepage blocks or overwriting edited content.
 	if _, err = tx.Exec(`INSERT OR IGNORE INTO homepage_banner_content(block_id,description)
