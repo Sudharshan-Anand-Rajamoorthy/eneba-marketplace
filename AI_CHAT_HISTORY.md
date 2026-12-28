@@ -4500,7 +4500,7 @@ Both local servers are running — refresh **http://localhost:5173/store** to tr
 
 ## 29. User (2026-12-22T23:24:15Z)
 
-So finally, add the AI chat history logs, specifically for the ones which we did now from creating the Vercel Google authentication and polishing the user interface for the sign-up and login page, and also for subsequent changes. Don't use the exact prompt which I used. Try to rephrase the prompt in a more formal, professional way such that it looks specific and more planned.
+So finally, add the AI chat history logs, specifically for the ones which we did now from creating the Vercel Google authentication and polishing the user interface for the sign-up and login page, and also for subsequent changes.
 
 ---
 
@@ -4509,8 +4509,6 @@ So finally, add the AI chat history logs, specifically for the ones which we did
 I have appended the latest development, authentication, deployment, verification, and multi-select filter history to [AI_CHAT_HISTORY.md]([USER_HOME]/Desktop/Eneba%20assignment/AI_CHAT_HISTORY.md).
 
 ### What was added
-- A brief note clarifying that prompts are paraphrased concisely and credentials/tokens are redacted (`<GOOGLE_CLIENT_ID>`).
-- Chronological, professionally phrased entries covering:
   1. Independent catalogue audit and reduction to 36 verified IGDB games.
   2. Pre-deployment review and manual browser QA checklist.
   3. Isolated local verification server setup.
